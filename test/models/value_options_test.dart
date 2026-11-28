@@ -93,7 +93,11 @@ void main() {
           for (final optionalPart in [null, true, false]) {
             for (final details in [null, true, false]) {
               for (final remaining in [false, true]) {
-                for (final fuzzyLevel in [null, FuzzyTimeLevel.quarterHour, FuzzyTimeLevel.minute]) {
+                for (final fuzzyLevel in [
+                  null,
+                  FuzzyTimeLevel.quarterHour,
+                  FuzzyTimeLevel.minute,
+                ]) {
                   final value = TimeValue(
                     valueType: ValueType.time,
                     zone: const ZoneNamed('Europe/Berlin'),
@@ -103,7 +107,7 @@ void main() {
                       showOptionalPart: optionalPart,
                       showDetails: details,
                       remaining: remaining,
-                      fuzzyLevel: fuzzyLevel
+                      fuzzyLevel: fuzzyLevel,
                     ),
                   );
                   final parsed = TimeValue.fromPrefsString(
@@ -181,10 +185,15 @@ void main() {
         'fuzzyTime/utc|fz:quarterHour|dst:forceDst',
       );
       expect(parsed.options.fuzzyLevel, FuzzyTimeLevel.quarterHour);
-      expect(parsed.options.timezoneClockChangeMode, TimezoneClockChangeMode.forceDst);
+      expect(
+        parsed.options.timezoneClockChangeMode,
+        TimezoneClockChangeMode.forceDst,
+      );
       expect(parsed.options.customLabel, isNull);
       expect(
-        ValueOptions.splitPrefsString('fuzzyTime/utc|fz:fiveMinutes').options.fuzzyLevel,
+        ValueOptions.splitPrefsString(
+          'fuzzyTime/utc|fz:fiveMinutes',
+        ).options.fuzzyLevel,
         isNull,
       );
     });
@@ -196,10 +205,15 @@ void main() {
     });
 
     test('values with different levels are different values', () {
-      expect(const ValueOptions(fuzzyLevel: FuzzyTimeLevel.minute).identitySuffix, '/fz:minute');
+      expect(
+        const ValueOptions(fuzzyLevel: FuzzyTimeLevel.minute).identitySuffix,
+        '/fz:minute',
+      );
       expect(const ValueOptions().identitySuffix, '');
       expect(
-        const ValueOptions().copyWith(fuzzyLevel: const NewValue(kDefaultFuzzyTimeLevel)).fuzzyLevel,
+        const ValueOptions()
+            .copyWith(fuzzyLevel: const NewValue(kDefaultFuzzyTimeLevel))
+            .fuzzyLevel,
         isNull,
       );
     });

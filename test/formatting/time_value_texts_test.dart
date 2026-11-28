@@ -54,10 +54,15 @@ void main() {
       zone: ZoneLocal(),
       options: ValueOptions(fuzzyLevel: FuzzyTimeLevel.quarterHour),
     );
-    expect(quarter.localizedDisplayLabel(english), 'Fuzzy time (local) – Quarter hour');
     expect(
-      const TimeValue(valueType: ValueType.fuzzyTime, zone: ZoneLocal())
-          .localizedDisplayLabel(english),
+      quarter.localizedDisplayLabel(english),
+      'Fuzzy time (local) – Quarter hour',
+    );
+    expect(
+      const TimeValue(
+        valueType: ValueType.fuzzyTime,
+        zone: ZoneLocal(),
+      ).localizedDisplayLabel(english),
       'Fuzzy time (local) – Five minutes',
     );
   });

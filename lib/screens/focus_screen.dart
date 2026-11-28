@@ -792,7 +792,8 @@ class _FocusScreenState extends State<FocusScreen> {
               ),
               maxLines: 1,
             ),
-            if ((equalLines || _showLine2 == true) && display.line2.isNotEmpty) ...[
+            if ((equalLines || _showLine2 == true) &&
+                display.line2.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
                 display.line2,

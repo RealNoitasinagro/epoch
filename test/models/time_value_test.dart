@@ -350,6 +350,8 @@ void main() {
   });
 
   test('only fuzzy time shows two equal lines', () {
-    expect(ValueType.values.where((t) => t.showsTwoEqualLines), [ValueType.fuzzyTime]);
+    expect(ValueType.values.where((t) => t.showsTwoEqualLines), [
+      ValueType.fuzzyTime,
+    ]);
   });
 }

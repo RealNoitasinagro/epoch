@@ -76,6 +76,7 @@ void main() {
       const expected = {
         0: 'twelve o\'clock',
         5: 'five past twelve',
+        10: 'ten past twelve',
         15: 'quarter past twelve',
         20: 'twenty past twelve',
         25: 'twenty-five past twelve',

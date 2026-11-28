@@ -330,18 +330,32 @@ void main() {
     test('the default level fits in one line, without a zone line', () {
       final display = computeDisplay(fuzzy, afternoon, 'de', german);
       expect(display, (line1: 'fünf vor halb drei', line2: ''));
-      expect(computeDisplay(fuzzy, afternoon, 'en', english).line1, 'twenty-five past two');
+      expect(
+        computeDisplay(fuzzy, afternoon, 'en', english).line1,
+        'twenty-five past two',
+      );
     });
 
     test('the minute level is split into amount and hour', () {
       final display = computeDisplay(minute, afternoon, 'de', german);
       expect(display, (line1: 'siebenundzwanzig Minuten', line2: 'nach zwei'));
-      expect(computeClipboardDisplay(minute, display), 'siebenundzwanzig Minuten nach zwei');
+      expect(
+        computeClipboardDisplay(minute, display),
+        'siebenundzwanzig Minuten nach zwei',
+      );
     });
 
     test('a clock change notice never replaces a line', () {
-      const berlin = TimeValue(valueType: ValueType.fuzzyTime, zone: ZoneNamed('Europe/Berlin'));
-      final display = computeDisplay(berlin, DateTime.utc(2027, 3, 25, 12), 'en', english);
+      const berlin = TimeValue(
+        valueType: ValueType.fuzzyTime,
+        zone: ZoneNamed('Europe/Berlin'),
+      );
+      final display = computeDisplay(
+        berlin,
+        DateTime.utc(2027, 3, 25, 12),
+        'en',
+        english,
+      );
       expect(display.line2, isEmpty);
     });
   });

@@ -88,6 +88,9 @@ void main() {
   });
 
   test('fuzzy time explains its precision levels', () {
-    expect(paragraphsOf(ValueType.fuzzyTime), contains(l10n.infoOptionFuzzyLevel));
+    expect(
+      paragraphsOf(ValueType.fuzzyTime),
+      contains(l10n.infoOptionFuzzyLevel),
+    );
   });
 }
