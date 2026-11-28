@@ -3,11 +3,13 @@
 ## [Unreleased]
 
 ### Added
-- new value type fuzzy time (Civil): the time in words, in six levels from "day or night" to "minute"
+- new value types for Civil: fuzzy time: the time in words, in six levels from "day or
+  night" to "minute", and fuzzy clock: a graphical fuzzy time, five levels
 - redesigned color selection for Focus screen: reduced clutter, less disturbing for night use, more
   choices (new colors orange, magenta, violet, azure; random color, dynamic day quarter color)
 - remaining time of the day as an option for time, day second, day minute, day percent, decimal
-  time, Swatch beats, New Earth Time and the Doomsday Clock (cf. [example configs](example_configs))
+  time, Swatch beats, New Earth Time and the Doomsday Clock
+- new [example configs](example_configs) for fuzzy time and remaining time
 
 ### Changed
 - CHANGELOG and README links in About dialog, new Wiki link replacing changelog link in Menu

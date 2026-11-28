@@ -99,6 +99,11 @@ ValueTypeFacts _factsOf(ValueType type) => switch (type) {
     unit: 'words, 6 levels (day or night to minute)',
     resolution: '5 min (default), 1 min at best',
   ),
+  ValueType.fuzzyClock => _facts(
+    timescale: _civilScale,
+    unit: 'sector or hand, 5 levels',
+    resolution: '5 min (default), 1 day part at the coarsest',
+  ),
   // Technical
   ValueType.unixSeconds => _facts(
     timescale: 'UTC (POSIX: leap seconds not counted)',

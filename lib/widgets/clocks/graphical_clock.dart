@@ -3,9 +3,11 @@ import '../../app/layout_constants.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/time_value.dart';
 import '../../settings/app_settings.dart';
+import '../../time/fuzzy_time.dart';
 import 'analog_clock.dart';
 import 'binary_coded_decimal_clock.dart';
 import 'binary_columns_clock.dart';
+import 'fuzzy_clock.dart';
 import 'seven_segment_clock.dart';
 
 /// Builds the clock widget of a graphical [ValueType]. [focusSize] selects the
@@ -19,6 +21,7 @@ Widget buildGraphicalClock({
   required Color segmentColor,
   bool focusSize = false,
   Color? dayQuarterColor,
+  FuzzyTimeLevel fuzzyLevel = kDefaultFuzzyTimeLevel,
 }) {
   return switch (valueType) {
     ValueType.sevenSegmentClock => SevenSegmentClock(
@@ -37,6 +40,14 @@ Widget buildGraphicalClock({
           ? AnalogClockScale.twelveHour
           : AnalogClockScale.twentyFourHour,
       showSeconds: showSeconds,
+      color: segmentColor,
+      diameter: focusSize
+          ? kGraphicalAnalogClockDiameterFocus
+          : kGraphicalAnalogClockDiameterDefault,
+    ),
+    ValueType.fuzzyClock => FuzzyClock(
+      now: now,
+      level: fuzzyLevel,
       color: segmentColor,
       diameter: focusSize
           ? kGraphicalAnalogClockDiameterFocus

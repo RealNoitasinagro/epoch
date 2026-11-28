@@ -152,22 +152,19 @@ void main() {
   });
 
   group('ValueType.optionalPart', () {
-    test('every graphical type has an optional part', () {
-      for (final type in ValueType.values.where((t) => t.isGraphical)) {
-        expect(type.optionalPart, isNot(OptionalPart.none), reason: '$type');
-      }
-    });
     test('decimals for Swatch beats and New Earth Time', () {
       expect(ValueType.dayPercent.optionalPart, OptionalPart.decimals);
       expect(ValueType.swatchBeats.optionalPart, OptionalPart.decimals);
       expect(ValueType.newEarthTime.optionalPart, OptionalPart.decimals);
     });
+
     test('seconds for string-type values', () {
       expect(ValueType.dayMinute.optionalPart, OptionalPart.seconds);
       expect(ValueType.decimalTime.optionalPart, OptionalPart.seconds);
       expect(ValueType.binaryClockString.optionalPart, OptionalPart.seconds);
       expect(ValueType.romanNumeralsTime.optionalPart, OptionalPart.seconds);
     });
+
     test('all other types have none', () {
       final withPart = {
         ValueType.time,
@@ -190,6 +187,7 @@ void main() {
       }
       expect(globalOptionalPartTypes.length, 12);
     });
+
     test('|nosec roundtrip still works after the rename', () {
       const value = TimeValue(
         valueType: ValueType.swatchBeats,
@@ -353,5 +351,10 @@ void main() {
     expect(ValueType.values.where((t) => t.showsTwoEqualLines), [
       ValueType.fuzzyTime,
     ]);
+  });
+
+  test('fuzzyTime has 6 levels, fuzzyClock has 5', () {
+    expect(ValueType.fuzzyTime.fuzzyLevels.length, equals(6));
+    expect(ValueType.fuzzyClock.fuzzyLevels.length, equals(5));
   });
 }

@@ -306,6 +306,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'UTC bekam gelegentlich eine Schaltsekunde hinzugefügt, um der sich verlangsamenden Erdrotation zu folgen, seit 1972 27, zuletzt Ende 2016. Die *Generalkonferenz für Maß und Gewicht* hat im Oktober 2026 beschlossen, ab 2027 keine weiteren mehr einzufügen.';
 
   @override
+  String get infoLinkAnalogClock24h =>
+      'https://de.wikipedia.org/wiki/Gro%C3%9Fe_Uhr';
+
+  @override
   String get infoLinkBinaryClockBcd =>
       'https://de.wikipedia.org/wiki/Bin%C3%A4re_Uhr';
 
@@ -374,6 +378,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'https://de.wikipedia.org/wiki/R%C3%B6mische_Zahlschrift';
 
   @override
+  String get infoLinkSevenSegmentClock =>
+      'https://de.wikipedia.org/wiki/Segmentanzeige#Siebensegmentanzeige';
+
+  @override
   String get infoLinkSwatchBeats =>
       'https://de.wikipedia.org/wiki/Swatch-Internetzeit';
 
@@ -401,8 +409,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Detailzeile unter der Wertzeile kann entweder Zeitzonenangaben (Kürzel und/oder UTC-Versatz) anzeigen, oder einen Hinweis innerhalb von 7 Tagen vor einer Zeitumstellung. Die Zeitzonenangaben können global konfiguriert (ein bestimmtes Format, oder „ausgeblendet“ eingestellt) werden. Sie können auch einzeln für diesen Wert ausgeblendet werden. Der Zeitumstellungshinweis erscheint in jedem Fall.';
 
   @override
-  String get infoOptionFuzzyLevel =>
-      'Die Ungenauigkeitsstufe lässt sich für jeden Wert im Edit-Modus einstellen (Standard: *Fünf Minuten*). Um 14:27 Uhr:\n*Tag oder Nacht*: `Tag`\n*Tagesabschnitt*: `Nachmittag`\n*Früh oder spät*: `früher Nachmittag`\n*Viertelstunde*: `halb drei`\n*Fünf Minuten*: `fünf vor halb drei`\n*Minute*: `siebenundzwanzig Minuten nach zwei`';
+  String get infoOptionFuzzyClockLevel =>
+      'Die Ungenauigkeitsstufe lässt sich für jeden Wert im Edit-Modus einstellen (Standard: *Fünf Minuten*).\n*Tag oder Nacht*, *Tagesabschnitt* und *Früh oder spät* füllen einen Sektor eines 24-Stunden-Zifferblatts; *Viertelstunde* und *Fünf Minuten* richten den Stundenzeiger auf die Zelle und markieren die Minuten mit einem Bogen.';
+
+  @override
+  String get infoOptionFuzzyTimeLevel =>
+      'Die Ungenauigkeitsstufe lässt sich für jeden Wert im Edit-Modus einstellen (Standard: *Fünf Minuten*).\nUm 14:27 Uhr:\n*Tag oder Nacht*: `Tag`\n*Tagesabschnitt*: `Nachmittag`\n*Früh oder spät*: `früher Nachmittag`\n*Viertelstunde*: `halb drei`\n*Fünf Minuten*: `fünf vor halb drei`\n*Minute*: `siebenundzwanzig Minuten nach zwei`';
 
   @override
   String get infoOptionRemaining =>
@@ -505,8 +517,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dubliner Julianisches Datum (DJD) = JD − 2.415.020 (Epoche: `1899-12-31 12:00:00 UT`).\n1955 von der *Internationalen Astronomischen Union (IAU)* auf ihrer Tagung in Dublin als praktische Tageszählung für astronomische Berechnungen definiert.';
 
   @override
+  String get infoTextFuzzyClock =>
+      'Die aktuelle Uhrzeit in der gewählten Zeitzone, als absichtlich ungenaue Uhr, die dieselbe ungefähre Zeit anzeigt wie der Zeitwert *Fuzzy time*.\nBis *Früh oder spät* gibt es keinen Zeiger, nur den gefüllten Teil des Tages. Der Stundenzeiger der feineren Stufen zeigt auf die Mitte der Zelle, nicht auf die genaue Zeit. Es gibt keine Sekunden, und die Minutenstufe überlassen wir den Analoguhren.';
+
+  @override
   String get infoTextFuzzyTime =>
-      'Die aktuelle Uhrzeit in der gewählten Zeitzone so, wie man sie sagt, absichtlich ungenau: von nur `Tag` oder `Nacht` bis `siebenundzwanzig Minuten nach zwei`.\nSie nutzt immer das 12-Stunden-Ziffernblatt, unabhängig vom Zeitformat, und zeigt keine Sekunden. Mittag und Mitternacht sind beide `zwölf`, solange kein Tagesabschnitt angezeigt wird. Die Tagesabschnitte haben feste Grenzen, in allen Sprachen dieselben: Tag ist von 06:00 bis 22:00 Uhr.';
+      'Die aktuelle Uhrzeit in der gewählten Zeitzone so, wie man sie sagt, absichtlich ungenau: von nur `Tag` oder `Nacht` bis `siebenundzwanzig Minuten nach zwei`.\nSie nutzt immer das 12-Stunden-Ziffernblatt, unabhängig vom Zeitformat, und zeigt keine Sekunden. Mittag und Mitternacht sind beide `zwölf`, sofern kein Tagesabschnitt angezeigt wird. Die Tagesabschnitte haben feste Grenzen, in allen Sprachen dieselben: Tag ist von 06:00 bis 22:00 Uhr.';
 
   @override
   String get infoTextGmst =>
@@ -1168,6 +1184,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get valueTypeDublinJulianDate => 'Dubliner Julianisches Datum';
+
+  @override
+  String get valueTypeFuzzyClock => 'Fuzzy clock';
 
   @override
   String get valueTypeFuzzyTime => 'Fuzzy time';

@@ -620,6 +620,12 @@ abstract class AppLocalizations {
   /// **'UTC occasionally got a leap second added to follow the Earth\'s slowing rotation, 27 since 1972, the last one at the end of 2016. In October 2026, the *General Conference on Weights and Measures* decided to stop adding them from 2027.'**
   String get infoLeapSeconds;
 
+  /// No description provided for @infoLinkAnalogClock24h.
+  ///
+  /// In en, this message translates to:
+  /// **'https://en.wikipedia.org/wiki/24-hour_analog_dial'**
+  String get infoLinkAnalogClock24h;
+
   /// No description provided for @infoLinkBinaryClockBcd.
   ///
   /// In en, this message translates to:
@@ -728,6 +734,12 @@ abstract class AppLocalizations {
   /// **'https://en.wikipedia.org/wiki/Roman_numerals'**
   String get infoLinkRomanNumeralsTime;
 
+  /// No description provided for @infoLinkSevenSegmentClock.
+  ///
+  /// In en, this message translates to:
+  /// **'https://en.wikipedia.org/wiki/Segment_display#Seven-segment_display'**
+  String get infoLinkSevenSegmentClock;
+
   /// No description provided for @infoLinkSwatchBeats.
   ///
   /// In en, this message translates to:
@@ -770,11 +782,17 @@ abstract class AppLocalizations {
   /// **'The detail line below the value line can show either the time zone display (abbreviation and/or UTC offset), or a notice within 7 days before a clock change. The time zone display can be configured globally (a particular format, or hidden). It can also be hidden for this value only. The clock change notice is shown regardless.'**
   String get infoOptionDetailsZone;
 
-  /// No description provided for @infoOptionFuzzyLevel.
+  /// No description provided for @infoOptionFuzzyClockLevel.
   ///
   /// In en, this message translates to:
-  /// **'The imprecision level can be set for each value in edit mode (default: *Five minutes*). At 14:27:\n*Day or night*: `day`\n*Part of day*: `afternoon`\n*Early or late*: `early afternoon`\n*Quarter hour*: `half past two`\n*Five minutes*: `twenty-five past two`\n*Minute*: `twenty-seven minutes past two`'**
-  String get infoOptionFuzzyLevel;
+  /// **'The imprecision level can be set for each value in edit mode (default: *Five minutes*).\n*Day or night*, *Part of day* and *Early or late* fill a sector of a 24-hour dial; *Quarter hour* and *Five minutes* point the hour hand at the cell and mark the minutes with an arc.'**
+  String get infoOptionFuzzyClockLevel;
+
+  /// No description provided for @infoOptionFuzzyTimeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'The imprecision level can be set for each value in edit mode (default: *Five minutes*).\nAt 14:27:\n*Day or night*: `day`\n*Part of day*: `afternoon`\n*Early or late*: `early afternoon`\n*Quarter hour*: `half past two`\n*Five minutes*: `twenty-five past two`\n*Minute*: `twenty-seven minutes past two`'**
+  String get infoOptionFuzzyTimeLevel;
 
   /// No description provided for @infoOptionRemaining.
   ///
@@ -925,6 +943,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dublin Julian Date (DJD) = JD − 2,415,020 (epoch: `1899-12-31 12:00:00 UT`).\nDefined by the *International Astronomical Union (IAU)* in 1955 at its Dublin meeting as a convenient day count for astronomical calculations.'**
   String get infoTextDublinJulianDate;
+
+  /// No description provided for @infoTextFuzzyClock.
+  ///
+  /// In en, this message translates to:
+  /// **'The current time in the selected time zone, as a deliberately imprecise clock that shows the same fuzzy time as the *Fuzzy time* value.\nUp to *Early or late* there is no hand, only the filled part of the day. The hour hand of the finer levels points at the middle of the cell, not at the exact time. There are no seconds, and the minute level is left to the analog clocks.'**
+  String get infoTextFuzzyClock;
 
   /// No description provided for @infoTextFuzzyTime.
   ///
@@ -2065,6 +2089,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dublin Julian Date'**
   String get valueTypeDublinJulianDate;
+
+  /// No description provided for @valueTypeFuzzyClock.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuzzy clock'**
+  String get valueTypeFuzzyClock;
 
   /// No description provided for @valueTypeFuzzyTime.
   ///

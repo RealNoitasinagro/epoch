@@ -174,6 +174,7 @@ valueType/zone|rem
 | *`analogClock12h`*       | Analog clock (12-hour face)     |
 | *`analogClock24h`*       | Analog clock (24-hour face)     |
 | `fuzzyTime`              | The time as people say it       |
+| *`fuzzyClock`*           | Graphical fuzzy time            |
 | `unixSeconds`            | Unix timestamp                  |
 | `tai`                    | International Atomic Time       |
 | `gps`                    | GPS Time                        |
@@ -274,6 +275,7 @@ Some value types can show what is left until the next midnight of their zone ins
 
 Always the 12-hour dial, no seconds, independent of `hour_format_24`; the suffix has no effect on other value types.
 `\|fz:fiveMinutes` is accepted, but is not written into the config by the app.
+`fuzzyClock` uses the same `\|fz: suffix`, but has no level `minute` (it is treated as `fiveMinutes`).
 
 > [!IMPORTANT]
 > The clock change mode (`|dst:forceDst`, `|dst:forceStandard`) and the flags `|sec` and

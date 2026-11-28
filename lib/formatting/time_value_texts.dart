@@ -1,5 +1,6 @@
 import '../l10n/app_localizations.dart';
 import '../models/time_value.dart';
+import '../widgets/clocks/fuzzy_clock.dart';
 import 'fuzzy_time_words.dart';
 
 String localizedValueTypeLabel(ValueType type, AppLocalizations l10n) =>
@@ -14,6 +15,7 @@ String localizedValueTypeLabel(ValueType type, AppLocalizations l10n) =>
       ValueType.analogClock12h => l10n.valueTypeAnalogClock12h,
       ValueType.analogClock24h => l10n.valueTypeAnalogClock24h,
       ValueType.fuzzyTime => l10n.valueTypeFuzzyTime,
+      ValueType.fuzzyClock => l10n.valueTypeFuzzyClock,
       ValueType.unixSeconds => l10n.valueTypeUnixSeconds,
       ValueType.tai => l10n.valueTypeTai,
       ValueType.gps => l10n.valueTypeGps,
@@ -45,8 +47,11 @@ extension TimeValueTexts on TimeValue {
     final remainingSuffix = options.remaining
         ? ' – ${l10n.labelRemaining}'
         : '';
-    final levelSuffix = valueType == ValueType.fuzzyTime
-        ? ' – ${fuzzyLevelName(options.effectiveFuzzyLevel, l10n)}'
+    final level = valueType == ValueType.fuzzyClock
+        ? clampToFuzzyClockLevel(options.effectiveFuzzyLevel)
+        : options.effectiveFuzzyLevel;
+    final levelSuffix = valueType.fuzzyLevels.isNotEmpty
+        ? ' – ${fuzzyLevelName(level, l10n)}'
         : '';
     final _localizedTypeLabel = localizedValueTypeLabel(valueType, l10n);
     if (isZoneIndependent) return '$_localizedTypeLabel$remainingSuffix';
@@ -70,6 +75,7 @@ extension TimeValueTexts on TimeValue {
     ValueType.analogClock12h => l10n.infoTextAnalogClock12h,
     ValueType.analogClock24h => l10n.infoTextAnalogClock24h,
     ValueType.fuzzyTime => l10n.infoTextFuzzyTime,
+    ValueType.fuzzyClock => l10n.infoTextFuzzyClock,
     ValueType.unixSeconds => l10n.infoTextUnixSeconds,
     ValueType.tai => l10n.infoTextTai,
     ValueType.gps => l10n.infoTextGps,
@@ -96,6 +102,8 @@ extension TimeValueTexts on TimeValue {
 
   // Returns a URL for further reading, or null if none defined.
   String? localizedInfoLink(AppLocalizations l10n) => switch (valueType) {
+    ValueType.sevenSegmentClock => l10n.infoLinkSevenSegmentClock,
+    ValueType.analogClock24h => l10n.infoLinkAnalogClock24h,
     ValueType.unixSeconds => l10n.infoLinkUnixSeconds,
     ValueType.tai => l10n.infoLinkTai,
     ValueType.gps => l10n.infoLinkGps,

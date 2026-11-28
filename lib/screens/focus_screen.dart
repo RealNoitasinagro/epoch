@@ -762,6 +762,7 @@ class _FocusScreenState extends State<FocusScreen> {
         hourFormat24: app.formatSettings.hourFormat24,
         segmentColor: _textColor,
         focusSize: true,
+        fuzzyLevel: widget.timeValue.options.effectiveFuzzyLevel,
       );
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: hPadding, vertical: vPadding),

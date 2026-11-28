@@ -44,6 +44,7 @@ class TimeGraphicalRow extends TimeValueRow {
         app.themeMode,
         Theme.of(context).brightness,
       ),
+      fuzzyLevel: timeValue.options.effectiveFuzzyLevel,
     );
 
     return ValueTile(

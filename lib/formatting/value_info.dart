@@ -37,7 +37,8 @@ List<InfoBlock> buildInfoBlocks(
     ?_detailsText(type, l10n),
     if (type.supportsRemaining) l10n.infoOptionRemaining,
     ?_remainingRangeText(type, l10n),
-    if (type == ValueType.fuzzyTime) l10n.infoOptionFuzzyLevel,
+    if (type == ValueType.fuzzyTime) l10n.infoOptionFuzzyTimeLevel,
+    if (type == ValueType.fuzzyClock) l10n.infoOptionFuzzyClockLevel,
   ];
   final links = [
     ?timeValue.localizedInfoLink(l10n),
@@ -46,11 +47,11 @@ List<InfoBlock> buildInfoBlocks(
   return [
     for (final paragraph in splitParagraphs(timeValue.localizedInfoText(l10n)))
       InfoParagraph(paragraph),
-    if (ianaZone != null) InfoParagraph(l10n.infoZone(ianaZone)),
     if (_leapSecondTypes.contains(type)) InfoParagraph(l10n.infoLeapSeconds),
+    for (final url in links) InfoLinkBlock(url),
+    if (ianaZone != null) InfoParagraph(l10n.infoZone(ianaZone)),
     if (optionTexts.isNotEmpty) InfoHeading(l10n.labelInfoDisplayOptions),
     for (final text in optionTexts) InfoParagraph(text),
-    for (final url in links) InfoLinkBlock(url),
   ];
 }
 

@@ -301,6 +301,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'UTC occasionally got a leap second added to follow the Earth\'s slowing rotation, 27 since 1972, the last one at the end of 2016. In October 2026, the *General Conference on Weights and Measures* decided to stop adding them from 2027.';
 
   @override
+  String get infoLinkAnalogClock24h =>
+      'https://en.wikipedia.org/wiki/24-hour_analog_dial';
+
+  @override
   String get infoLinkBinaryClockBcd =>
       'https://en.wikipedia.org/wiki/Binary_clock';
 
@@ -368,6 +372,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'https://en.wikipedia.org/wiki/Roman_numerals';
 
   @override
+  String get infoLinkSevenSegmentClock =>
+      'https://en.wikipedia.org/wiki/Segment_display#Seven-segment_display';
+
+  @override
   String get infoLinkSwatchBeats =>
       'https://en.wikipedia.org/wiki/Swatch_Internet_Time';
 
@@ -395,8 +403,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'The detail line below the value line can show either the time zone display (abbreviation and/or UTC offset), or a notice within 7 days before a clock change. The time zone display can be configured globally (a particular format, or hidden). It can also be hidden for this value only. The clock change notice is shown regardless.';
 
   @override
-  String get infoOptionFuzzyLevel =>
-      'The imprecision level can be set for each value in edit mode (default: *Five minutes*). At 14:27:\n*Day or night*: `day`\n*Part of day*: `afternoon`\n*Early or late*: `early afternoon`\n*Quarter hour*: `half past two`\n*Five minutes*: `twenty-five past two`\n*Minute*: `twenty-seven minutes past two`';
+  String get infoOptionFuzzyClockLevel =>
+      'The imprecision level can be set for each value in edit mode (default: *Five minutes*).\n*Day or night*, *Part of day* and *Early or late* fill a sector of a 24-hour dial; *Quarter hour* and *Five minutes* point the hour hand at the cell and mark the minutes with an arc.';
+
+  @override
+  String get infoOptionFuzzyTimeLevel =>
+      'The imprecision level can be set for each value in edit mode (default: *Five minutes*).\nAt 14:27:\n*Day or night*: `day`\n*Part of day*: `afternoon`\n*Early or late*: `early afternoon`\n*Quarter hour*: `half past two`\n*Five minutes*: `twenty-five past two`\n*Minute*: `twenty-seven minutes past two`';
 
   @override
   String get infoOptionRemaining =>
@@ -497,6 +509,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get infoTextDublinJulianDate =>
       'Dublin Julian Date (DJD) = JD − 2,415,020 (epoch: `1899-12-31 12:00:00 UT`).\nDefined by the *International Astronomical Union (IAU)* in 1955 at its Dublin meeting as a convenient day count for astronomical calculations.';
+
+  @override
+  String get infoTextFuzzyClock =>
+      'The current time in the selected time zone, as a deliberately imprecise clock that shows the same fuzzy time as the *Fuzzy time* value.\nUp to *Early or late* there is no hand, only the filled part of the day. The hour hand of the finer levels points at the middle of the cell, not at the exact time. There are no seconds, and the minute level is left to the analog clocks.';
 
   @override
   String get infoTextFuzzyTime =>
@@ -1159,6 +1175,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get valueTypeDublinJulianDate => 'Dublin Julian Date';
+
+  @override
+  String get valueTypeFuzzyClock => 'Fuzzy clock';
 
   @override
   String get valueTypeFuzzyTime => 'Fuzzy time';

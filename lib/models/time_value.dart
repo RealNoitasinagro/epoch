@@ -2,6 +2,7 @@ import '../time/fuzzy_time.dart';
 import '../time/time_utils.dart';
 import '../time/zone_rules.dart';
 import '../time_zone_search/generated/iana_links_snapshot.g.dart';
+import '../widgets/clocks/fuzzy_clock.dart';
 import 'tab_entry.dart';
 import 'value_options.dart';
 export 'value_options.dart';
@@ -19,6 +20,7 @@ enum ValueType {
   analogClock12h,
   analogClock24h,
   fuzzyTime,
+  fuzzyClock,
   // Technical
   unixSeconds,
   tai,
@@ -212,6 +214,7 @@ extension ValueTypeProps on ValueType {
     ValueType.analogClock12h => false,
     ValueType.analogClock24h => false,
     ValueType.fuzzyTime => false,
+    ValueType.fuzzyClock => false,
     ValueType.unixSeconds => true,
     ValueType.tai => true,
     ValueType.gps => true,
@@ -240,6 +243,7 @@ extension ValueTypeProps on ValueType {
       this == ValueType.sevenSegmentClock ||
       this == ValueType.analogClock12h ||
       this == ValueType.analogClock24h ||
+      this == ValueType.fuzzyClock ||
       this == ValueType.binaryClockBcd ||
       this == ValueType.binaryClockColumns;
 
@@ -300,6 +304,16 @@ extension ValueTypeProps on ValueType {
     ValueType.newEarthTime ||
     ValueType.doomsdayClock => true,
     _ => false,
+  };
+
+  /// The levels of fuzzy time this type offers (empty: none).
+  List<FuzzyTimeLevel> get fuzzyLevels => switch (this) {
+    ValueType.fuzzyTime => FuzzyTimeLevel.values,
+    ValueType.fuzzyClock => [
+      for (final level in FuzzyTimeLevel.values)
+        if (level.index <= kMaxFuzzyClockLevel.index) level,
+    ],
+    _ => const [],
   };
 }
 

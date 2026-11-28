@@ -14,6 +14,7 @@ import '../time/fuzzy_time.dart';
 import '../time/time_utils.dart';
 import '../time/zoned_moment.dart';
 import '../widgets/app_snack_bar.dart';
+import '../widgets/clocks/fuzzy_clock.dart';
 import '../widgets/clocks/graphical_clock.dart';
 import '../widgets/section_header.dart';
 import '../widgets/value_tiles/dst_status_icon.dart';
@@ -259,7 +260,12 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
     TimezoneClockChangeMode selectedMode = timeValue.timezoneClockChangeMode;
     bool selectedRemaining = timeValue.remaining;
 
-    var selectedFuzzyLevel = timeValue.options.effectiveFuzzyLevel;
+    final fuzzyLevels = timeValue.valueType.fuzzyLevels;
+    FuzzyTimeLevel effectiveFuzzyLevel = timeValue.options.effectiveFuzzyLevel;
+    FuzzyTimeLevel selectedFuzzyLevel =
+        fuzzyLevels.contains(effectiveFuzzyLevel)
+        ? effectiveFuzzyLevel
+        : kMaxFuzzyClockLevel;
     final fuzzyWallClock = ZonedMoment.of(
       timeValue,
       widget.now.toUtc(),
@@ -299,7 +305,7 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
                       hintText: timeValue.localizedDisplayLabel(l10n),
                     ),
                   ),
-                  if (timeValue.valueType == ValueType.fuzzyTime) ...[
+                  if (timeValue.valueType.fuzzyLevels.isNotEmpty) ...[
                     const SizedBox(height: 16),
                     Text(
                       l10n.labelFuzzyTimePrecision,
@@ -309,12 +315,12 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
                       ),
                     ),
                     Slider(
-                      value: selectedFuzzyLevel.index.toDouble(),
-                      max: (FuzzyTimeLevel.values.length - 1).toDouble(),
-                      divisions: FuzzyTimeLevel.values.length - 1,
+                      value: fuzzyLevels.indexOf(selectedFuzzyLevel).toDouble(),
+                      max: (fuzzyLevels.length - 1).toDouble(),
+                      divisions: fuzzyLevels.length - 1,
                       onChanged: (position) => setDialogState(
-                        () => selectedFuzzyLevel =
-                            FuzzyTimeLevel.values[position.round()],
+                        () =>
+                            selectedFuzzyLevel = fuzzyLevels[position.round()],
                       ),
                     ),
                     // Name and an example at the current time, so that the
@@ -325,10 +331,13 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
                           '${fuzzyLevelName(selectedFuzzyLevel, l10n)}: ',
                           style: const TextStyle(fontStyle: FontStyle.italic),
                         ),
-                        Text(
-                          '${fuzzyTimeText(quantizeFuzzyTime(fuzzyWallClock, selectedFuzzyLevel), selectedFuzzyLevel, l10n)}',
-                          style: const TextStyle(fontFamily: fontFamilyDefault),
-                        ),
+                        if (timeValue.valueType == ValueType.fuzzyTime)
+                          Text(
+                            '${fuzzyTimeText(quantizeFuzzyTime(fuzzyWallClock, selectedFuzzyLevel), selectedFuzzyLevel, l10n)}',
+                            style: const TextStyle(
+                              fontFamily: fontFamilyDefault,
+                            ),
+                          ),
                       ],
                     ),
                   ],
@@ -812,6 +821,7 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
           app.themeMode,
           Theme.of(context).brightness,
         ),
+        fuzzyLevel: timeValue.options.effectiveFuzzyLevel,
       );
     }
 
