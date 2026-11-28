@@ -9,7 +9,7 @@
   choices (new colors orange, magenta, violet, azure; random color, dynamic day quarter color)
 - remaining time of the day as an option for time, day second, day minute, day percent, decimal
   time, Swatch beats, New Earth Time and the Doomsday Clock
-- new [example configs](example_configs) for fuzzy time and remaining time
+- new [example configs](example_configs) for fuzzy time/clock and remaining time
 
 ### Changed
 - CHANGELOG and README links in About dialog, new Wiki link replacing changelog link in Menu

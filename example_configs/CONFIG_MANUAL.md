@@ -1,7 +1,7 @@
 # Epoch Configuration Manual
 
 Epoch stores all settings in a single JSON file that can be exported, imported, and edited manually. \
-This folder contains example configurations and this reference document. \
+This folder contains ready-to-import **example configurations** and this **reference document**. \
 There are also localized configurations in corresponding sub-folders with accompanying screenshots; \
 they focus on setting up custom tabs and are otherwise pretty minimal (using defaults as much as possible). \
 Try these configs out, tweak them to your liking, and perhaps create your own collection of configs for different purposes.
@@ -19,9 +19,9 @@ Try these configs out, tweak them to your liking, and perhaps create your own co
 
 The configuration file is a flat JSON object. All keys are optional — missing keys fall back to Epoch's defaults. \
 Default values will show up in config files when a non-default value had been configured previously. \
-Values that cannot be used (wrong type, out of range, not parsable) are ignored and the default applies.
+Values that cannot be used (wrong type, out of range, not parsable) are ignored, and the default applies.
 The import lists them. \
-Keys Epoch does not know are not reported: renaming a key is how to comment out a setting.
+Keys Epoch does not know are not reported.
 
 ### Global Settings
 
@@ -57,7 +57,7 @@ Keys Epoch does not know are not reported: renaming a key is how to comment out 
 | `zone_display_mode`          | string           | `"full"`                        | `"full"`, `"abbreviation"`, `"offsetLong"`, `"offsetShort"`, `"offsetMini"`, `"hidden"`                                                                                                                               |
 
 [^1]: Information only, setting this by hand has no effect, therefore not included in `epoch_settings_reference.json`.  \
-[^2]: If you need a non-default clock change mode for the Focus screen, you will have to configure this in a config file and import the file.  \
+[^2]: If you need a non-default clock change mode or other value-specific settings for the Focus screen, you will have to configure this in a config file and import the file.  \
 [^3]: In night mode, the Focus screen always starts in night red at low brightness; changes made there are not saved.  \
 [^4]: The night mode time window is only active if start and end are both set and differ; may span midnight; follows the device's system time, not Time Shift.  \
 [^5]: An empty string (`""`), together with `time_shift_zone` (must differ from system zone) and `time_shift_zone_as_local` set to `true`, starts the app with the current time for the given zone (virtual relocation only). `time_shift_frozen` is ignored then. This scenario must be set manually in the config file since the app always saves a moment.
@@ -117,7 +117,7 @@ Note: The 12/24-hour setting applies to all time values uniformly.
 
 ### Predefined Tabs
 
-Civil, Technical, Astronomical, and Curiosities behave like any custom Watchlist tab – 
+*Civil*, *Technical*, *Astronomical*, and *Curiosities* behave like any custom Watchlist tab –
 fully configurable, with edit mode, reset-to-defaults, and full value-type picker. \
 The only real difference is that they cannot be renamed.
 They can be hidden and re-shown either via their own tab menu (long-press) or via Settings → Tab visibility. \
@@ -327,22 +327,24 @@ or your own customizations of them. \
 
 > [!IMPORTANT]
 > In case you have the `all_tabs` array in your config and want to see only your custom tabs in
-> the app, you need to specify the builtin tabs explicitly with visibility off (0). \
-> Otherwise the app will try to restore missing tabs.
+> the app, you need to specify the built-in tabs explicitly with visibility off (`0`). \
+> Otherwise the app will try to restore missing tabs. (This is the case with most of the example
+> configs. The built-in tabs are intentionally left out there to prevent the configs from aging.)
 
 > [!TIP]
 > The app keeps JSON keys in alphabetical order.
-> Though not necessary technically, you might want to do the same when creating configs manually to facilitate comparing files. 
+> Though not necessary technically, you might want to do the same when creating configs manually
+> to facilitate comparing files.
 
 > [!WARNING]
-> Manually editing configuration files can exceed limits enforced by the app UI  (e.g. more than the
-> max number of values per tab, duplicate entries, trailing dividers).
+> Manually edited configuration files can exceed limits enforced by the app UI (e.g. more than the
+> max number of values per tab, additional tabs, duplicate entries, trailing dividers, color choice
+> for the Focus screen -- try out `0` to make everything invisible...).
 >
 > Duplicates (the same value twice on a tab) are shown, but the app does not let you leave edit
 > mode until they are resolved. \
-> Two values are the same if they have the same value type and time
-> zone, clock change mode, remaining-time setting and fuzzy time level. Label, seconds and
-> details line do not make a difference.
+> Two values are the same if they have the same value type and time zone, clock change mode,
+> remaining-time setting and fuzzy time level. Label, seconds and details line do not make a difference.
 >
 > The app does not validate imported files beyond basic JSON syntax. Use with care.
 

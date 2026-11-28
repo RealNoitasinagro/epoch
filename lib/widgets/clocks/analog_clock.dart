@@ -166,11 +166,6 @@ class _AnalogClockPainter extends CustomPainter {
     canvas.save();
     canvas.translate(size.width / 2, size.height / 2);
 
-    // canvas.drawCircle(
-    //   Offset.zero,
-    //   radius * kDialRimRadius,
-    //   dialStrokePaint(color, radius * kDialRimWidth),
-    // );
     paintDialRim(canvas, radius, color);
     _paintMinuteScale(canvas, radius);
     _paintHourTickRing(canvas, radius);
