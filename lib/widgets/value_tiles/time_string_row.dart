@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../../app/day_quarter_color.dart';
 import '../../app/epoch_app.dart';
 import '../../app/layout_constants.dart';
+import '../../app/theme_colors.dart';
 import '../../formatting/value_display.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/time_value.dart';
@@ -47,7 +48,7 @@ class TimeStringRow extends TimeValueRow {
     final app = EpochApp.of(context);
     final settings = app.formatSettings;
     final l10n = AppLocalizations.of(context)!;
-    final localIanaZone = EpochApp.of(context).localIanaZone;
+    final localIanaZone = app.localIanaZone;
 
     final display = computeDisplay(
       timeValue,
@@ -87,13 +88,13 @@ class TimeStringRow extends TimeValueRow {
       actionSlots: [
         IconButton(
           icon: const Icon(Icons.info_outline, size: kIconSizeDefault),
-          color: Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaMuted),
+          color: mutedColor(context),
           tooltip: l10n.hintAboutThisValue,
           onPressed: () => showInfo(context, l10n),
         ),
         CopyValueButton(
           tooltip: l10n.hintCopyToClipboard,
-          color: Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaMuted),
+          color: mutedColor(context),
           onCopy: ({required withLabel}) => _copyToClipboard(
             context,
             l10n,

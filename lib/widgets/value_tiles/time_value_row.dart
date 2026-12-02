@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:timezone/timezone.dart' as tz;
 import '../../app/epoch_app.dart';
 import '../../app/layout_constants.dart';
+import '../../app/theme_colors.dart';
 import '../../formatting/time_value_formatter.dart';
 import '../../formatting/time_value_texts.dart';
 import '../../formatting/value_info.dart';
@@ -77,7 +78,6 @@ abstract class TimeValueRow extends StatelessWidget {
     if (transitions.isEmpty) return [];
 
     final textTheme = Theme.of(context).textTheme;
-    final colorScheme = Theme.of(context).colorScheme;
     final locale = l10n.localeName;
 
     Widget transitionRow(DateTime utcTime) {
@@ -166,7 +166,7 @@ abstract class TimeValueRow extends StatelessWidget {
               '(= ${l10n.labelLocal.toLowerCase()}: $localStr $localAbbrAtTransition)',
               style: textTheme.bodySmall?.copyWith(
                 fontFamily: fontFamilyDefault,
-                color: colorScheme.onSurface.withAlpha(kAlphaMuted),
+                color: mutedColor(context),
               ),
             ),
         ],

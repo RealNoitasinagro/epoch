@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../app/day_quarter_color.dart';
 import '../../app/epoch_app.dart';
 import '../../app/layout_constants.dart';
+import '../../app/theme_colors.dart';
 import '../../formatting/time_value_texts.dart';
 import '../../l10n/app_localizations.dart';
 import '../../settings/app_settings.dart';
@@ -24,7 +25,7 @@ class TimeGraphicalRow extends TimeValueRow {
     final settings = app.formatSettings;
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
-    final localIanaZone = EpochApp.of(context).localIanaZone;
+    final localIanaZone = app.localIanaZone;
     final moment = ZonedMoment.of(timeValue, now, localIanaZone);
 
     final Color? dayQuarterColor =
@@ -65,7 +66,7 @@ class TimeGraphicalRow extends TimeValueRow {
       actionSlots: [
         IconButton(
           icon: const Icon(Icons.info_outline, size: kIconSizeDefault),
-          color: Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaMuted),
+          color: mutedColor(context),
           tooltip: l10n.hintAboutThisValue,
           onPressed: () => showInfo(context, l10n),
         ),

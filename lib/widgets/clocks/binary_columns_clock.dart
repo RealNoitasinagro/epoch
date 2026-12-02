@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app/layout_constants.dart';
+import '../../app/theme_colors.dart';
 import '../../l10n/app_localizations.dart';
 import '../../time/time_utils.dart';
 
@@ -23,8 +24,9 @@ class BinaryColumnsClock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bin = TimeUtils.binaryTime(now);
-    final litColor = Theme.of(context).colorScheme.primary;
-    final dimColor = Theme.of(context).colorScheme.outline;
+    final ThemeData theme = Theme.of(context);
+    final litColor = theme.colorScheme.primary;
+    final dimColor = theme.colorScheme.outline;
 
     // Max column height is 6 bits (minutes/seconds).
     // Hours column (5 bits) gets one empty slot at top to align bit values.
@@ -36,10 +38,8 @@ class BinaryColumnsClock extends StatelessWidget {
           if (showLabels)
             Text(
               header,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withAlpha(kAlphaMuted),
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: mutedColor(context),
               ),
             ),
           const SizedBox(height: 6),

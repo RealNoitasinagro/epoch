@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../app/layout_constants.dart';
+import '../app/theme_colors.dart';
 import '../l10n/app_localizations.dart';
 
 enum DialScale { hours24, sixty }
@@ -91,9 +92,7 @@ class _DialPickerState extends State<_DialPicker> {
         children: [
           Text(
             widget.title,
-            style: textTheme.labelMedium?.copyWith(
-              color: colorScheme.onSurface.withAlpha(kAlphaMuted),
-            ),
+            style: textTheme.labelMedium?.copyWith(color: mutedColor(context)),
           ),
           Text(
             _value.toString().padLeft(2, '0'),

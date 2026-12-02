@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../app/epoch_app.dart';
 import '../app/layout_constants.dart';
+import '../app/theme_colors.dart';
 import '../dialogs/dial_picker.dart';
 import '../dialogs/zone_picker.dart';
 import '../formatting/value_info.dart';
@@ -462,7 +463,6 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
   }
 
   Widget _buildStartValue(AppLocalizations l10n) {
-    final colorScheme = Theme.of(context).colorScheme;
     final savedStart = _savedStart;
     return Padding(
       padding: const EdgeInsets.symmetric(
@@ -474,9 +474,9 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
         children: [
           Text(
             l10n.timeShiftStartHint,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurface.withAlpha(kAlphaMuted),
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: mutedColor(context)),
           ),
           const SizedBox(height: 12),
           Text(
@@ -662,7 +662,6 @@ class _ValueSegment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -670,7 +669,7 @@ class _ValueSegment extends StatelessWidget {
           caption,
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
             letterSpacing: 1.5,
-            color: colorScheme.onSurface.withAlpha(kAlphaMuted),
+            color: mutedColor(context),
           ),
         ),
         const SizedBox(height: 4),

@@ -27,7 +27,7 @@
 - the same value could end up twice on a tab (e.g. by resetting a standard-time value to
   automatic), and the second one was hidden in edit mode; now both are shown and edit mode
   cannot be left before the duplicate is resolved
-- low contrasts in night theme
+- low contrasts and wrong headline font in night theme
 
 ---
 

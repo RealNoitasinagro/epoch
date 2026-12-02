@@ -7,6 +7,7 @@ import '../app/build_info.dart';
 import '../app/epoch_app.dart';
 import '../app/layout_constants.dart';
 import '../app/link_constants.dart';
+import '../app/theme_colors.dart';
 import '../l10n/app_localizations.dart';
 import '../models/tab_config.dart';
 import '../models/tab_entry.dart';
@@ -444,9 +445,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               Icon(
                 Icons.visibility_off_outlined,
                 size: 48,
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withAlpha(kAlphaDisabled),
+                color: disabledColor(context),
               ),
               const SizedBox(height: 16),
               Text(l10n.messageNoTabsVisible, textAlign: TextAlign.center),

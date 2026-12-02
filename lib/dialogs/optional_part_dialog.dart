@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../app/layout_constants.dart';
+import '../app/theme_colors.dart';
 import '../formatting/time_value_texts.dart';
 import '../l10n/app_localizations.dart';
 import '../models/time_value.dart';
@@ -98,11 +98,9 @@ class _OptionalPartDialogState extends State<OptionalPartDialog> {
             const SizedBox(height: 8),
             Text(
               l10n.settingsOptionalPartTimeNote,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withAlpha(kAlphaMuted),
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: mutedColor(context)),
             ),
             const Divider(),
             _group(l10n.labelShowDecimals, OptionalPart.decimals, l10n),

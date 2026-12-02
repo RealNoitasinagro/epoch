@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../app/epoch_app.dart';
 import '../app/layout_constants.dart';
+import '../app/theme_colors.dart';
 import '../dialogs/dial_picker.dart';
 import '../dialogs/entry_picker.dart';
 import '../dialogs/optional_part_dialog.dart';
@@ -220,9 +221,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             style: TextStyle(
                               fontFamily: fontFamilyDefault,
                               fontSize: 14,
-                              color: Theme.of(
-                                ctx,
-                              ).colorScheme.onSurface.withAlpha(kAlphaDisabled),
+                              color: disabledColor(context),
                             ),
                           ),
                         ),
@@ -249,10 +248,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                       style: TextStyle(
                                         fontFamily: fontFamilyDefault,
                                         fontSize: 14,
-                                        color: Theme.of(ctx)
-                                            .colorScheme
-                                            .onSurface
-                                            .withAlpha(kAlphaDisabled),
+                                        color: disabledColor(context),
                                       ),
                                     )
                                   : null,
@@ -339,9 +335,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           style: TextStyle(
             fontFamily: fontFamilyDefault,
             fontSize: 12,
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withAlpha(kAlphaMuted),
+            color: mutedColor(context),
           ),
         ),
       ),
@@ -566,9 +560,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           fontFamily: fontFamilyDefault,
           fontSize: 11,
           fontWeight: bold ? FontWeight.bold : FontWeight.normal,
-          color: bold
-              ? null
-              : Theme.of(ctx).colorScheme.onSurface.withAlpha(kAlphaMuted),
+          color: bold ? null : mutedColor(context),
         ),
       ),
     );
@@ -1007,12 +999,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             Text(
                               l10n.settingsLmstLongitudeNotYetDetermined,
                               style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .onSurface
-                                        .withAlpha(kAlphaMuted),
-                                  ),
+                                  ?.copyWith(color: mutedColor(context)),
                             ),
                           const SizedBox(width: 12),
                           TextButton.icon(

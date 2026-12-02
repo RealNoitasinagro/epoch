@@ -2,6 +2,7 @@
 // Handles text values, graphical clocks, and edit mode uniformly.
 import 'package:flutter/material.dart';
 import '../../app/layout_constants.dart';
+import '../../app/theme_colors.dart';
 import '../../l10n/app_localizations.dart';
 
 class ValueTile extends StatelessWidget {
@@ -60,7 +61,7 @@ class ValueTile extends StatelessWidget {
                       label,
                       style: textTheme.labelSmall?.copyWith(
                         letterSpacing: 1.5,
-                        color: colorScheme.onSurface.withAlpha(kAlphaMuted),
+                        color: mutedColor(context),
                       ),
                     ),
                     if (showZoneIndicator) ...[
@@ -69,7 +70,7 @@ class ValueTile extends StatelessWidget {
                         child: Icon(
                           kIconTimeZoneIndicator,
                           size: kIconSizeLabel,
-                          color: colorScheme.onSurface.withAlpha(kAlphaMuted),
+                          color: mutedColor(context),
                         ),
                         message: l10n.hintZoneIndicator,
                       ),
@@ -80,7 +81,7 @@ class ValueTile extends StatelessWidget {
                         child: Icon(
                           dstStatusIndicator,
                           size: kIconSizeLabel,
-                          color: colorScheme.onSurface.withAlpha(kAlphaMuted),
+                          color: mutedColor(context),
                         ),
                         message: dstStatusIndicator == kIconDstActive
                             ? l10n.hintDstStatusIndicatorActive
@@ -93,7 +94,7 @@ class ValueTile extends StatelessWidget {
                         child: Icon(
                           kIconPinnedIndicator,
                           size: kIconSizeLabel,
-                          color: colorScheme.onSurface.withAlpha(kAlphaMuted),
+                          color: mutedColor(context),
                         ),
                         message: l10n.hintPinnedIndicator,
                       ),
@@ -174,7 +175,7 @@ class TextValueContent extends StatelessWidget {
                     )
                   : textTheme.bodyMedium?.copyWith(
                       fontFamily: fontFamilyDefault,
-                      color: colorScheme.onSurface.withAlpha(kAlphaMuted),
+                      color: mutedColor(context),
                       height: 1.2,
                     ),
               maxLines: 1,

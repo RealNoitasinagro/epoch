@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../app/layout_constants.dart';
+import '../app/theme_colors.dart';
 import '../formatting/time_value_texts.dart';
 import '../l10n/app_localizations.dart';
 import '../models/astronomical_tab_config.dart';
@@ -214,9 +215,7 @@ class _EntryPickerState extends State<_EntryPicker> {
     required String label,
     required VoidCallback onPressed,
   }) {
-    final dimmedColor = widget.valueTypesOnly
-        ? Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaMuted)
-        : null;
+    final dimmedColor = widget.valueTypesOnly ? mutedColor(context) : null;
     return SimpleDialogOption(
       onPressed: widget.valueTypesOnly ? null : onPressed,
       child: Row(
@@ -237,9 +236,7 @@ class _EntryPickerState extends State<_EntryPicker> {
     bool zoneDependent,
     bool isGraphical,
   ) {
-    final color = disabled
-        ? Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaDisabled)
-        : null;
+    final color = disabled ? disabledColor(context) : null;
     final fontStyle = isGraphical ? FontStyle.italic : FontStyle.normal;
 
     return Row(
@@ -254,9 +251,7 @@ class _EntryPickerState extends State<_EntryPicker> {
           Icon(
             kIconTimeZoneIndicator,
             size: kIconSizeLabel,
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withAlpha(kAlphaMuted),
+            color: mutedColor(context),
           ),
         ],
       ],
@@ -353,6 +348,7 @@ class EntryPickerDialogTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -367,13 +363,11 @@ class EntryPickerDialogTitle extends StatelessWidget {
           children: [
             Text(
               superLabel,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withAlpha(kAlphaMuted),
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: mutedColor(context),
               ),
             ),
-            Text(title, style: Theme.of(context).textTheme.titleLarge),
+            Text(title, style: theme.textTheme.titleLarge),
           ],
         ),
       ],

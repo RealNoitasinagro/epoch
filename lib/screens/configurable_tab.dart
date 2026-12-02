@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../app/day_quarter_color.dart';
 import '../app/epoch_app.dart';
 import '../app/layout_constants.dart';
+import '../app/theme_colors.dart';
 import '../dialogs/entry_picker.dart';
 import '../formatting/fuzzy_time_words.dart';
 import '../formatting/time_value_texts.dart';
@@ -676,9 +677,7 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
                   child: Icon(
                     Icons.drag_handle,
                     size: kIconSizeDefault,
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.onSurface.withAlpha(kAlphaMuted),
+                    color: mutedColor(context),
                   ),
                 ),
               ),
@@ -727,9 +726,7 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
                   icon: Icon(
                     Icons.edit,
                     size: kIconSizeDefault,
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.onSurface.withAlpha(kAlphaMuted),
+                    color: mutedColor(context),
                   ),
                   tooltip: l10n.hintEditSectionHeader,
                   onPressed: () => _editSectionLabel(context, s, l10n),
@@ -743,9 +740,7 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
                   child: Icon(
                     Icons.drag_handle,
                     size: kIconSizeDefault,
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.onSurface.withAlpha(kAlphaMuted),
+                    color: mutedColor(context),
                   ),
                 ),
               ),
@@ -866,8 +861,8 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
   Widget _dismissBackground() => Container(
     alignment: Alignment.centerRight,
     padding: const EdgeInsets.only(right: 16),
-    color: Colors.redAccent.withAlpha(kAlphaMuted),
-    child: const Icon(Icons.delete_outline, color: Colors.white),
+    color: Colors.redAccent,
+    child: const Icon(Icons.delete_outline),
   );
 
   List<Widget?> _editActionSlots(
@@ -880,7 +875,7 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
     return [
       IconButton(
         icon: const Icon(Icons.edit, size: kIconSizeDefault),
-        color: Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaMuted),
+        color: mutedColor(context),
         tooltip: l10n.hintEditTimeValue,
         onPressed: () => _editLabel(context, timeValue, l10n, index),
       ),
@@ -889,7 +884,7 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
         child: Icon(
           Icons.drag_handle,
           size: kIconSizeDefault,
-          color: Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaMuted),
+          color: mutedColor(context),
         ),
       ),
       GestureDetector(
@@ -1001,11 +996,9 @@ class _EditToolbar extends StatelessWidget {
         children: [
           Text(
             l10n.dataTabValueCount(timeValueCount),
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurface.withAlpha(kAlphaMuted),
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.labelSmall?.copyWith(color: mutedColor(context)),
           ),
           const Spacer(),
           if (editMode && anyChecked)
@@ -1053,11 +1046,9 @@ class _EmptyTabHint extends StatelessWidget {
         child: Text(
           l10n.messageEmptyTab,
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withAlpha(kAlphaDisabled),
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: disabledColor(context)),
         ),
       ),
     );

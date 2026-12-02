@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app/layout_constants.dart';
+import '../../app/theme_colors.dart';
 import '../../l10n/app_localizations.dart';
 import '../../time/time_utils.dart';
 
@@ -23,8 +24,9 @@ class BinaryCodedDecimalClock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bcd = TimeUtils.bcdTime(now);
-    final litColor = Theme.of(context).colorScheme.primary;
-    final dimColor = Theme.of(context).colorScheme.outline;
+    final ThemeData theme = Theme.of(context);
+    final litColor = theme.colorScheme.primary;
+    final dimColor = theme.colorScheme.outline;
 
     Widget bitColumn(String bits, int totalRows) {
       return Column(
@@ -59,9 +61,7 @@ class BinaryCodedDecimalClock extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Text(
         label,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaMuted),
-        ),
+        style: theme.textTheme.labelSmall?.copyWith(color: mutedColor(context)),
         textAlign: TextAlign.center,
       ),
     );
