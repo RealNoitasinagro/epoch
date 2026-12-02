@@ -39,7 +39,9 @@ class BinaryCodedDecimalClock extends StatelessWidget {
                   height: dotSize,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: b == '1' ? litColor : dimColor.withAlpha(60),
+                    color: b == '1'
+                        ? litColor
+                        : dimColor.withAlpha(kAlphaDisabled),
                     border: Border.all(
                       color: b == '1' ? litColor : dimColor,
                       width: 1.5,
@@ -58,7 +60,7 @@ class BinaryCodedDecimalClock extends StatelessWidget {
       child: Text(
         label,
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+          color: Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaMuted),
         ),
         textAlign: TextAlign.center,
       ),

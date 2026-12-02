@@ -215,7 +215,7 @@ class _EntryPickerState extends State<_EntryPicker> {
     required VoidCallback onPressed,
   }) {
     final dimmedColor = widget.valueTypesOnly
-        ? Theme.of(context).colorScheme.onSurface.withAlpha(150)
+        ? Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaMuted)
         : null;
     return SimpleDialogOption(
       onPressed: widget.valueTypesOnly ? null : onPressed,
@@ -238,7 +238,7 @@ class _EntryPickerState extends State<_EntryPicker> {
     bool isGraphical,
   ) {
     final color = disabled
-        ? Theme.of(context).colorScheme.onSurface.withAlpha(80)
+        ? Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaDisabled)
         : null;
     final fontStyle = isGraphical ? FontStyle.italic : FontStyle.normal;
 
@@ -254,7 +254,9 @@ class _EntryPickerState extends State<_EntryPicker> {
           Icon(
             kIconTimeZoneIndicator,
             size: kIconSizeLabel,
-            color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withAlpha(kAlphaMuted),
           ),
         ],
       ],
@@ -366,7 +368,9 @@ class EntryPickerDialogTitle extends StatelessWidget {
             Text(
               superLabel,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withAlpha(kAlphaMuted),
               ),
             ),
             Text(title, style: Theme.of(context).textTheme.titleLarge),

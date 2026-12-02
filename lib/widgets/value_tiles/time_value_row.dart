@@ -166,7 +166,7 @@ abstract class TimeValueRow extends StatelessWidget {
               '(= ${l10n.labelLocal.toLowerCase()}: $localStr $localAbbrAtTransition)',
               style: textTheme.bodySmall?.copyWith(
                 fontFamily: fontFamilyDefault,
-                color: colorScheme.onSurface.withAlpha(150),
+                color: colorScheme.onSurface.withAlpha(kAlphaMuted),
               ),
             ),
         ],

@@ -444,7 +444,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               Icon(
                 Icons.visibility_off_outlined,
                 size: 48,
-                color: Theme.of(context).colorScheme.onSurface.withAlpha(120),
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withAlpha(kAlphaDisabled),
               ),
               const SizedBox(height: 16),
               Text(l10n.messageNoTabsVisible, textAlign: TextAlign.center),

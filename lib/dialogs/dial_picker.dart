@@ -92,7 +92,7 @@ class _DialPickerState extends State<_DialPicker> {
           Text(
             widget.title,
             style: textTheme.labelMedium?.copyWith(
-              color: colorScheme.onSurface.withAlpha(150),
+              color: colorScheme.onSurface.withAlpha(kAlphaMuted),
             ),
           ),
           Text(
@@ -113,7 +113,7 @@ class _DialPickerState extends State<_DialPicker> {
             painter: _DialPainter(
               scale: widget.scale,
               value: _value,
-              dialColor: colorScheme.onSurface.withAlpha(20),
+              dialColor: colorScheme.onSurface.withAlpha(kAlphaFieldFill),
               accentColor: colorScheme.primary,
               labelColor: colorScheme.onSurface,
               selectedLabelColor: colorScheme.onPrimary,

@@ -222,7 +222,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               fontSize: 14,
                               color: Theme.of(
                                 ctx,
-                              ).colorScheme.onSurface.withAlpha(120),
+                              ).colorScheme.onSurface.withAlpha(kAlphaDisabled),
                             ),
                           ),
                         ),
@@ -249,9 +249,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                       style: TextStyle(
                                         fontFamily: fontFamilyDefault,
                                         fontSize: 14,
-                                        color: Theme.of(
-                                          ctx,
-                                        ).colorScheme.onSurface.withAlpha(120),
+                                        color: Theme.of(ctx)
+                                            .colorScheme
+                                            .onSurface
+                                            .withAlpha(kAlphaDisabled),
                                       ),
                                     )
                                   : null,
@@ -338,7 +339,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           style: TextStyle(
             fontFamily: fontFamilyDefault,
             fontSize: 12,
-            color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withAlpha(kAlphaMuted),
           ),
         ),
       ),
@@ -565,7 +568,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           fontWeight: bold ? FontWeight.bold : FontWeight.normal,
           color: bold
               ? null
-              : Theme.of(ctx).colorScheme.onSurface.withAlpha(160),
+              : Theme.of(ctx).colorScheme.onSurface.withAlpha(kAlphaMuted),
         ),
       ),
     );
@@ -1005,9 +1008,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               l10n.settingsLmstLongitudeNotYetDetermined,
                               style: Theme.of(context).textTheme.bodySmall
                                   ?.copyWith(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onSurface.withAlpha(150),
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurface
+                                        .withAlpha(kAlphaMuted),
                                   ),
                             ),
                           const SizedBox(width: 12),

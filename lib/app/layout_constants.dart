@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 const fontFamilyDefault = 'JetBrainsMono'; // 'monospace';
 
 const Color kColorWhite = Color(0xFFFFFFFF); // 4294967295
-const Color kColorNightRed = Color(0xFFCC1010); // 4291563536
-const Color kColorNightRedDim = Color(0xFF7A0000);
+const Color kColorNightRed = Color(0xFFE81010); // 4293398544
+const Color kColorNightRedDim = Color(0xFFB11818);
 const Color kColorOrange = Color(0xFFFF6D00); // 4294929664
 const Color kColorAmber = Color(0xFFFFB300); // 4294947584
 const Color kColorMatrixGreen = Color(0xFF00FF41); // 4278255425
@@ -13,6 +13,11 @@ const Color kColorGrey = Color(0xFFB0B0B0); // 4289769648
 const Color kColorMagenta = Color(0xFFD81B60); // 4292352864
 const Color kColorViolet = Color(0xFFB388FF); // 4289956095
 const Color kColorAzure = Color(0xFF448AFF); // 4282682111
+
+const int kAlphaTileFill = 16;
+const int kAlphaFieldFill = 32;
+const int kAlphaMuted = 190;
+const int kAlphaDisabled = 90;
 
 const IconData kIconTimeZoneIndicator = Icons.language_sharp;
 const IconData kIconPinnedIndicator = Icons.push_pin_sharp;
@@ -39,9 +44,7 @@ const double kGraphicalAnalogClockDiameterFocus = 400.0;
 const double kGraphicalBinaryClockDotSizeDefault = 20.0;
 const double kGraphicalBinaryClockDotSizeFocus = 80.0;
 
-const Duration kSnackBarShort = Duration(
-  seconds: 2,
-); // e.g. copied to clipboard
+const Duration kSnackBarShort = Duration(seconds: 2);
 const Duration kSnackBarStandard = Duration(seconds: 4);
 const Duration kSnackBarLong = Duration(seconds: 6);
 const Duration kSnackBarLongest = Duration(seconds: 8); // long text only

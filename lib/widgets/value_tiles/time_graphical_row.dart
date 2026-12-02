@@ -65,7 +65,7 @@ class TimeGraphicalRow extends TimeValueRow {
       actionSlots: [
         IconButton(
           icon: const Icon(Icons.info_outline, size: kIconSizeDefault),
-          color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+          color: Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaMuted),
           tooltip: l10n.hintAboutThisValue,
           onPressed: () => showInfo(context, l10n),
         ),

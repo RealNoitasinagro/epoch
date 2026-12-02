@@ -171,7 +171,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hintCopyToClipboard =>
-      'Copy · Long-press for value only, no label';
+      'Copy · Hold longer for value only, no label';
 
   @override
   String get hintDeselect => 'Deselect';
@@ -232,6 +232,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hintFocusScreenToggleSecondsOn => 'Hold to display seconds';
+
+  @override
+  String get hintHelp => 'Help';
 
   @override
   String hintMatchAlsoCity(String name) {
@@ -669,8 +672,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkWiki => 'Wiki';
 
   @override
-  String messageCopiedToClipboard(String label) {
-    return 'Copied: $label';
+  String messageCopiedValueOnly(String label) {
+    return 'Copied value only: $label';
+  }
+
+  @override
+  String messageCopiedWithLabel(String label) {
+    return 'Copied with label: $label\nHold the button longer to copy the value only.';
   }
 
   @override
@@ -696,7 +704,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'All tabs are hidden.\nActivate a tab in Settings, or add a new one.';
 
   @override
-  String get messageNoTimezone => 'No matching timezone found.';
+  String get messageNoTimezone => 'No matching timezone found';
 
   @override
   String get messagePatternNeedsHour => 'Hour (H or HH) required';
@@ -1033,7 +1041,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String timeShiftHint(String apply, String reset) {
-    return '\"$apply\" sets the moment Epoch uses for all time values – from the past or the future, running or frozen – without changing your device\'s clock. You can return to the system time at any time with \"$reset\". The setting is not saved by itself: after a restart, Epoch shows the system time – unless you saved a start value (below). The chosen time zone can also stand in for \"local\".';
+    return '\"$apply\" sets the moment Epoch uses for all time values – from the past or the future, running or frozen – without changing your device\'s clock. You can return to the system time at any time with \"$reset\".\nThe setting is not saved by itself: after a restart, Epoch shows the system time – unless you saved a start value (at the bottom of the page). The chosen time zone can also stand in for \"local\".';
   }
 
   @override
@@ -1042,7 +1050,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String timeShiftHintRange(String earliest, String latest) {
-    return 'Supported range: $earliest to $latest, limited by Unix time and the available IANA time zone data.';
+    return 'Supported range: `$earliest` to `$latest`, limited by Unix time and the available IANA time zone data.';
   }
 
   @override

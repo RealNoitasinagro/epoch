@@ -102,7 +102,7 @@ Note: The 12/24-hour setting applies to all time values uniformly.
 | Color           | ARGB integer |
 |-----------------|--------------|
 | white (default) | 4294967295   |
-| night red       | 4291563536   |
+| night red       | 4293398544   |
 | orange          | 4294929664   |
 | amber           | 4294947584   |
 | matrix green    | 4278255425   |

@@ -73,7 +73,14 @@
       }
     }
   },
-  "@messageCopiedToClipboard": {
+  "@messageCopiedValueOnly": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "@messageCopiedWithLabel": {
     "placeholders": {
       "label": {
         "type": "String"
@@ -264,7 +271,7 @@
   "hintAddTab": "Tab hinzufügen",
   "hintAddValue": "Wert hinzufügen",
   "hintBack": "Zurück",
-  "hintCopyToClipboard": "Kopieren · Gedrückt halten: nur Wert, kein Label",
+  "hintCopyToClipboard": "Kopieren · Länger gedrückt halten: nur Wert, kein Label",
   "hintDeselect": "Abwählen",
   "hintDeselectAll": "Alle abwählen",
   "hintDoneEditing": "Fertig",
@@ -284,6 +291,7 @@
   "hintFocusScreenToggleDecimalsOn": "Gedrückt halten für Anzeige mit Dezimalstellen",
   "hintFocusScreenToggleSecondsOff": "Gedrückt halten für Anzeige ohne Sekunden",
   "hintFocusScreenToggleSecondsOn": "Gedrückt halten für Anzeige mit Sekunden",
+  "hintHelp": "Hilfe",
   "hintMatchAlsoCity": "Gleiche Zeitzone wie {name}",
   "hintMatchAlsoCountry": "Zeitzone gilt auch in {name}",
   "hintPinnedIndicator": "Automatische Zeitumstellung deaktiviert",
@@ -400,13 +408,14 @@
   "labelShowSeconds": "Sekunden anzeigen",
   "labelYear": "JJJJ",
   "linkWiki": "Wiki",
-  "messageCopiedToClipboard": "Kopiert: {label}",
+  "messageCopiedValueOnly": "Nur Wert kopiert: {label}",
+  "messageCopiedWithLabel": "Mit Label kopiert: {label}\nKnopf länger gedrückt halten, um nur der Wert zu kopieren",
   "messageDuplicateValue": "„{label}“ wird zweimal angezeigt. Ändere oder entferne einen der beiden Werte, um die Bearbeitung zu beenden. Sommerzeit-Modus, Rest des Tages und Ungenauigkeitsstufe der Fuzzy Time machen Werte verschieden, Bezeichnung, Sekunden und Detailzeile nicht.",
   "messageEmptyTab": "Konfigurierbarer Tab.\nBenutze den Edit-Modus, um Werte einzufügen.",
   "messageMaxValues": "Maximal {count} Werte erlaubt.",
   "messageMissingTabsRestored": "Einige eingebaute Tabs fehlten in der geladenen Konfiguration und wurden wiederhergestellt.",
   "messageNoTabsVisible": "Alle Tabs sind ausgeblendet.\nAktiviere einen Tab in Einstellungen, oder lege einen neuen an.",
-  "messageNoTimezone": "Keine passende Zeitzone gefunden.",
+  "messageNoTimezone": "Keine passende Zeitzone gefunden",
   "messagePatternNeedsHour": "Stunde (H oder HH) erforderlich",
   "messagePatternNeedsMinutes": "Minuten (mm) erforderlich",
   "messagePatternNoToken": "Mindestens ein Datumstoken erforderlich",
@@ -507,9 +516,9 @@
   "timeShiftFrozen": "Zeit einfrieren",
   "timeShiftFrozenSubOff": "Die in der App verwendete Zeit läuft ab dem eingestellten Zeitpunkt weiter.",
   "timeShiftFrozenSubOn": "Die in der App verwendete Zeit bleibt beim eingestellten Zeitpunkt stehen.",
-  "timeShiftHint": "Mit „{apply}“ legst Du den Zeitpunkt fest, den Epoch für alle Zeitwerte verwendet – aus Vergangenheit oder Zukunft, fortlaufend oder eingefroren –, ohne die Uhr Deines Geräts zu verändern. Mit „{reset}“ kehrst Du zur Systemzeit zurück. Die Einstellung wird nicht von selbst gespeichert: Beim nächsten Start zeigt die App Systemzeit – es sei denn, Du hast unten einen Startwert gesetzt. Die gewählte Zeitzone kann auch für „lokal“ stehen.",
+  "timeShiftHint": "Mit „{apply}“ legst Du den Zeitpunkt fest, den Epoch für alle Zeitwerte verwendet – aus Vergangenheit oder Zukunft, fortlaufend oder eingefroren –, ohne die Uhr Deines Geräts zu verändern. Mit „{reset}“ kehrst Du zur Systemzeit zurück.\nDie Einstellung wird nicht von selbst gespeichert: Beim nächsten Start zeigt die App Systemzeit – es sei denn, Du hast unten auf der Seite einen Startwert gesetzt. Die gewählte Zeitzone kann auch für „lokal“ stehen.",
   "timeShiftHintApply": "Übernimmt das ausgewählte Datum und die Uhrzeit für die gesamte App.",
-  "timeShiftHintRange": "Unterstützter Bereich: {earliest} bis {latest}, begrenzt durch den Unix-Zeitstempel und die verfügbaren IANA-Zeitzonendaten.",
+  "timeShiftHintRange": "Unterstützter Bereich: `{earliest}` bis `{latest}`, begrenzt durch den Unix-Zeitstempel und die verfügbaren IANA-Zeitzonendaten.",
   "timeShiftHintReset": "Setzt die gesamte App auf Systemuhr und Systemzeitzone zurück.",
   "timeShiftHintResetToSystemDate": "Setzt das Time-Shift-Auswahl-Datum auf das Systemdatum, die Uhrzeit bleibt wie eingestellt.\nWird erst mit dem „{apply}“-Knopf wirksam.",
   "timeShiftHintResetToSystemTime": "Setzt die Time-Shift-Auswahl-Uhrzeit auf die Systemzeit, das Datum bleibt wie eingestellt.\nWird erst mit dem „{apply}“-Knopf wirksam.",

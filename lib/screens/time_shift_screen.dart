@@ -3,6 +3,7 @@ import '../app/epoch_app.dart';
 import '../app/layout_constants.dart';
 import '../dialogs/dial_picker.dart';
 import '../dialogs/zone_picker.dart';
+import '../formatting/value_info.dart';
 import '../l10n/app_localizations.dart';
 import '../models/time_value.dart';
 import '../settings/time_shift_start.dart';
@@ -15,6 +16,7 @@ import '../time/zone_rules.dart';
 import '../time_zone_search/generated/iana_links_snapshot.g.dart';
 import '../time_zone_search/zones.dart';
 import '../widgets/app_snack_bar.dart';
+import '../widgets/info_content.dart';
 import '../widgets/section_header.dart';
 
 enum _TimeUnit { hour, minute, second }
@@ -108,6 +110,34 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
     final savedStart = await loadTimeShiftStart();
     if (!mounted) return;
     setState(() => _savedStart = savedStart);
+  }
+
+  void _showHelp(AppLocalizations l10n) {
+    final blocks = [
+      InfoParagraph(
+        l10n.timeShiftHint(l10n.timeShiftApply, l10n.timeShiftReset),
+      ),
+      InfoParagraph(
+        l10n.timeShiftHintRange(
+          EffectiveClock.earliestMomentText,
+          EffectiveClock.latestMomentText,
+        ),
+      ),
+    ];
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true,
+        title: Text(l10n.pageTimeShift),
+        content: InfoContent(blocks: blocks),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
   }
 
   static String _wallClockText(DateTime moment) {
@@ -445,7 +475,7 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
           Text(
             l10n.timeShiftStartHint,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurface.withAlpha(170),
+              color: colorScheme.onSurface.withAlpha(kAlphaMuted),
             ),
           ),
           const SizedBox(height: 12),
@@ -480,49 +510,6 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
     );
   }
 
-  Widget _buildHint(AppLocalizations l10n) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
-      color: colorScheme.onSurface.withAlpha(170),
-    );
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: kTabHorizontalPadding,
-        vertical: kTabVerticalPadding,
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(
-            Icons.info_outline,
-            size: kIconSizeDefault,
-            color: colorScheme.onSurface.withAlpha(150),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.timeShiftHint(l10n.timeShiftApply, l10n.timeShiftReset),
-                  style: textStyle,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n.timeShiftHintRange(
-                    EffectiveClock.earliestMomentText,
-                    EffectiveClock.latestMomentText,
-                  ),
-                  style: textStyle,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -533,12 +520,20 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.pageTimeShift)),
+      appBar: AppBar(
+        title: Text(l10n.pageTimeShift),
+        actionsPadding: sectionPadding,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.help_outline),
+            tooltip: l10n.hintHelp,
+            onPressed: () => _showHelp(l10n),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: kTabVerticalPadding),
         children: [
-          _buildHint(l10n),
-          const Divider(height: kDividerHeight),
           _plainSectionHeader(l10n.timeShiftZone),
           const SizedBox(height: 8),
           _zoneTile(l10n),
@@ -675,7 +670,7 @@ class _ValueSegment extends StatelessWidget {
           caption,
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
             letterSpacing: 1.5,
-            color: colorScheme.onSurface.withAlpha(150),
+            color: colorScheme.onSurface.withAlpha(kAlphaMuted),
           ),
         ),
         const SizedBox(height: 4),

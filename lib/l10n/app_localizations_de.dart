@@ -171,7 +171,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hintCopyToClipboard =>
-      'Kopieren · Gedrückt halten: nur Wert, kein Label';
+      'Kopieren · Länger gedrückt halten: nur Wert, kein Label';
 
   @override
   String get hintDeselect => 'Abwählen';
@@ -235,6 +235,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get hintFocusScreenToggleSecondsOn =>
       'Gedrückt halten für Anzeige mit Sekunden';
+
+  @override
+  String get hintHelp => 'Hilfe';
 
   @override
   String hintMatchAlsoCity(String name) {
@@ -675,8 +678,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get linkWiki => 'Wiki';
 
   @override
-  String messageCopiedToClipboard(String label) {
-    return 'Kopiert: $label';
+  String messageCopiedValueOnly(String label) {
+    return 'Nur Wert kopiert: $label';
+  }
+
+  @override
+  String messageCopiedWithLabel(String label) {
+    return 'Mit Label kopiert: $label\nKnopf länger gedrückt halten, um nur der Wert zu kopieren';
   }
 
   @override
@@ -702,7 +710,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Alle Tabs sind ausgeblendet.\nAktiviere einen Tab in Einstellungen, oder lege einen neuen an.';
 
   @override
-  String get messageNoTimezone => 'Keine passende Zeitzone gefunden.';
+  String get messageNoTimezone => 'Keine passende Zeitzone gefunden';
 
   @override
   String get messagePatternNeedsHour => 'Stunde (H oder HH) erforderlich';
@@ -1041,7 +1049,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String timeShiftHint(String apply, String reset) {
-    return 'Mit „$apply“ legst Du den Zeitpunkt fest, den Epoch für alle Zeitwerte verwendet – aus Vergangenheit oder Zukunft, fortlaufend oder eingefroren –, ohne die Uhr Deines Geräts zu verändern. Mit „$reset“ kehrst Du zur Systemzeit zurück. Die Einstellung wird nicht von selbst gespeichert: Beim nächsten Start zeigt die App Systemzeit – es sei denn, Du hast unten einen Startwert gesetzt. Die gewählte Zeitzone kann auch für „lokal“ stehen.';
+    return 'Mit „$apply“ legst Du den Zeitpunkt fest, den Epoch für alle Zeitwerte verwendet – aus Vergangenheit oder Zukunft, fortlaufend oder eingefroren –, ohne die Uhr Deines Geräts zu verändern. Mit „$reset“ kehrst Du zur Systemzeit zurück.\nDie Einstellung wird nicht von selbst gespeichert: Beim nächsten Start zeigt die App Systemzeit – es sei denn, Du hast unten auf der Seite einen Startwert gesetzt. Die gewählte Zeitzone kann auch für „lokal“ stehen.';
   }
 
   @override
@@ -1050,7 +1058,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String timeShiftHintRange(String earliest, String latest) {
-    return 'Unterstützter Bereich: $earliest bis $latest, begrenzt durch den Unix-Zeitstempel und die verfügbaren IANA-Zeitzonendaten.';
+    return 'Unterstützter Bereich: `$earliest` bis `$latest`, begrenzt durch den Unix-Zeitstempel und die verfügbaren IANA-Zeitzonendaten.';
   }
 
   @override

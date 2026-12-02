@@ -12,10 +12,14 @@
 - new [example configs](example_configs) for fuzzy time/clock and remaining time
 
 ### Changed
-- CHANGELOG and README links in About dialog, new Wiki link replacing changelog link in Menu
-- external links now have tooltips showing the URL
+- Time Shift screen layout (help text moved into a dialog)
 - info dialogs: formatting, paragraphs, several links, and notes on the display options
   (seconds/decimals, details line, remaining time) and on leap seconds
+- improved copy-to-clipboard button again: hold for tooltip on Android, hold longer (1.5 s)
+  to copy without label
+- external links now have tooltips showing the URL
+- CHANGELOG and README links in About dialog, new Wiki link replacing changelog link in Menu
+
 
 ### Fixed
 - wrongly typed entries in the config could make the app get stuck on a black screen; import
@@ -23,6 +27,7 @@
 - the same value could end up twice on a tab (e.g. by resetting a standard-time value to
   automatic), and the second one was hidden in edit mode; now both are shown and edit mode
   cannot be left before the duplicate is resolved
+- low contrasts in night theme
 
 ---
 

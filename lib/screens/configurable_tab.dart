@@ -678,7 +678,7 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
                     size: kIconSizeDefault,
                     color: Theme.of(
                       context,
-                    ).colorScheme.onSurface.withAlpha(150),
+                    ).colorScheme.onSurface.withAlpha(kAlphaMuted),
                   ),
                 ),
               ),
@@ -729,7 +729,7 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
                     size: kIconSizeDefault,
                     color: Theme.of(
                       context,
-                    ).colorScheme.onSurface.withAlpha(150),
+                    ).colorScheme.onSurface.withAlpha(kAlphaMuted),
                   ),
                   tooltip: l10n.hintEditSectionHeader,
                   onPressed: () => _editSectionLabel(context, s, l10n),
@@ -745,7 +745,7 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
                     size: kIconSizeDefault,
                     color: Theme.of(
                       context,
-                    ).colorScheme.onSurface.withAlpha(150),
+                    ).colorScheme.onSurface.withAlpha(kAlphaMuted),
                   ),
                 ),
               ),
@@ -866,7 +866,7 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
   Widget _dismissBackground() => Container(
     alignment: Alignment.centerRight,
     padding: const EdgeInsets.only(right: 16),
-    color: Colors.redAccent.withAlpha(200),
+    color: Colors.redAccent.withAlpha(kAlphaMuted),
     child: const Icon(Icons.delete_outline, color: Colors.white),
   );
 
@@ -880,7 +880,7 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
     return [
       IconButton(
         icon: const Icon(Icons.edit, size: kIconSizeDefault),
-        color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+        color: Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaMuted),
         tooltip: l10n.hintEditTimeValue,
         onPressed: () => _editLabel(context, timeValue, l10n, index),
       ),
@@ -889,7 +889,7 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
         child: Icon(
           Icons.drag_handle,
           size: kIconSizeDefault,
-          color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+          color: Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaMuted),
         ),
       ),
       GestureDetector(
@@ -1002,7 +1002,9 @@ class _EditToolbar extends StatelessWidget {
           Text(
             l10n.dataTabValueCount(timeValueCount),
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withAlpha(kAlphaMuted),
             ),
           ),
           const Spacer(),
@@ -1052,7 +1054,9 @@ class _EmptyTabHint extends StatelessWidget {
           l10n.messageEmptyTab,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: Theme.of(context).colorScheme.onSurface.withAlpha(120),
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withAlpha(kAlphaDisabled),
           ),
         ),
       ),

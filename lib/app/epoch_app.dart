@@ -307,10 +307,7 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
     return MaterialApp(
       title: 'Epoch',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blueGrey),
-        useMaterial3: true,
-      ),
+      theme: buildLightTheme(),
       darkTheme: isNightMode ? buildNightTheme() : buildDarkTheme(),
       themeMode: showSplash ? ThemeMode.dark : _flutterThemeMode,
       locale: showSplash ? null : _locale,

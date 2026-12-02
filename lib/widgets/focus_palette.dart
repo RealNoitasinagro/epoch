@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../app/day_quarter_color.dart';
+import '../app/layout_constants.dart';
 import '../l10n/app_localizations.dart';
 import '../settings/app_settings.dart';
 import '../settings/focus_colors.dart';
@@ -29,7 +30,7 @@ class FocusPalette extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Material(
-      color: Colors.black.withAlpha(230),
+      color: Colors.black.withAlpha(kAlphaMuted),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: const BorderSide(color: Colors.white24),
@@ -110,7 +111,7 @@ class _PaletteCell extends StatelessWidget {
           boxShadow: selected && glowColor != null
               ? [
                   BoxShadow(
-                    color: glowColor!.withAlpha(200),
+                    color: glowColor!.withAlpha(kAlphaMuted),
                     blurRadius: 12,
                     spreadRadius: 2,
                   ),

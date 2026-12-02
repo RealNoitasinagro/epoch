@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
 import 'layout_constants.dart';
 
+const Color defaultSeedColor = Colors.blueGrey;
+
+/// The light theme of the app (default).
+ThemeData buildLightTheme() => ThemeData(
+  colorScheme: ColorScheme.fromSeed(seedColor: defaultSeedColor),
+  useMaterial3: true,
+);
+
 /// The dark theme of the app; also used by the screen shown when the app
 /// cannot start, so that both look the same.
 ThemeData buildDarkTheme() => ThemeData(
   colorScheme: ColorScheme.fromSeed(
-    seedColor: Colors.blueGrey,
+    seedColor: defaultSeedColor,
     brightness: Brightness.dark,
   ),
   useMaterial3: true,

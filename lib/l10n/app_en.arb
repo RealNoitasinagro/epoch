@@ -73,7 +73,14 @@
       }
     }
   },
-  "@messageCopiedToClipboard": {
+  "@messageCopiedValueOnly": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "@messageCopiedWithLabel": {
     "placeholders": {
       "label": {
         "type": "String"
@@ -264,7 +271,7 @@
   "hintAddTab": "Add tab",
   "hintAddValue": "Add value",
   "hintBack": "Back",
-  "hintCopyToClipboard": "Copy · Long-press for value only, no label",
+  "hintCopyToClipboard": "Copy · Hold longer for value only, no label",
   "hintDeselect": "Deselect",
   "hintDeselectAll": "Deselect all",
   "hintDoneEditing": "Done editing",
@@ -284,6 +291,7 @@
   "hintFocusScreenToggleDecimalsOn": "Hold to display decimals",
   "hintFocusScreenToggleSecondsOff": "Hold to suppress seconds",
   "hintFocusScreenToggleSecondsOn": "Hold to display seconds",
+  "hintHelp": "Help",
   "hintMatchAlsoCity": "Same time zone as {name}",
   "hintMatchAlsoCountry": "Time zone also used in {name}",
   "hintPinnedIndicator": "Automatic clock change disabled",
@@ -400,13 +408,14 @@
   "labelShowSeconds": "Show seconds",
   "labelYear": "YYYY",
   "linkWiki": "Wiki",
-  "messageCopiedToClipboard": "Copied: {label}",
+  "messageCopiedValueOnly": "Copied value only: {label}",
+  "messageCopiedWithLabel": "Copied with label: {label}\nHold the button longer to copy the value only.",
   "messageDuplicateValue": "\"{label}\" is shown twice. Change or remove one of the two values to finish editing. Clock change mode, remaining time of the day and precision of fuzzy time make values different; label, seconds and details line do not.",
   "messageEmptyTab": "Configurable tab.\nUse the edit mode to add values.",
   "messageMaxValues": "Maximum of {count} values reached.",
   "messageMissingTabsRestored": "Some built-in tabs were missing from the loaded configuration and have been restored.",
   "messageNoTabsVisible": "All tabs are hidden.\nActivate a tab in Settings, or add a new one.",
-  "messageNoTimezone": "No matching timezone found.",
+  "messageNoTimezone": "No matching timezone found",
   "messagePatternNeedsHour": "Hour (H or HH) required",
   "messagePatternNeedsMinutes": "Minutes (mm) required",
   "messagePatternNoToken": "At least one date token required",
@@ -507,9 +516,9 @@
   "timeShiftFrozen": "Freeze time",
   "timeShiftFrozenSubOff": "The time used in the app keeps running from the set moment.",
   "timeShiftFrozenSubOn": "The time used in the app stays at the set moment.",
-  "timeShiftHint": "\"{apply}\" sets the moment Epoch uses for all time values – from the past or the future, running or frozen – without changing your device's clock. You can return to the system time at any time with \"{reset}\". The setting is not saved by itself: after a restart, Epoch shows the system time – unless you saved a start value (below). The chosen time zone can also stand in for \"local\".",
+  "timeShiftHint": "\"{apply}\" sets the moment Epoch uses for all time values – from the past or the future, running or frozen – without changing your device's clock. You can return to the system time at any time with \"{reset}\".\nThe setting is not saved by itself: after a restart, Epoch shows the system time – unless you saved a start value (at the bottom of the page). The chosen time zone can also stand in for \"local\".",
   "timeShiftHintApply": "Applies the selected date and time to the whole app.",
-  "timeShiftHintRange": "Supported range: {earliest} to {latest}, limited by Unix time and the available IANA time zone data.",
+  "timeShiftHintRange": "Supported range: `{earliest}` to `{latest}`, limited by Unix time and the available IANA time zone data.",
   "timeShiftHintReset": "Returns the whole app to the system clock and the system time zone.",
   "timeShiftHintResetToSystemDate": "Sets the Time Shift selection date to the system date, time of day stays as set.\nBecomes effective only with the \"{apply}\" button.",
   "timeShiftHintResetToSystemTime": "Sets the Time Shift selection time to the system time, date stays as set.\nBecomes effective only with the \"{apply}\" button.",

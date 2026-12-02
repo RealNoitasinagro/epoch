@@ -389,7 +389,7 @@ abstract class AppLocalizations {
   /// No description provided for @hintCopyToClipboard.
   ///
   /// In en, this message translates to:
-  /// **'Copy · Long-press for value only, no label'**
+  /// **'Copy · Hold longer for value only, no label'**
   String get hintCopyToClipboard;
 
   /// No description provided for @hintDeselect.
@@ -505,6 +505,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hold to display seconds'**
   String get hintFocusScreenToggleSecondsOn;
+
+  /// No description provided for @hintHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get hintHelp;
 
   /// No description provided for @hintMatchAlsoCity.
   ///
@@ -1202,11 +1208,17 @@ abstract class AppLocalizations {
   /// **'Wiki'**
   String get linkWiki;
 
-  /// No description provided for @messageCopiedToClipboard.
+  /// No description provided for @messageCopiedValueOnly.
   ///
   /// In en, this message translates to:
-  /// **'Copied: {label}'**
-  String messageCopiedToClipboard(String label);
+  /// **'Copied value only: {label}'**
+  String messageCopiedValueOnly(String label);
+
+  /// No description provided for @messageCopiedWithLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied with label: {label}\nHold the button longer to copy the value only.'**
+  String messageCopiedWithLabel(String label);
 
   /// No description provided for @messageDuplicateValue.
   ///
@@ -1241,7 +1253,7 @@ abstract class AppLocalizations {
   /// No description provided for @messageNoTimezone.
   ///
   /// In en, this message translates to:
-  /// **'No matching timezone found.'**
+  /// **'No matching timezone found'**
   String get messageNoTimezone;
 
   /// No description provided for @messagePatternNeedsHour.
@@ -1847,7 +1859,7 @@ abstract class AppLocalizations {
   /// No description provided for @timeShiftHint.
   ///
   /// In en, this message translates to:
-  /// **'\"{apply}\" sets the moment Epoch uses for all time values – from the past or the future, running or frozen – without changing your device\'s clock. You can return to the system time at any time with \"{reset}\". The setting is not saved by itself: after a restart, Epoch shows the system time – unless you saved a start value (below). The chosen time zone can also stand in for \"local\".'**
+  /// **'\"{apply}\" sets the moment Epoch uses for all time values – from the past or the future, running or frozen – without changing your device\'s clock. You can return to the system time at any time with \"{reset}\".\nThe setting is not saved by itself: after a restart, Epoch shows the system time – unless you saved a start value (at the bottom of the page). The chosen time zone can also stand in for \"local\".'**
   String timeShiftHint(String apply, String reset);
 
   /// No description provided for @timeShiftHintApply.
@@ -1859,7 +1871,7 @@ abstract class AppLocalizations {
   /// No description provided for @timeShiftHintRange.
   ///
   /// In en, this message translates to:
-  /// **'Supported range: {earliest} to {latest}, limited by Unix time and the available IANA time zone data.'**
+  /// **'Supported range: `{earliest}` to `{latest}`, limited by Unix time and the available IANA time zone data.'**
   String timeShiftHintRange(String earliest, String latest);
 
   /// No description provided for @timeShiftHintReset.

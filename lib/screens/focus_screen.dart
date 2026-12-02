@@ -644,7 +644,10 @@ class _FocusScreenState extends State<FocusScreen> {
         ),
         Text(
           '${(_brightness! * 100).toInt()} %',
-          style: TextStyle(color: _textColor.withAlpha(180), fontSize: 11),
+          style: TextStyle(
+            color: _textColor.withAlpha(kAlphaMuted),
+            fontSize: 11,
+          ),
         ),
         SizedBox(width: 8),
         Icon(Icons.brightness_high, color: _textColor, size: kIconSizeDefault),
@@ -659,7 +662,10 @@ class _FocusScreenState extends State<FocusScreen> {
         Icon(Icons.brightness_high, color: _textColor, size: kIconSizeDefault),
         Text(
           '${(_brightness! * 100).toInt()} %',
-          style: TextStyle(color: _textColor.withAlpha(180), fontSize: 11),
+          style: TextStyle(
+            color: _textColor.withAlpha(kAlphaMuted),
+            fontSize: 11,
+          ),
         ),
         Expanded(
           child: RotatedBox(
@@ -704,7 +710,7 @@ class _FocusScreenState extends State<FocusScreen> {
     };
     return Text(
       toggleHint == null ? exit : '$exit  ·  $toggleHint',
-      style: TextStyle(color: _textColor.withAlpha(150), fontSize: 12),
+      style: TextStyle(color: _textColor.withAlpha(kAlphaMuted), fontSize: 12),
       textAlign: TextAlign.center,
     );
   }
@@ -729,7 +735,11 @@ class _FocusScreenState extends State<FocusScreen> {
             spacing: 4,
             children: [
               for (final icon in timeShiftIcons())
-                Icon(icon, size: badgeSize, color: _textColor.withAlpha(150)),
+                Icon(
+                  icon,
+                  size: badgeSize,
+                  color: _textColor.withAlpha(kAlphaMuted),
+                ),
             ],
           ),
         ),
@@ -799,7 +809,9 @@ class _FocusScreenState extends State<FocusScreen> {
               Text(
                 display.line2,
                 style: TextStyle(
-                  color: equalLines ? _textColor : _textColor.withAlpha(180),
+                  color: equalLines
+                      ? _textColor
+                      : _textColor.withAlpha(kAlphaMuted),
                   fontFamily: fontFamilyDefault,
                   fontWeight: equalLines ? FontWeight.w500 : FontWeight.w400,
                   fontSize: equalLines ? 200 : 80,

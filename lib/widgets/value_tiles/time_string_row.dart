@@ -9,6 +9,7 @@ import '../../models/time_value.dart';
 import '../../settings/app_settings.dart';
 import '../../time/zoned_moment.dart';
 import '../app_snack_bar.dart';
+import 'copy_value_button.dart';
 import 'dst_status_icon.dart';
 import 'time_value_row.dart';
 import 'value_tile.dart';
@@ -34,11 +35,11 @@ class TimeStringRow extends TimeValueRow {
         ? '$label: $displayValue'
         : displayValue;
     Clipboard.setData(ClipboardData(text: clipboardText));
-    showAppSnackBar(
-      context,
-      l10n.messageCopiedToClipboard(label),
-      duration: kSnackBarShort,
-    );
+    String message = copyValueWithLabel
+        ? l10n.messageCopiedWithLabel(label)
+        : l10n.messageCopiedValueOnly(label);
+    Duration duration = copyValueWithLabel ? kSnackBarStandard : kSnackBarShort;
+    showAppSnackBar(context, message, duration: duration);
   }
 
   @override
@@ -86,22 +87,19 @@ class TimeStringRow extends TimeValueRow {
       actionSlots: [
         IconButton(
           icon: const Icon(Icons.info_outline, size: kIconSizeDefault),
-          color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+          color: Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaMuted),
           tooltip: l10n.hintAboutThisValue,
           onPressed: () => showInfo(context, l10n),
         ),
-        IconButton(
-          icon: const Icon(Icons.copy, size: kIconSizeDefault),
-          color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+        CopyValueButton(
           tooltip: l10n.hintCopyToClipboard,
-          onPressed: () =>
-              _copyToClipboard(context, l10n, label, clipboardValue),
-          onLongPress: () => _copyToClipboard(
+          color: Theme.of(context).colorScheme.onSurface.withAlpha(kAlphaMuted),
+          onCopy: ({required withLabel}) => _copyToClipboard(
             context,
             l10n,
             label,
             clipboardValue,
-            copyValueWithLabel: false,
+            copyValueWithLabel: withLabel,
           ),
         ),
         null,

@@ -31,7 +31,7 @@ class ValueTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
-    final tileBackground = colorScheme.onSurface.withAlpha(12);
+    final tileBackground = colorScheme.onSurface.withAlpha(kAlphaTileFill);
     final l10n = AppLocalizations.of(context)!;
 
     return Container(
@@ -60,7 +60,7 @@ class ValueTile extends StatelessWidget {
                       label,
                       style: textTheme.labelSmall?.copyWith(
                         letterSpacing: 1.5,
-                        color: colorScheme.onSurface.withAlpha(150),
+                        color: colorScheme.onSurface.withAlpha(kAlphaMuted),
                       ),
                     ),
                     if (showZoneIndicator) ...[
@@ -69,7 +69,7 @@ class ValueTile extends StatelessWidget {
                         child: Icon(
                           kIconTimeZoneIndicator,
                           size: kIconSizeLabel,
-                          color: colorScheme.onSurface.withAlpha(150),
+                          color: colorScheme.onSurface.withAlpha(kAlphaMuted),
                         ),
                         message: l10n.hintZoneIndicator,
                       ),
@@ -80,7 +80,7 @@ class ValueTile extends StatelessWidget {
                         child: Icon(
                           dstStatusIndicator,
                           size: kIconSizeLabel,
-                          color: colorScheme.onSurface.withAlpha(150),
+                          color: colorScheme.onSurface.withAlpha(kAlphaMuted),
                         ),
                         message: dstStatusIndicator == kIconDstActive
                             ? l10n.hintDstStatusIndicatorActive
@@ -93,7 +93,7 @@ class ValueTile extends StatelessWidget {
                         child: Icon(
                           kIconPinnedIndicator,
                           size: kIconSizeLabel,
-                          color: colorScheme.onSurface.withAlpha(150),
+                          color: colorScheme.onSurface.withAlpha(kAlphaMuted),
                         ),
                         message: l10n.hintPinnedIndicator,
                       ),
@@ -137,7 +137,7 @@ class TextValueContent extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: colorScheme.onSurface.withAlpha(30),
+        color: colorScheme.onSurface.withAlpha(kAlphaFieldFill),
         borderRadius: BorderRadius.circular(kTileBorderRadius),
         border: dayQuarterColor != null
             ? Border(
@@ -174,7 +174,7 @@ class TextValueContent extends StatelessWidget {
                     )
                   : textTheme.bodyMedium?.copyWith(
                       fontFamily: fontFamilyDefault,
-                      color: colorScheme.onSurface.withAlpha(170),
+                      color: colorScheme.onSurface.withAlpha(kAlphaMuted),
                       height: 1.2,
                     ),
               maxLines: 1,
@@ -207,7 +207,9 @@ class GraphicValueContent extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.onSurface.withAlpha(30),
+        color: Theme.of(
+          context,
+        ).colorScheme.onSurface.withAlpha(kAlphaFieldFill),
         borderRadius: BorderRadius.circular(kTileBorderRadius),
         border: dayQuarterColor != null
             ? Border(
