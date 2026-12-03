@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 import 'layout_constants.dart';
 
-const Color defaultSeedColor = Colors.blueGrey;
+const Color _defaultSeedColor = Colors.blueGrey;
+const Color _nightRed = kColorNightRed;
+const Color _nightRedDim = kColorNightRedDim;
+const Color _nightRedDisabled = kColorNightRedDisabled;
 
 /// The light theme of the app (default).
 ThemeData buildLightTheme() => ThemeData(
-  colorScheme: ColorScheme.fromSeed(seedColor: defaultSeedColor),
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: _defaultSeedColor,
+    brightness: Brightness.light,
+  ),
   useMaterial3: true,
 );
 
@@ -13,19 +19,16 @@ ThemeData buildLightTheme() => ThemeData(
 /// cannot start, so that both look the same.
 ThemeData buildDarkTheme() => ThemeData(
   colorScheme: ColorScheme.fromSeed(
-    seedColor: defaultSeedColor,
+    seedColor: _defaultSeedColor,
     brightness: Brightness.dark,
   ),
   useMaterial3: true,
 );
 
-const _nightRed = kColorNightRed;
-const _nightRedDim = kColorNightRedDim;
-
 ThemeData buildNightTheme() => ThemeData(
   brightness: Brightness.dark,
   scaffoldBackgroundColor: Colors.black,
-  disabledColor: _nightRedDim,
+  disabledColor: _nightRedDisabled,
   colorScheme: ColorScheme.dark(
     surface: Colors.black,
     primary: _nightRed,
@@ -34,11 +37,7 @@ ThemeData buildNightTheme() => ThemeData(
     onSecondary: Colors.black,
     onSurface: _nightRed,
     outline: _nightRedDim,
-    outlineVariant: _nightRedDim,
-  ),
-  appBarTheme: const AppBarTheme(
-    foregroundColor: _nightRed,
-    iconTheme: IconThemeData(color: _nightRed),
+    outlineVariant: _nightRedDisabled,
   ),
   tabBarTheme: const TabBarThemeData(
     labelColor: _nightRed,
@@ -46,8 +45,9 @@ ThemeData buildNightTheme() => ThemeData(
     indicatorColor: _nightRed,
   ),
   iconTheme: const IconThemeData(color: _nightRed),
+  tooltipTheme: TooltipThemeData(decoration: BoxDecoration(color: _nightRed)),
   textTheme: const TextTheme(
-    headlineSmall: TextStyle(color: _nightRed, fontFamily: fontFamilyDefault),
+    headlineSmall: TextStyle(color: _nightRed),
     bodyMedium: TextStyle(color: _nightRed),
     bodySmall: TextStyle(color: _nightRedDim),
     labelSmall: TextStyle(color: _nightRedDim),

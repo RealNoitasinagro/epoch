@@ -50,7 +50,7 @@ class _SplashScreenState extends State<SplashScreen> {
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: kColorNightRed,
-                fontFamily: fontFamilyDefault,
+                fontFamily: kFontFamilyDefault,
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
               ),

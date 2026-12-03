@@ -48,6 +48,6 @@ class InfoContent extends StatelessWidget {
     InfoStyle.plain => null,
     InfoStyle.bold => const TextStyle(fontWeight: FontWeight.bold),
     InfoStyle.italic => const TextStyle(fontStyle: FontStyle.italic),
-    InfoStyle.code => const TextStyle(fontFamily: fontFamilyDefault),
+    InfoStyle.code => const TextStyle(fontFamily: kFontFamilyDefault),
   };
 }

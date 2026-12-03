@@ -212,14 +212,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           title: Text(
                             _formatPreview(pattern, isDate, l10n.localeName),
                             style: TextStyle(
-                              fontFamily: fontFamilyDefault,
+                              fontFamily: kFontFamilyDefault,
                               fontSize: 14,
                             ),
                           ),
                           subtitle: Text(
                             pattern,
                             style: TextStyle(
-                              fontFamily: fontFamilyDefault,
+                              fontFamily: kFontFamilyDefault,
                               fontSize: 14,
                               color: disabledColor(context),
                             ),
@@ -238,7 +238,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               title: Text(
                                 l10n.settingsCustomFormat,
                                 style: TextStyle(
-                                  fontFamily: fontFamilyDefault,
+                                  fontFamily: kFontFamilyDefault,
                                   fontSize: 14,
                                 ),
                               ),
@@ -246,7 +246,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   ? Text(
                                       '${_formatPreview(selected, isDate, l10n.localeName)}\n$selected',
                                       style: TextStyle(
-                                        fontFamily: fontFamilyDefault,
+                                        fontFamily: kFontFamilyDefault,
                                         fontSize: 14,
                                         color: disabledColor(context),
                                       ),
@@ -328,12 +328,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
         onChanged: (newValue) => onChanged(newValue!),
         title: Text(
           title,
-          style: const TextStyle(fontFamily: fontFamilyDefault, fontSize: 14),
+          style: const TextStyle(fontFamily: kFontFamilyDefault, fontSize: 14),
         ),
         subtitle: Text(
           subtitle,
           style: TextStyle(
-            fontFamily: fontFamilyDefault,
+            fontFamily: kFontFamilyDefault,
             fontSize: 12,
             color: mutedColor(context),
           ),
@@ -495,7 +495,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         controller: controller,
                         autofocus: true,
                         onChanged: (_) => setDialogState(() {}),
-                        style: const TextStyle(fontFamily: fontFamilyDefault),
+                        style: const TextStyle(fontFamily: kFontFamilyDefault),
                         decoration: InputDecoration(
                           labelText: l10n.settingsCustomFormat,
                           errorText: error,
@@ -506,7 +506,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         Text(
                           preview,
                           style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
-                            fontFamily: fontFamilyDefault,
+                            fontFamily: kFontFamilyDefault,
                             color: Theme.of(ctx).colorScheme.primary,
                           ),
                         ),
@@ -557,7 +557,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       child: Text(
         text,
         style: TextStyle(
-          fontFamily: fontFamilyDefault,
+          fontFamily: kFontFamilyDefault,
           fontSize: 11,
           fontWeight: bold ? FontWeight.bold : FontWeight.normal,
           color: bold ? null : mutedColor(context),
@@ -682,7 +682,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         child: Text(
           minuteOfDay == null ? '--:--' : formatMinuteOfDay(minuteOfDay),
           style: const TextStyle(
-            fontFamily: fontFamilyDefault,
+            fontFamily: kFontFamilyDefault,
             decoration: TextDecoration.underline,
           ),
         ),
@@ -798,7 +798,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: Text(l10n.settingsDateFormat),
             subtitle: Text(
               subTitleDateFormat,
-              style: TextStyle(fontFamily: fontFamilyDefault),
+              style: TextStyle(fontFamily: kFontFamilyDefault),
             ),
             onTap: () => _showFormatPicker(context, l10n, isDate: true),
           ),
@@ -807,7 +807,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: Text(l10n.settingsTimeFormat),
             subtitle: Text(
               subTitleTimeFormat,
-              style: TextStyle(fontFamily: fontFamilyDefault),
+              style: TextStyle(fontFamily: kFontFamilyDefault),
             ),
             onTap: () => _showFormatPicker(context, l10n, isDate: false),
           ),
@@ -1066,7 +1066,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: _lastImportedConfig != null
                 ? Text(
                     _lastImportedConfig!,
-                    style: TextStyle(fontFamily: fontFamilyDefault),
+                    style: TextStyle(fontFamily: kFontFamilyDefault),
                   )
                 : null,
             onTap: () => _guardedIO(() => importSettings(context)),

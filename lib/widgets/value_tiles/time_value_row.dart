@@ -159,13 +159,15 @@ abstract class TimeValueRow extends StatelessWidget {
         children: [
           Text(
             zonedStr,
-            style: textTheme.bodySmall?.copyWith(fontFamily: fontFamilyDefault),
+            style: textTheme.bodySmall?.copyWith(
+              fontFamily: kFontFamilyDefault,
+            ),
           ),
           if (showLocal)
             Text(
               '(= ${l10n.labelLocal.toLowerCase()}: $localStr $localAbbrAtTransition)',
               style: textTheme.bodySmall?.copyWith(
-                fontFamily: fontFamilyDefault,
+                fontFamily: kFontFamilyDefault,
                 color: mutedColor(context),
               ),
             ),

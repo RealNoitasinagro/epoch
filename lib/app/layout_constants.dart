@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
-const fontFamilyDefault = 'JetBrainsMono'; // 'monospace';
+const kFontFamilyDefault = 'JetBrainsMono'; // 'monospace';
 
 const Color kColorWhite = Color(0xFFFFFFFF); // 4294967295
 const Color kColorNightRed = Color(0xFFE81010); // 4293398544
-const Color kColorNightRedDim = Color(0xFFB11818);
+const Color kColorNightRedDim = Color(0xFFC01818);
+const Color kColorNightRedDisabled = Color(0xFF701010);
 const Color kColorOrange = Color(0xFFFF6D00); // 4294929664
 const Color kColorAmber = Color(0xFFFFB300); // 4294947584
 const Color kColorMatrixGreen = Color(0xFF00FF41); // 4278255425
@@ -16,6 +17,7 @@ const Color kColorAzure = Color(0xFF448AFF); // 4282682111
 
 const int kAlphaTileFill = 16;
 const int kAlphaFieldFill = 32;
+const int kAlphaOverlay = 190;
 const int kAlphaMuted = 190;
 const int kAlphaDisabled = 90;
 

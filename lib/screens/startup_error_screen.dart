@@ -67,7 +67,7 @@ class StartupErrorScreen extends StatelessWidget {
                   child: SelectableText(
                     details,
                     style: const TextStyle(
-                      fontFamily: fontFamilyDefault,
+                      fontFamily: kFontFamilyDefault,
                       fontSize: 12,
                     ),
                   ),

@@ -632,7 +632,7 @@ class _FocusScreenState extends State<FocusScreen> {
             max: kMaxFocusBrightness,
             divisions: 20,
             activeColor: _textColor,
-            inactiveColor: Colors.white24,
+            inactiveColor: _textColor.withAlpha(kAlphaDisabled),
             onChanged: (v) {
               _sliderActive = true;
               setState(() => _brightness = v);
@@ -676,7 +676,7 @@ class _FocusScreenState extends State<FocusScreen> {
               max: kMaxFocusBrightness,
               divisions: 20,
               activeColor: _textColor,
-              inactiveColor: Colors.white24,
+              inactiveColor: _textColor.withAlpha(kAlphaDisabled),
               onChanged: (v) {
                 _sliderActive = true;
                 setState(() => _brightness = v);
@@ -797,7 +797,7 @@ class _FocusScreenState extends State<FocusScreen> {
               display.line1,
               style: TextStyle(
                 color: _textColor,
-                fontFamily: fontFamilyDefault,
+                fontFamily: kFontFamilyDefault,
                 fontWeight: FontWeight.w500,
                 fontSize: 200,
               ),
@@ -812,7 +812,7 @@ class _FocusScreenState extends State<FocusScreen> {
                   color: equalLines
                       ? _textColor
                       : _textColor.withAlpha(kAlphaMuted),
-                  fontFamily: fontFamilyDefault,
+                  fontFamily: kFontFamilyDefault,
                   fontWeight: equalLines ? FontWeight.w500 : FontWeight.w400,
                   fontSize: equalLines ? 200 : 80,
                 ),

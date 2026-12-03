@@ -42,7 +42,7 @@ const double _minuteScaleOuterRadius = 1 - kDialRimWidth - 0.04;
 
 const double _minuteTickLength = 0.035;
 const double _minuteTickWidth = 0.008;
-const int _minuteTickAlpha = 130;
+const int _minuteTickAlpha = 140;
 const double _fiveMinuteTickLength = 0.07;
 const double _fiveMinuteTickWidth = 0.018;
 
@@ -61,7 +61,7 @@ const double _centerRingWidth = 0.018;
 
 const double _plusTwelveRadius = 0.46;
 const double _plusTwelveFontSize = 0.08;
-const int _plusTwelveAlpha = 170;
+const int _plusTwelveAlpha = kAlphaMuted;
 
 /// What differs between the two dials.
 class _DialLayout {

@@ -435,7 +435,7 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
       title: Text(_zoneTitle(_zone, l10n)),
       subtitle: Text(
         _zoneSubtitle(),
-        style: const TextStyle(fontFamily: fontFamilyDefault),
+        style: const TextStyle(fontFamily: kFontFamilyDefault),
       ),
       trailing: const Icon(Icons.edit_outlined),
       onTap: _pickZone,
@@ -483,7 +483,7 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
             savedStart == null
                 ? l10n.timeShiftStartNone
                 : _startSummary(l10n, savedStart),
-            style: const TextStyle(fontFamily: fontFamilyDefault),
+            style: const TextStyle(fontFamily: kFontFamilyDefault),
           ),
           const SizedBox(height: 12),
           Row(
@@ -682,7 +682,7 @@ class _ValueSegment extends StatelessWidget {
             child: Text(
               value,
               style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontFamily: fontFamilyDefault,
+                fontFamily: kFontFamilyDefault,
                 fontWeight: FontWeight.w500,
               ),
             ),

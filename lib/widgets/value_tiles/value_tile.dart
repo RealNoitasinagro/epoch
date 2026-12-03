@@ -32,7 +32,7 @@ class ValueTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
-    final tileBackground = colorScheme.onSurface.withAlpha(kAlphaTileFill);
+    final tileBackground = tileFillColor(colorScheme);
     final l10n = AppLocalizations.of(context)!;
 
     return Container(
@@ -138,7 +138,7 @@ class TextValueContent extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: colorScheme.onSurface.withAlpha(kAlphaFieldFill),
+        color: fieldFillColor(colorScheme),
         borderRadius: BorderRadius.circular(kTileBorderRadius),
         border: dayQuarterColor != null
             ? Border(
@@ -156,7 +156,7 @@ class TextValueContent extends StatelessWidget {
           Text(
             line1,
             style: textTheme.bodyLarge?.copyWith(
-              fontFamily: fontFamilyDefault,
+              fontFamily: kFontFamilyDefault,
               fontWeight: FontWeight.w500,
               height: 1.2,
             ),
@@ -169,12 +169,12 @@ class TextValueContent extends StatelessWidget {
               line2,
               style: equalLines
                   ? textTheme.bodyLarge?.copyWith(
-                      fontFamily: fontFamilyDefault,
+                      fontFamily: kFontFamilyDefault,
                       fontWeight: FontWeight.w500,
                       height: 1.2,
                     )
                   : textTheme.bodyMedium?.copyWith(
-                      fontFamily: fontFamilyDefault,
+                      fontFamily: kFontFamilyDefault,
                       color: mutedColor(context),
                       height: 1.2,
                     ),
@@ -204,13 +204,12 @@ class GraphicValueContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ColorScheme colorScheme = Theme.of(context).colorScheme;
     final container = Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
       decoration: BoxDecoration(
-        color: Theme.of(
-          context,
-        ).colorScheme.onSurface.withAlpha(kAlphaFieldFill),
+        color: fieldFillColor(colorScheme),
         borderRadius: BorderRadius.circular(kTileBorderRadius),
         border: dayQuarterColor != null
             ? Border(

@@ -97,7 +97,7 @@ class _DialPickerState extends State<_DialPicker> {
           Text(
             _value.toString().padLeft(2, '0'),
             style: textTheme.displayMedium?.copyWith(
-              fontFamily: fontFamilyDefault,
+              fontFamily: kFontFamilyDefault,
             ),
           ),
         ],
@@ -112,7 +112,7 @@ class _DialPickerState extends State<_DialPicker> {
             painter: _DialPainter(
               scale: widget.scale,
               value: _value,
-              dialColor: colorScheme.onSurface.withAlpha(kAlphaFieldFill),
+              dialColor: fieldFillColor(colorScheme),
               accentColor: colorScheme.primary,
               labelColor: colorScheme.onSurface,
               selectedLabelColor: colorScheme.onPrimary,

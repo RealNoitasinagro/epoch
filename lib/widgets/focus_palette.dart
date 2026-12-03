@@ -30,7 +30,7 @@ class FocusPalette extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Material(
-      color: Colors.black.withAlpha(kAlphaMuted),
+      color: Colors.black.withAlpha(kAlphaOverlay),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: const BorderSide(color: Colors.white24),
@@ -111,7 +111,7 @@ class _PaletteCell extends StatelessWidget {
           boxShadow: selected && glowColor != null
               ? [
                   BoxShadow(
-                    color: glowColor!.withAlpha(kAlphaMuted),
+                    color: glowColor!.withAlpha(kAlphaOverlay),
                     blurRadius: 12,
                     spreadRadius: 2,
                   ),

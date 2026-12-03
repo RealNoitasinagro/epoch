@@ -497,7 +497,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           children: [
             Text(
               kBuildInfo,
-              style: const TextStyle(fontFamily: fontFamilyDefault),
+              style: const TextStyle(fontFamily: kFontFamilyDefault),
             ),
             const Divider(height: kDividerHeight),
             if (commitLink.isNotEmpty) ...[
@@ -507,7 +507,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             ],
             LinkText(url: timezoneLink, label: timezoneLinkText),
             const SizedBox(height: 24),
-            LinkText(url: ianaLink, label: 'IANA Time Zones website'),
+            LinkText(url: ianaLink, label: ianaLinkText),
           ],
         ),
         actions: [

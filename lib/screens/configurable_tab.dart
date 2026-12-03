@@ -336,7 +336,7 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
                           Text(
                             '${fuzzyTimeText(quantizeFuzzyTime(fuzzyWallClock, selectedFuzzyLevel), selectedFuzzyLevel, l10n)}',
                             style: const TextStyle(
-                              fontFamily: fontFamilyDefault,
+                              fontFamily: kFontFamilyDefault,
                             ),
                           ),
                       ],

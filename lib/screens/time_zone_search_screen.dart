@@ -109,7 +109,7 @@ class _TimezoneSearchScreenState extends State<TimezoneSearchScreen> {
       ),
       trailing: Text(
         time,
-        style: const TextStyle(fontFamily: fontFamilyDefault),
+        style: const TextStyle(fontFamily: kFontFamilyDefault),
       ),
       onTap: () => Navigator.pop(context, entry.ianaZoneId),
     );

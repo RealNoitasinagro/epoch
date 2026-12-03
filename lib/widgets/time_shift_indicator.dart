@@ -24,7 +24,7 @@ class TimeShiftIndicator extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final systemTime = EffectiveClock.systemTime();
     final textStyle = DefaultTextStyle.of(context).style.copyWith(
-      fontFamily: fontFamilyDefault,
+      fontFamily: kFontFamilyDefault,
       fontSize: 14,
       fontWeight: FontWeight.w500,
     );
