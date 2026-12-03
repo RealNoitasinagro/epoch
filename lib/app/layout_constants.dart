@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+const String kAppIcon = 'assets/icon/epoch_icon.png';
+const String kAppIconSplash = 'assets/icon/epoch_icon_splash.png';
+
 const kFontFamilyDefault = 'JetBrainsMono'; // 'monospace';
 
 const Color kColorWhite = Color(0xFFFFFFFF); // 4294967295

@@ -35,10 +35,7 @@ class _SplashScreenState extends State<SplashScreen> {
             child: SizedBox(
               width: 260,
               height: 260,
-              child: Image.asset(
-                'assets/icon/epoch_icon_splash.png',
-                fit: BoxFit.contain,
-              ),
+              child: Image.asset(kAppIconSplash, fit: BoxFit.contain),
             ),
           ),
           Positioned(

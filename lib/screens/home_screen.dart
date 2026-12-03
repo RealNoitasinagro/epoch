@@ -281,7 +281,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (!EpochApp.of(context).isNightMode) ...[
-                    Image.asset('assets/icon/epoch_icon.png', height: 28),
+                    Image.asset(kAppIcon, height: 28),
                     const SizedBox(width: 8),
                   ],
                   Text(l10n.appName),
@@ -541,7 +541,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       applicationLegalese: l10n.dialogAboutLegalese,
       applicationIcon: EpochApp.of(context).isNightMode
           ? null
-          : Image.asset('assets/icon/epoch_icon.png', height: 48),
+          : Image.asset(kAppIcon, height: 48),
       children: [
         SizedBox(height: 16),
         Text(l10n.dialogAboutText),
