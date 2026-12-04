@@ -52,6 +52,15 @@ class TimeUtils {
       DateTime.utc(year, month),
   ];
 
+  static const _reducedJulianDateOffset = 2400000.0;
+  static const _modifiedJulianDateOffset = 2400000.5;
+  static const _dublinJulianDateOffset = 2415020.0;
+  static const _cnesJulianDateOffset = 2433282.5;
+  static const _ccsdsJulianDateOffset = 2436204.5;
+  static const _modifiedJulianDate2000Offset = 2451544.5;
+
+  // ── Time calculation ───────────────────────────────────────────────────────
+
   static int dayOfYear(DateTime wallClock) => wallClock.ordinalDate;
 
   static int isoWeekNumber(DateTime wallClock) => wallClock.weekNumber;
@@ -223,7 +232,7 @@ class TimeUtils {
     );
   }
 
-  // ── What is left of the day ────────────────────────────────────────────
+  // ── What is left of the day ────────────────────────────────────────────────
 
   /// Seconds until the end of the local day: its length at the start, 1 in
   /// its last second.
@@ -357,27 +366,27 @@ class TimeUtils {
 
   /// Reduced Julian Date: RJD = JD - 2400000
   static double reducedJulianDate(DateTime utc) =>
-      julianDate(utc.toUtc()) - 2400000;
+      julianDate(utc.toUtc()) - _reducedJulianDateOffset;
 
   /// Modified Julian Date: MJD = JD - 2400000.5
   static double modifiedJulianDate(DateTime utc) =>
-      julianDate(utc.toUtc()) - 2400000.5;
+      julianDate(utc.toUtc()) - _modifiedJulianDateOffset;
 
   /// Dublin Julian Date: DJD = JD - 2415020
   static double dublinJulianDate(DateTime utc) =>
-      julianDate(utc.toUtc()) - 2415020;
+      julianDate(utc.toUtc()) - _dublinJulianDateOffset;
 
   /// CNES Julian Date: CNES JD = JD - 2433282.5
   static double cnesJulianDate(DateTime utc) =>
-      julianDate(utc.toUtc()) - 2433282.5;
+      julianDate(utc.toUtc()) - _cnesJulianDateOffset;
 
   /// CCSDS Julian Date: CCSDS JD = JD - 2436204.5
   static double ccsdsJulianDate(DateTime utc) =>
-      julianDate(utc.toUtc()) - 2436204.5;
+      julianDate(utc.toUtc()) - _ccsdsJulianDateOffset;
 
   /// Modified Julian Date 2000: MJD2000 = JD - 2451544.5 / MJD - 51544
   static double modifiedJulianDate2000(DateTime utc) =>
-      julianDate(utc.toUtc()) - 2451544.5;
+      julianDate(utc.toUtc()) - _modifiedJulianDate2000Offset;
 
   /// Decimal seconds of the day that have elapsed (0 ... 99,999), relative to
   /// the real length of the day.
@@ -494,4 +503,59 @@ class TimeUtils {
   static int doomsdayClockSecondOfDay(DateTime utc) {
     return secondsPerNormalDay - doomsdaySecondsToMidnight(utc);
   }
+
+  // ── Inverse functions: value -> UTC moment ─────────────────────────────────
+
+  static DateTime fromUnixTimestamp(int seconds) =>
+      DateTime.fromMillisecondsSinceEpoch(seconds * 1000, isUtc: true);
+
+  /// Inverse of [taiUnixTimestamp]. TAI - UTC is a step function of the UTC
+  /// moment, so the offset in force is found by walking the leap second
+  /// table: a boundary applies once the TAI value reaches the first TAI value
+  /// after it. The TAI value of the leap second itself (there is no 23:59:60
+  /// in a DateTime) continues at the following midnight.
+  static DateTime fromTaiUnixTimestamp(int taiSeconds) {
+    var offset = _taiMinusUtcAtStartOf1972;
+    for (final boundary in _leapSecondBoundaries) {
+      final firstTaiAfterBoundary = unixTimestamp(boundary) + offset + 1;
+      if (taiSeconds < firstTaiAfterBoundary) break;
+      offset++;
+    }
+    return fromUnixTimestamp(taiSeconds - offset);
+  }
+
+  /// Inverse of [gpsTime]: GPS time is TAI (on the Unix scale) minus the Unix
+  /// time of the GPS epoch and minus 19 seconds.
+  static DateTime fromGpsTime(int gpsSeconds) => fromTaiUnixTimestamp(
+    gpsSeconds + unixTimestamp(DateTime.utc(1980, 1, 6)) + _taiMinusGpsSeconds,
+  );
+
+  /// Julian date to a UTC moment, rounded to the second.
+  static DateTime fromJulianDate(double julianDateValue) {
+    const julianDateOfUnixEpoch = 2440587.5;
+    final milliseconds =
+        ((julianDateValue - julianDateOfUnixEpoch) *
+                Duration.millisecondsPerDay)
+            .round();
+    final rounded = (milliseconds / 1000).round() * 1000;
+    return DateTime.fromMillisecondsSinceEpoch(rounded, isUtc: true);
+  }
+
+  static DateTime fromReducedJulianDate(double v) =>
+      fromJulianDate(v + _reducedJulianDateOffset);
+
+  static DateTime fromModifiedJulianDate(double v) =>
+      fromJulianDate(v + _modifiedJulianDateOffset);
+
+  static DateTime fromDublinJulianDate(double v) =>
+      fromJulianDate(v + _dublinJulianDateOffset);
+
+  static DateTime fromCnesJulianDate(double v) =>
+      fromJulianDate(v + _cnesJulianDateOffset);
+
+  static DateTime fromCcsdsJulianDate(double v) =>
+      fromJulianDate(v + _ccsdsJulianDateOffset);
+
+  static DateTime fromModifiedJulianDate2000(double v) =>
+      fromJulianDate(v + _modifiedJulianDate2000Offset);
 }

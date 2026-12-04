@@ -866,4 +866,64 @@ void main() {
       );
     });
   });
+
+  // Inverse functions
+
+  group('TimeUtils: inverse functions', () {
+    final moments = [
+      DateTime.utc(1972, 1, 1),
+      DateTime.utc(1981, 7, 1),
+      DateTime.utc(2016, 12, 31, 23, 59, 59),
+      DateTime.utc(2017, 1, 1),
+      DateTime.utc(2026, 11, 28, 14, 5, 9),
+    ];
+
+    test('Unix, TAI and GPS time are reversed exactly', () {
+      for (final moment in moments) {
+        expect(
+          TimeUtils.fromUnixTimestamp(TimeUtils.unixTimestamp(moment)),
+          moment,
+        );
+        expect(
+          TimeUtils.fromTaiUnixTimestamp(TimeUtils.taiUnixTimestamp(moment)),
+          moment,
+          reason: 'TAI $moment',
+        );
+        expect(
+          TimeUtils.fromGpsTime(TimeUtils.gpsTime(moment)),
+          moment,
+          reason: 'GPS $moment',
+        );
+      }
+    });
+
+    test('the TAI value of a leap second continues at the next midnight', () {
+      final newYear = DateTime.utc(2017, 1, 1);
+      final taiAtNewYear = TimeUtils.taiUnixTimestamp(newYear);
+      expect(
+        TimeUtils.fromTaiUnixTimestamp(taiAtNewYear - 2),
+        DateTime.utc(2016, 12, 31, 23, 59, 59),
+      );
+      expect(TimeUtils.fromTaiUnixTimestamp(taiAtNewYear - 1), newYear); // :60
+      expect(TimeUtils.fromTaiUnixTimestamp(taiAtNewYear), newYear);
+    });
+
+    test('Julian dates are reversed to the second', () {
+      for (final moment in moments) {
+        expect(TimeUtils.fromJulianDate(TimeUtils.julianDate(moment)), moment);
+        expect(
+          TimeUtils.fromModifiedJulianDate(
+            TimeUtils.modifiedJulianDate(moment),
+          ),
+          moment,
+        );
+        expect(
+          TimeUtils.fromModifiedJulianDate2000(
+            TimeUtils.modifiedJulianDate2000(moment),
+          ),
+          moment,
+        );
+      }
+    });
+  });
 }
