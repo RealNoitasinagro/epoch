@@ -4,7 +4,7 @@
 
 ### Added
 - new value types for Civil: fuzzy time: the time in words, in six levels from "day or
-  night" to "minute", and fuzzy clock: a graphical fuzzy time, five levels
+  night" to "minute", and fuzzy clock: a graphical fuzzy time, five levels ([#3](https://github.com/RealNoitasinagro/epoch/issues/3))
 - redesigned color selection for Focus screen: reduced clutter, less disturbing for night use, more
   choices (new colors orange, magenta, violet, azure; random color, dynamic day quarter color)
 - remaining time of the day as an option for time, day second, day minute, day percent, decimal
@@ -15,13 +15,13 @@
 - Time Shift screen layout (help text moved into a dialog)
 - info dialogs: formatting, paragraphs, several links, and notes on the display options
   (seconds/decimals, details line, remaining time) and on leap seconds
-- improved copy-to-clipboard button again: hold for tooltip on Android, hold longer (1.5 s)
-  to copy without label
 - external links now have tooltips showing the URL
 - CHANGELOG and README links in About dialog, new Wiki link replacing changelog link in Menu
 
 
 ### Fixed
+- copy-to-clipboard buttons: tooltip was not displayed on Android, hold to show tooltip, hold longer
+  (1.5 s) to copy without label ([#6](https://github.com/RealNoitasinagro/epoch/issues/6))
 - wrongly typed entries in the config could make the app get stuck on a black screen; import
   now warns about values that cannot be used
 - the same value could end up twice on a tab (e.g. by resetting a standard-time value to
@@ -86,7 +86,7 @@ name, abbreviation or offset, in English and German
 
 ### Fixed
 - day second, day percent, decimal/octal/hexadecimal time had the wrong standard day length on clock change days
-- LMST was still shown after deactivation if the app was closed before leaving Settings
+- LMST was still shown after deactivation if the app was closed before leaving Settings ([#4](https://github.com/RealNoitasinagro/epoch/issues/4))
 
 ---
 
@@ -119,7 +119,8 @@ name, abbreviation or offset, in English and German
 ## [1.5.0] - 2026-09-12
 
 ### Added
-- new Curiosities time value types: decimal time, octal time, hexadecimal time, New Earth Time (NET)
+- new Curiosities time value types: decimal time, octal time ([#2](https://github.com/RealNoitasinagro/epoch/issues/2)),
+  hexadecimal time, New Earth Time (NET)
 - all tabs now fully configurable (except rename for built-ins), built-in tabs can be hidden
 - tab visibility toggles in Settings; hidden built-in tabs can be restored to their original position
 - new popup menu for Settings, About and What's New

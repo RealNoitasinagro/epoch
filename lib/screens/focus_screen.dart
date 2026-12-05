@@ -162,7 +162,9 @@ class _FocusScreenState extends State<FocusScreen> {
         _valueDisplayKey.currentContext?.findRenderObject() as RenderBox?;
     if (box == null || !box.hasSize) return;
     final height = (box.size.height / 4).round() * 4.0; // quantize to 4px steps
-    if (height != _measuredContentHeight) {
+    // Only grows: a content that changes its size (fuzzy time) must not send
+    // the shift back to the middle, and the room is that of the largest one.
+    if (height > (_measuredContentHeight ?? 0)) {
       setState(() {
         _measuredContentHeight = height;
         if (_pixelShiftEnabled && _pixelShiftInitialized)
@@ -433,6 +435,7 @@ class _FocusScreenState extends State<FocusScreen> {
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 if (mounted) _scheduleControlsHide();
               });
+              _measuredContentHeight = null;
               // Level set may differ (graphical clocks have tighter
               // portrait/landscape ranges) – recenter to stay safe:
               _pixelShiftIndex = _pixelShiftLevels.length ~/ 2;

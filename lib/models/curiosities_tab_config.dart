@@ -42,4 +42,9 @@ const defaultCuriositiesEntries = [
     builtinKey: BuiltinSectionKey.doomsdayClock,
   ),
   TimeValue(valueType: ValueType.doomsdayClock, zone: ZoneUtc()),
+  TimeValue(
+    valueType: ValueType.doomsdayClock,
+    zone: ZoneUtc(),
+    options: ValueOptions(remaining: true),
+  ),
 ];

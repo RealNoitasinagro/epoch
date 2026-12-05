@@ -20,8 +20,7 @@ Try these configs out, tweak them to your liking, and perhaps create your own co
 The configuration file is a flat JSON object. All keys are optional — missing keys fall back to Epoch's defaults. \
 Default values will show up in config files when a non-default value had been configured previously. \
 Values that cannot be used (wrong type, out of range, not parsable) are ignored, and the default applies.
-The import lists them. \
-Keys Epoch does not know are not reported.
+The import lists them. Keys Epoch does not know are not reported.
 
 ### Global Settings
 
@@ -229,7 +228,9 @@ Some value types have an optional part that can be shown or hidden:
 - seconds: `time`, `dateTime`, `dayMinute`, `decimalTime`, `sevenSegmentClock`, `binaryClockBcd`, `binaryClockColumns`, `binaryClockString`, `romanNumeralsTime`
 - decimals: `dayPercent`, `swatchBeats`, `newEarthTime`
 
-Whether the part is shown is decided in this order: the suffix of the value itself, then the default for its type, then *shown*. The default is `optional_part_hidden` for all types except `time` and `dateTime`: for these two, a `time_format` with seconds (`ss`) shows them, one without hides them.
+Whether the part is shown is decided in this order: the suffix of the value itself, then the default for its type, then *shown*.
+The default is `optional_part_hidden` for all types except `time` and `dateTime`: for these two,
+a `time_format` with seconds (`ss`) shows them, one without hides them.
 
 | Suffix    | Effect                                                                                      |
 |-----------|---------------------------------------------------------------------------------------------|
@@ -253,7 +254,9 @@ The details line below the value line is the time zone line (`time`, `dateTime`,
 
 ##### Remaining time of the day
 
-Some value types can show what is left until the next midnight of their zone instead of what has elapsed: `time`, `daySecond`, `dayMinute`, `dayPercent`, `decimalTime`, `swatchBeats`, `newEarthTime`, `doomsdayClock`. On other types the suffix has no effect. A value and its remaining time can be on the same tab.
+Some value types can show what is left until the next midnight of their zone instead of what has elapsed:
+`time`, `daySecond`, `dayMinute`, `dayPercent`, `decimalTime`, `swatchBeats`, `newEarthTime`, `doomsdayClock`.
+On other types the suffix has no effect. A value and its remaining time can be on the same tab.
 
 | Suffix   | Effect                                                                                                               |
 |----------|----------------------------------------------------------------------------------------------------------------------|
@@ -262,7 +265,8 @@ Some value types can show what is left until the next midnight of their zone ins
 
 ##### Fuzzy time
 
-`fuzzyTime` shows the time in words with a configurable precision. The suffix names the level; without it the default `fiveMinutes` applies. Values with different levels can be on the same tab.
+`fuzzyTime` shows the time in words with a configurable imprecision. The suffix names the level;
+without it the default `fiveMinutes` applies. Values with different levels can be on the same tab.
 
 | Suffix                         | Example at 14:27                 |
 |--------------------------------|----------------------------------|
@@ -347,6 +351,7 @@ or your own customizations of them. \
 > remaining-time setting and fuzzy time level. Label, seconds and details line do not make a difference.
 >
 > The app does not validate imported files beyond basic JSON syntax. Use with care.
+> Beware of trailing commas as they are not allowed in standard JSON.
 
 ## Contributing
 
