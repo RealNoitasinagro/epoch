@@ -1868,6 +1868,12 @@ abstract class AppLocalizations {
   /// **'Applies the selected date and time to the whole app.'**
   String get timeShiftHintApply;
 
+  /// No description provided for @timeShiftHintInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Below the time, a moment can also be entered as a number: Unix time, TAI, GPS time or a Julian date variant.\nIf several scales fit the number, choose one. Once a scale is chosen, the field shows the date and time set above on that scale.\nWhile the field and the date and time disagree, \"{apply}\" stays disabled.'**
+  String timeShiftHintInput(String apply);
+
   /// No description provided for @timeShiftHintRange.
   ///
   /// In en, this message translates to:
@@ -1897,6 +1903,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hours'**
   String get timeShiftHours;
+
+  /// No description provided for @timeShiftInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter as number'**
+  String get timeShiftInput;
+
+  /// No description provided for @timeShiftInputClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear input'**
+  String get timeShiftInputClear;
+
+  /// No description provided for @timeShiftInputNeedsScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Several scales fit: choose one'**
+  String get timeShiftInputNeedsScale;
+
+  /// No description provided for @timeShiftInputNotANumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a number'**
+  String get timeShiftInputNotANumber;
+
+  /// No description provided for @timeShiftInputOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a moment in the supported range on this scale'**
+  String get timeShiftInputOutOfRange;
+
+  /// No description provided for @timeShiftInputScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale'**
+  String get timeShiftInputScale;
 
   /// No description provided for @timeShiftMinutes.
   ///

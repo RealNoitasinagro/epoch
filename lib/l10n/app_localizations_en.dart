@@ -1049,6 +1049,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Applies the selected date and time to the whole app.';
 
   @override
+  String timeShiftHintInput(String apply) {
+    return 'Below the time, a moment can also be entered as a number: Unix time, TAI, GPS time or a Julian date variant.\nIf several scales fit the number, choose one. Once a scale is chosen, the field shows the date and time set above on that scale.\nWhile the field and the date and time disagree, \"$apply\" stays disabled.';
+  }
+
+  @override
   String timeShiftHintRange(String earliest, String latest) {
     return 'Supported range: `$earliest` to `$latest`, limited by Unix time and the available IANA time zone data.';
   }
@@ -1069,6 +1074,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timeShiftHours => 'Hours';
+
+  @override
+  String get timeShiftInput => 'Enter as number';
+
+  @override
+  String get timeShiftInputClear => 'Clear input';
+
+  @override
+  String get timeShiftInputNeedsScale => 'Several scales fit: choose one';
+
+  @override
+  String get timeShiftInputNotANumber => 'Not a number';
+
+  @override
+  String get timeShiftInputOutOfRange =>
+      'Not a moment in the supported range on this scale';
+
+  @override
+  String get timeShiftInputScale => 'Scale';
 
   @override
   String get timeShiftMinutes => 'Minutes';

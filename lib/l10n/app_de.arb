@@ -152,6 +152,13 @@
       }
     }
   },
+  "@timeShiftHintInput": {
+    "placeholders": {
+      "apply": {
+        "type": "String"
+      }
+    }
+  },
   "@timeShiftHintRange": {
     "placeholders": {
       "earliest": {
@@ -518,11 +525,18 @@
   "timeShiftFrozenSubOn": "Die in der App verwendete Zeit bleibt beim eingestellten Zeitpunkt stehen.",
   "timeShiftHint": "Mit „{apply}“ legst Du den Zeitpunkt fest, den Epoch für alle Zeitwerte verwendet – aus Vergangenheit oder Zukunft, fortlaufend oder eingefroren –, ohne die Uhr Deines Geräts zu verändern. Mit „{reset}“ kehrst Du zur Systemzeit zurück.\nDie Einstellung wird nicht von selbst gespeichert: Beim nächsten Start zeigt die App Systemzeit – es sei denn, Du hast unten auf der Seite einen Startwert gesetzt. Die gewählte Zeitzone kann auch für „lokal“ stehen.",
   "timeShiftHintApply": "Übernimmt das ausgewählte Datum und die Uhrzeit für die gesamte App.",
+  "timeShiftHintInput": "Unter der Uhrzeit lässt sich ein Zeitpunkt auch als Zahl eingeben: Unix-Zeit, TAI, GPS-Zeit oder eine Variante des Julianischen Datums.\nPassen mehrere Skalen zur Zahl, wähle eine aus. Ist eine Skala gewählt, zeigt das Feld Datum und Uhrzeit von oben auf dieser Skala.\nSolange Feld und Datum plus Uhrzeit nicht zusammenpassen, bleibt „{apply}“ gesperrt.",
   "timeShiftHintRange": "Unterstützter Bereich: `{earliest}` bis `{latest}`, begrenzt durch den Unix-Zeitstempel und die verfügbaren IANA-Zeitzonendaten.",
   "timeShiftHintReset": "Setzt die gesamte App auf Systemuhr und Systemzeitzone zurück.",
   "timeShiftHintResetToSystemDate": "Setzt das Time-Shift-Auswahl-Datum auf das Systemdatum, die Uhrzeit bleibt wie eingestellt.\nWird erst mit dem „{apply}“-Knopf wirksam.",
   "timeShiftHintResetToSystemTime": "Setzt die Time-Shift-Auswahl-Uhrzeit auf die Systemzeit, das Datum bleibt wie eingestellt.\nWird erst mit dem „{apply}“-Knopf wirksam.",
   "timeShiftHours": "Stunden",
+  "timeShiftInput": "Als Zahl eingeben",
+  "timeShiftInputClear": "Eingabe löschen",
+  "timeShiftInputNeedsScale": "Mehrere Skalen passen: bitte wählen",
+  "timeShiftInputNotANumber": "Keine Zahl",
+  "timeShiftInputOutOfRange": "Auf dieser Skala kein Zeitpunkt im unterstützten Bereich",
+  "timeShiftInputScale": "Skala",
   "timeShiftMinutes": "Minuten",
   "timeShiftOutOfRange": "Unterstützter Bereich: {earliest} bis {latest}",
   "timeShiftReset": "Zurücksetzen auf Systemuhr",

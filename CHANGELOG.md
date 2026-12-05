@@ -5,6 +5,8 @@
 ### Added
 - new value types for Civil: fuzzy time: the time in words, in six levels from "day or
   night" to "minute", and fuzzy clock: a graphical fuzzy time, five levels ([#3](https://github.com/RealNoitasinagro/epoch/issues/3))
+- Time Shift allows moments to be specified as numbers from other date-inherent value types (Unix,
+  TAI, GPS, JD variants)
 - redesigned color selection for Focus screen: reduced clutter, less disturbing for night use, more
   choices (new colors orange, magenta, violet, azure; random color, dynamic day quarter color)
 - remaining time of the day as an option for time, day second, day minute, day percent, decimal

@@ -162,4 +162,16 @@ void main() {
       expect(momentOfValue(type, value), moment, reason: type.name);
     }
   });
+
+  test('formatTimeShiftValue is read back by the parser', () {
+    final moment = DateTime.utc(2026, 11, 28, 14, 5, 9);
+    for (final type in timeShiftInputTypes) {
+      final text = formatTimeShiftValue(type, valueOfMoment(type, moment)!);
+      expect(
+        momentOfValue(type, parseTimeShiftNumber(text)!),
+        moment,
+        reason: type.name,
+      );
+    }
+  });
 }

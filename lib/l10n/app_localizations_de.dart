@@ -1057,6 +1057,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Übernimmt das ausgewählte Datum und die Uhrzeit für die gesamte App.';
 
   @override
+  String timeShiftHintInput(String apply) {
+    return 'Unter der Uhrzeit lässt sich ein Zeitpunkt auch als Zahl eingeben: Unix-Zeit, TAI, GPS-Zeit oder eine Variante des Julianischen Datums.\nPassen mehrere Skalen zur Zahl, wähle eine aus. Ist eine Skala gewählt, zeigt das Feld Datum und Uhrzeit von oben auf dieser Skala.\nSolange Feld und Datum plus Uhrzeit nicht zusammenpassen, bleibt „$apply“ gesperrt.';
+  }
+
+  @override
   String timeShiftHintRange(String earliest, String latest) {
     return 'Unterstützter Bereich: `$earliest` bis `$latest`, begrenzt durch den Unix-Zeitstempel und die verfügbaren IANA-Zeitzonendaten.';
   }
@@ -1077,6 +1082,25 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get timeShiftHours => 'Stunden';
+
+  @override
+  String get timeShiftInput => 'Als Zahl eingeben';
+
+  @override
+  String get timeShiftInputClear => 'Eingabe löschen';
+
+  @override
+  String get timeShiftInputNeedsScale => 'Mehrere Skalen passen: bitte wählen';
+
+  @override
+  String get timeShiftInputNotANumber => 'Keine Zahl';
+
+  @override
+  String get timeShiftInputOutOfRange =>
+      'Auf dieser Skala kein Zeitpunkt im unterstützten Bereich';
+
+  @override
+  String get timeShiftInputScale => 'Skala';
 
   @override
   String get timeShiftMinutes => 'Minuten';

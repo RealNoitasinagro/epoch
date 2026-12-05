@@ -23,7 +23,7 @@ const _wholeSecondTypes = {ValueType.unixSeconds, ValueType.tai, ValueType.gps};
 const _maxPlausibleNumber = 1e11;
 
 /// Longest text the input field accepts.
-// const kTimeShiftInputMaxLength = 20;
+const kTimeShiftInputMaxLength = 20;
 
 enum TimeShiftInputStatus {
   empty, // nothing entered: the chips decide
@@ -161,3 +161,9 @@ double? valueOfMoment(ValueType type, DateTime utc) => switch (type) {
   ValueType.modifiedJulianDate2000 => TimeUtils.modifiedJulianDate2000(utc),
   _ => null,
 };
+
+/// A value as the input field shows it: plain, with a dot as decimal mark.
+String formatTimeShiftValue(ValueType type, double value) =>
+    _wholeSecondTypes.contains(type)
+    ? value.round().toString()
+    : value.toStringAsFixed(5);

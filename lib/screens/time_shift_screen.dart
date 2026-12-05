@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../app/epoch_app.dart';
 import '../app/layout_constants.dart';
 import '../app/theme_colors.dart';
 import '../dialogs/dial_picker.dart';
 import '../dialogs/zone_picker.dart';
+import '../formatting/time_value_texts.dart';
 import '../formatting/value_info.dart';
 import '../l10n/app_localizations.dart';
 import '../models/time_value.dart';
 import '../settings/time_shift_start.dart';
 import '../time/effective_clock.dart';
 import '../time/seconds_ticker.dart';
+import '../time/time_shift_input.dart';
 import '../time/time_utils.dart';
 import '../time/wall_clock_in_zone.dart';
 import '../time/zone_abbreviations.dart';
@@ -19,6 +22,7 @@ import '../time_zone_search/zones.dart';
 import '../widgets/app_snack_bar.dart';
 import '../widgets/info_content.dart';
 import '../widgets/section_header.dart';
+import '../widgets/value_tiles/copy_value_button.dart';
 
 enum _TimeUnit { hour, minute, second }
 
@@ -47,6 +51,11 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
   /// count). Null as long as the user has not edited anything: the shown
   /// values then follow the live clock.
   DateTime? _editedWallClock;
+
+  final _inputController = TextEditingController();
+
+  /// The scale the user picked; null: the only fitting one, if there is one.
+  ValueType? _chosenScale;
 
   DateTime get _displayedWallClock =>
       _editedWallClock ?? wallClockOf(EffectiveClock.now().toUtc(), _zone);
@@ -104,6 +113,7 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
   @override
   void dispose() {
     SecondsTicker.instance.removeListener(_onTick);
+    _inputController.dispose();
     super.dispose();
   }
 
@@ -118,6 +128,7 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
       InfoParagraph(
         l10n.timeShiftHint(l10n.timeShiftApply, l10n.timeShiftReset),
       ),
+      InfoParagraph(l10n.timeShiftHintInput(l10n.timeShiftApply)),
       InfoParagraph(
         l10n.timeShiftHintRange(
           EffectiveClock.earliestMomentText,
@@ -205,6 +216,7 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
     // A zone with clock changes may not know that reading:
     final used = wallClockOf(instantOfWallClock(requested, _zone), _zone);
     setState(() => _editedWallClock = used);
+    _syncInputFromChips();
     final requestedText = _wallClockText(requested);
     final usedText = _wallClockText(used);
     if (requestedText != usedText) {
@@ -492,7 +504,7 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
                 child: FilledButton.tonalIcon(
                   icon: const Icon(Icons.save_outlined),
                   label: Text(l10n.timeShiftStartSave),
-                  onPressed: _saveStartValue,
+                  onPressed: _inputAllowsApply ? _saveStartValue : null,
                 ),
               ),
               const SizedBox(width: 12),
@@ -507,6 +519,193 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  /// The input as it stands, compared with the date and time shown. A moment
+  /// in the repeated hour of a clock change is the second occurrence, which
+  /// the chips cannot express: they count as the same if they read the same.
+  TimeShiftInput _evaluateInput() {
+    final result = evaluateTimeShiftInput(
+      _inputController.text,
+      _chosenScale,
+      _displayedInstant,
+    );
+    final moment = result.moment;
+    if (result.status == TimeShiftInputStatus.differsFromChips &&
+        moment != null &&
+        wallClockOf(moment, _zone) == _displayedWallClock) {
+      return (
+        status: TimeShiftInputStatus.ok,
+        scale: result.scale,
+        moment: moment,
+      );
+    }
+    return result;
+  }
+
+  bool get _inputAllowsApply {
+    final status = _evaluateInput().status;
+    return status == TimeShiftInputStatus.empty ||
+        status == TimeShiftInputStatus.ok;
+  }
+
+  /// Typing or choosing a scale: the date and time follow the input.
+  void _applyInputToChips() {
+    final moment = _evaluateInput().moment;
+    setState(() {
+      if (moment != null) _editedWallClock = wallClockOf(moment, _zone);
+    });
+  }
+
+  /// The date and time changed: where the scale is known, the field shows
+  /// the moment on it. Without a known scale the field stays as typed.
+  void _syncInputFromChips() {
+    final scale = _chosenScale ?? _evaluateInput().scale;
+    if (scale == null) return;
+    final value = valueOfMoment(scale, _displayedInstant);
+    if (value == null) return;
+    _inputController.text = formatTimeShiftValue(scale, value);
+  }
+
+  void _onScaleChosen(ValueType? scale) {
+    setState(() => _chosenScale = scale);
+    if (_inputController.text.trim().isEmpty) {
+      // Nothing typed yet: show the moment of the chips on this scale. It
+      // must stand still for that, a running clock would never match.
+      setState(() => _editedWallClock ??= _displayedWallClock);
+      _syncInputFromChips();
+    } else {
+      _applyInputToChips();
+    }
+  }
+
+  void _clearInput() {
+    _inputController.clear();
+    setState(() => _chosenScale = null);
+  }
+
+  void _copyInput({required bool withLabel}) {
+    final text = _inputController.text.trim();
+    final scale = _chosenScale ?? _evaluateInput().scale;
+    if (text.isEmpty || scale == null) return;
+    final l10n = AppLocalizations.of(context)!;
+    final label = localizedValueTypeLabel(scale, l10n);
+    Clipboard.setData(ClipboardData(text: withLabel ? '$label: $text' : text));
+    showAppSnackBar(
+      context,
+      withLabel
+          ? l10n.messageCopiedWithLabel(label)
+          : l10n.messageCopiedValueOnly(label),
+      duration: withLabel ? kSnackBarStandard : kSnackBarShort,
+    );
+  }
+
+  /// The keyboard's "done": say what is wrong, the field only shows a hint.
+  void _onInputSubmitted(String _) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (_evaluateInput().status) {
+      case TimeShiftInputStatus.notANumber:
+        showAppSnackBar(
+          context,
+          l10n.timeShiftInputNotANumber,
+          duration: kSnackBarStandard,
+        );
+      case TimeShiftInputStatus.outOfRange:
+        _showOutOfRange();
+      default:
+        break;
+    }
+  }
+
+  Widget _buildInputSection(AppLocalizations l10n) {
+    final input = _evaluateInput();
+    final message = switch (input.status) {
+      TimeShiftInputStatus.notANumber => l10n.timeShiftInputNotANumber,
+      TimeShiftInputStatus.outOfRange => l10n.timeShiftInputOutOfRange,
+      _ => null,
+    };
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: kTabHorizontalPadding,
+          ),
+          child: Row(
+            children: [
+              Expanded(child: SectionHeader(label: l10n.timeShiftInput)),
+              IconButton(
+                icon: const Icon(Icons.clear),
+                tooltip: l10n.timeShiftInputClear,
+                onPressed: _inputController.text.isEmpty && _chosenScale == null
+                    ? null
+                    : _clearInput,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        Center(
+          child: SizedBox(
+            width: 300,
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _inputController,
+                        keyboardType: const TextInputType.numberWithOptions(
+                          signed: true,
+                          decimal: true,
+                        ),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.allow(
+                            RegExp(r"[0-9.,+\- '\u00a0\u202f]"),
+                          ),
+                          LengthLimitingTextInputFormatter(
+                            kTimeShiftInputMaxLength,
+                          ),
+                        ],
+                        style: const TextStyle(fontFamily: kFontFamilyDefault),
+                        decoration: InputDecoration(
+                          errorText: message,
+                          helperText:
+                              input.status == TimeShiftInputStatus.needsScale
+                              ? l10n.timeShiftInputNeedsScale
+                              : null,
+                          isDense: true,
+                        ),
+                        onChanged: (_) => _applyInputToChips(),
+                        onSubmitted: _onInputSubmitted,
+                      ),
+                    ),
+                    CopyValueButton(
+                      tooltip: l10n.hintCopyToClipboard,
+                      color: mutedColor(context),
+                      onCopy: _copyInput,
+                    ),
+                  ],
+                ),
+                DropdownButton<ValueType>(
+                  isExpanded: true,
+                  hint: Text(l10n.timeShiftInputScale),
+                  value: _chosenScale ?? input.scale,
+                  items: [
+                    for (final type in timeShiftInputTypes)
+                      DropdownMenuItem(
+                        value: type,
+                        child: Text(localizedValueTypeLabel(type, l10n)),
+                      ),
+                  ],
+                  onChanged: _onScaleChosen,
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+      ],
     );
   }
 
@@ -586,6 +785,8 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
             ),
           ], ':'),
           const SizedBox(height: 16),
+          _buildInputSection(l10n),
+          const SizedBox(height: 16),
           SwitchListTile(
             secondary: const Icon(Icons.pause_circle_outline),
             title: Text(l10n.timeShiftFrozen),
@@ -606,7 +807,9 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
                     child: FilledButton.icon(
                       icon: const Icon(kIconTimeShift),
                       label: Text(l10n.timeShiftApply),
-                      onPressed: _canSetAppClock ? _apply : null,
+                      onPressed: _canSetAppClock && _inputAllowsApply
+                          ? _apply
+                          : null,
                     ),
                   ),
                 ),
