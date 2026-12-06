@@ -1063,7 +1063,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String timeShiftHintRange(String earliest, String latest) {
-    return 'Unterstützter Bereich: `$earliest` bis `$latest`, begrenzt durch den Unix-Zeitstempel und die verfügbaren IANA-Zeitzonendaten.';
+    return '`$earliest`\nbis\n`$latest`,\nbegrenzt durch den Unix-Zeitstempel und die verfügbaren IANA-Zeitzonendaten.';
   }
 
   @override
@@ -1100,6 +1100,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Auf dieser Skala kein Zeitpunkt im unterstützten Bereich';
 
   @override
+  String get timeShiftInputRangesHeading => 'Unterstützte Werte (Texteingabe)';
+
+  @override
   String get timeShiftInputScale => 'Skala';
 
   @override
@@ -1109,6 +1112,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String timeShiftOutOfRange(String earliest, String latest) {
     return 'Unterstützter Bereich: $earliest bis $latest';
   }
+
+  @override
+  String get timeShiftRangeHeading => 'Unterstützter Bereich (Time Shift)';
 
   @override
   String get timeShiftReset => 'Zurücksetzen auf Systemuhr';

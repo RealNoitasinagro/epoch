@@ -106,6 +106,10 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
     _frozen = EffectiveClock.isFrozen;
     _zoneAsLocal = EffectiveClock.hasVirtualLocalZone;
     _zone = EffectiveClock.isShifted ? activeTimeShiftZone : const ZoneLocal();
+    if (EffectiveClock.isShifted && EffectiveClock.isFrozen) {
+      _inputController.text = activeTimeShiftInputText;
+      _chosenScale = activeTimeShiftInputScale;
+    }
     SecondsTicker.instance.addListener(_onTick);
     _loadSavedStart();
   }
@@ -129,12 +133,19 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
         l10n.timeShiftHint(l10n.timeShiftApply, l10n.timeShiftReset),
       ),
       InfoParagraph(l10n.timeShiftHintInput(l10n.timeShiftApply)),
+      InfoHeading(l10n.timeShiftRangeHeading),
       InfoParagraph(
         l10n.timeShiftHintRange(
           EffectiveClock.earliestMomentText,
           EffectiveClock.latestMomentText,
         ),
       ),
+      InfoHeading(l10n.timeShiftInputRangesHeading),
+      for (final range in timeShiftInputRanges())
+        InfoParagraph(
+          '*${localizedValueTypeLabel(range.type, l10n)}*:\n'
+          '`${range.first}` – `${range.last}`',
+        ),
     ];
     showDialog<void>(
       context: context,
@@ -287,6 +298,8 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
       return;
     }
     activeTimeShiftZone = _zone;
+    activeTimeShiftInputText = _inputController.text;
+    activeTimeShiftInputScale = _chosenScale ?? _evaluateInput().scale;
     if (_editedWallClock == null && _frozen == EffectiveClock.isFrozen) {
       // Only "local" changes, the time stays exactly as it is:
       EffectiveClock.setVirtualLocalZone(_virtualLocalIanaZone);
@@ -302,6 +315,8 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
 
   void _resetToSystemTime() {
     EffectiveClock.reset();
+    activeTimeShiftInputText = '';
+    activeTimeShiftInputScale = null;
     Navigator.pop(context);
   }
 
@@ -618,6 +633,16 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
     }
   }
 
+  List<ValueType> _scaleChoices() {
+    final number = parseTimeShiftNumber(_inputController.text);
+    final candidates = number == null ? <ValueType>[] : candidateScales(number);
+    final choices = candidates.length > 1 ? candidates : timeShiftInputTypes;
+    final chosen = _chosenScale;
+    return chosen != null && !choices.contains(chosen)
+        ? [...choices, chosen]
+        : choices;
+  }
+
   Widget _buildInputSection(AppLocalizations l10n) {
     final input = _evaluateInput();
     final message = switch (input.status) {
@@ -647,7 +672,7 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
         const SizedBox(height: 8),
         Center(
           child: SizedBox(
-            width: 300,
+            width: 320,
             child: Column(
               children: [
                 Row(
@@ -659,14 +684,7 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
                           signed: true,
                           decimal: true,
                         ),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(
-                            RegExp(r"[0-9.,+\- '\u00a0\u202f]"),
-                          ),
-                          LengthLimitingTextInputFormatter(
-                            kTimeShiftInputMaxLength,
-                          ),
-                        ],
+                        inputFormatters: [TimeShiftInputFormatter()],
                         style: const TextStyle(fontFamily: kFontFamilyDefault),
                         decoration: InputDecoration(
                           errorText: message,
@@ -687,18 +705,36 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
                     ),
                   ],
                 ),
-                DropdownButton<ValueType>(
-                  isExpanded: true,
-                  hint: Text(l10n.timeShiftInputScale),
-                  value: _chosenScale ?? input.scale,
-                  items: [
-                    for (final type in timeShiftInputTypes)
-                      DropdownMenuItem(
-                        value: type,
-                        child: Text(localizedValueTypeLabel(type, l10n)),
+                Builder(
+                  builder: (context) {
+                    final colorScheme = Theme.of(context).colorScheme;
+                    final textStyle = Theme.of(context).textTheme.bodyMedium;
+                    final choices = _scaleChoices();
+                    final selected = _chosenScale ?? input.scale;
+                    return DropdownButton<ValueType>(
+                      isExpanded: true,
+                      hint: Text(l10n.timeShiftInputScale, style: textStyle),
+                      value: choices.contains(selected) ? selected : null,
+                      style: textStyle,
+                      iconEnabledColor: colorScheme.primary,
+                      underline: Container(
+                        height: 1,
+                        color: mutedColor(context),
                       ),
-                  ],
-                  onChanged: _onScaleChosen,
+                      items: [
+                        for (final type in choices)
+                          DropdownMenuItem(
+                            value: type,
+                            child: Text(
+                              localizedValueTypeLabel(type, l10n),
+                              style: textStyle,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                      ],
+                      onChanged: _onScaleChosen,
+                    );
+                  },
                 ),
               ],
             ),

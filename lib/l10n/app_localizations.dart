@@ -1877,7 +1877,7 @@ abstract class AppLocalizations {
   /// No description provided for @timeShiftHintRange.
   ///
   /// In en, this message translates to:
-  /// **'Supported range: `{earliest}` to `{latest}`, limited by Unix time and the available IANA time zone data.'**
+  /// **'`{earliest}`\nto\n`{latest}`,\n limited by Unix time and the available IANA time zone data.'**
   String timeShiftHintRange(String earliest, String latest);
 
   /// No description provided for @timeShiftHintReset.
@@ -1934,6 +1934,12 @@ abstract class AppLocalizations {
   /// **'Not a moment in the supported range on this scale'**
   String get timeShiftInputOutOfRange;
 
+  /// No description provided for @timeShiftInputRangesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported values (text input)'**
+  String get timeShiftInputRangesHeading;
+
   /// No description provided for @timeShiftInputScale.
   ///
   /// In en, this message translates to:
@@ -1951,6 +1957,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Supported range: {earliest} to {latest}'**
   String timeShiftOutOfRange(String earliest, String latest);
+
+  /// No description provided for @timeShiftRangeHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported range (Time Shift)'**
+  String get timeShiftRangeHeading;
 
   /// No description provided for @timeShiftReset.
   ///

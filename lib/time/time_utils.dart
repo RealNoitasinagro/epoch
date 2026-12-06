@@ -8,6 +8,8 @@ import 'zone_rules.dart';
 /// Lord Howe: 84,600 or 88,200).
 typedef DayProgress = ({int elapsedSeconds, int dayLengthSeconds});
 
+const julianDatePrecision = 5;
+
 class TimeUtils {
   static const int secondsPerNormalDay = 24 * 60 * 60; // 86400
 

@@ -155,6 +155,23 @@ void main() {
     });
   });
 
+  group('TimeShiftInputFormatter', () {
+    TextEditingValue run(String text) => TimeShiftInputFormatter()
+        .formatEditUpdate(TextEditingValue.empty, TextEditingValue(text: text));
+
+    test('a pasted label and its colon are dropped', () {
+      expect(run('GPS time (s): 1,480,578,911').text, '1,480,578,911');
+    });
+
+    test('no whitespace is left over', () {
+      expect(run('Decimal time (local) – remaining: 6ʰ21ᵐ96ˢ').text, '62196');
+    });
+
+    test('a plain number is untouched', () {
+      expect(run('1800000000').text, '1800000000');
+    });
+  });
+
   test('valueOfMoment reverses momentOfValue for every scale', () {
     final moment = DateTime.utc(2026, 11, 28, 14, 5, 9);
     for (final type in timeShiftInputTypes) {
@@ -171,6 +188,18 @@ void main() {
         momentOfValue(type, parseTimeShiftNumber(text)!),
         moment,
         reason: type.name,
+      );
+    }
+  });
+
+  test('every input scale has a range with the first before the last', () {
+    final ranges = timeShiftInputRanges();
+    expect(ranges.map((range) => range.type), timeShiftInputTypes);
+    for (final range in ranges) {
+      expect(
+        double.parse(range.first),
+        lessThan(double.parse(range.last)),
+        reason: range.type.name,
       );
     }
   });

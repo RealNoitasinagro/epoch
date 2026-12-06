@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import '../models/time_value.dart';
 import 'effective_clock.dart';
 import 'time_utils.dart';
@@ -166,4 +167,43 @@ double? valueOfMoment(ValueType type, DateTime utc) => switch (type) {
 String formatTimeShiftValue(ValueType type, double value) =>
     _wholeSecondTypes.contains(type)
     ? value.round().toString()
-    : value.toStringAsFixed(5);
+    : value.toStringAsFixed(julianDatePrecision);
+
+/// The range of values on each scale that fall into the supported period.
+List<({ValueType type, String first, String last})> timeShiftInputRanges() => [
+  for (final type in timeShiftInputTypes)
+    (
+      type: type,
+      first: formatTimeShiftValue(
+        type,
+        valueOfMoment(type, EffectiveClock.earliestMoment)!,
+      ),
+      last: formatTimeShiftValue(
+        type,
+        valueOfMoment(type, EffectiveClock.latestMoment)!,
+      ),
+    ),
+];
+
+/// Pasted values may come with their label ("GPS time (s): 1,480,578,911"):
+/// everything up to the last colon goes, then only characters of a number stay.
+class TimeShiftInputFormatter extends TextInputFormatter {
+  static final _allowed = RegExp(r"[0-9.,+\- '\u00a0\u202f]");
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    var text = newValue.text;
+    final colon = text.lastIndexOf(':');
+    if (colon >= 0) text = text.substring(colon + 1);
+    text = text.split('').where(_allowed.hasMatch).join().trim();
+    if (text == newValue.text) return newValue;
+    if (text.length > kTimeShiftInputMaxLength) return oldValue;
+    return TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+  }
+}

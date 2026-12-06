@@ -57,9 +57,5 @@ ThemeData buildNightTheme() => ThemeData(
   checkboxTheme: CheckboxThemeData(
     fillColor: WidgetStateProperty.all(_nightRed),
   ),
-  switchTheme: SwitchThemeData(
-    thumbColor: WidgetStateProperty.all(_nightRed),
-    trackColor: WidgetStateProperty.all(_nightRedDim),
-  ),
   useMaterial3: true,
 );

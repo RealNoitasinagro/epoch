@@ -1,5 +1,4 @@
 import 'dart:ui';
-
 import 'package:intl/intl.dart';
 import 'package:numerus/numerus.dart';
 import '../l10n/app_localizations.dart';
@@ -19,7 +18,6 @@ import 'value_format_settings.dart';
 class TimeValueFormatter {
   static const CommonRomanNumeralsConfig _romanNumeralsConfig =
       CommonRomanNumeralsConfig(nulla: 'N');
-  static const _julianDatePrecision = 5;
 
   /// Computes the display string for a given TimeValue at a given moment.
   static String format(
@@ -67,49 +65,49 @@ class TimeValueFormatter {
         return formatDecimal(
           TimeUtils.julianDate(utcNow),
           locale,
-          _julianDatePrecision,
+          julianDatePrecision,
           thousandsSep: thousandsSep,
         );
       case ValueType.reducedJulianDate:
         return formatDecimal(
           TimeUtils.reducedJulianDate(utcNow),
           locale,
-          _julianDatePrecision,
+          julianDatePrecision,
           thousandsSep: thousandsSep,
         );
       case ValueType.modifiedJulianDate:
         return formatDecimal(
           TimeUtils.modifiedJulianDate(utcNow),
           locale,
-          _julianDatePrecision,
+          julianDatePrecision,
           thousandsSep: thousandsSep,
         );
       case ValueType.dublinJulianDate:
         return formatDecimal(
           TimeUtils.dublinJulianDate(utcNow),
           locale,
-          _julianDatePrecision,
+          julianDatePrecision,
           thousandsSep: thousandsSep,
         );
       case ValueType.cnesJulianDate:
         return formatDecimal(
           TimeUtils.cnesJulianDate(utcNow),
           locale,
-          _julianDatePrecision,
+          julianDatePrecision,
           thousandsSep: thousandsSep,
         );
       case ValueType.ccsdsJulianDate:
         return formatDecimal(
           TimeUtils.ccsdsJulianDate(utcNow),
           locale,
-          _julianDatePrecision,
+          julianDatePrecision,
           thousandsSep: thousandsSep,
         );
       case ValueType.modifiedJulianDate2000:
         return formatDecimal(
           TimeUtils.modifiedJulianDate2000(utcNow),
           locale,
-          _julianDatePrecision,
+          julianDatePrecision,
           thousandsSep: thousandsSep,
         );
       // Curiosities

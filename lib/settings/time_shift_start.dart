@@ -13,6 +13,11 @@ const _kZoneAsLocalKey = 'time_shift_zone_as_local';
 /// shift it means nothing.
 ZoneSpec activeTimeShiftZone = const ZoneLocal();
 
+/// The input field of the Time Shift page as it was when the shift was
+/// applied. Only the page uses it, to show it again; not saved.
+String activeTimeShiftInputText = '';
+ValueType? activeTimeShiftInputScale;
+
 /// A time shift the app starts with: the moment, whether time stands still
 /// from there, and the zone the Time Shift page shows the moment in.
 class TimeShiftStart {
