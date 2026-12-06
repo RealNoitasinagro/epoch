@@ -1019,6 +1019,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get timeShiftApply => 'Apply';
 
   @override
+  String get timeShiftApplyReasonAlreadyApplied =>
+      'This Time Shift is already in effect';
+
+  @override
+  String get timeShiftApplyReasonInvalid => 'The number is not a valid value';
+
+  @override
+  String get timeShiftApplyReasonMismatch =>
+      'The number and the date and time above do not match';
+
+  @override
+  String get timeShiftApplyReasonNoChange =>
+      'Nothing to apply: date, time and zone match the system';
+
+  @override
   String get timeShiftDate => 'Date';
 
   @override

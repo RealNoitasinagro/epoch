@@ -14,12 +14,11 @@
 - new [example configs](example_configs) for fuzzy time/clock and remaining time
 
 ### Changed
-- Time Shift screen layout (help text moved into a dialog)
+- Time Shift screen layout (help text moved into a dialog and expanded, dynamic tooltips for Apply)
 - info dialogs: formatting, paragraphs, several links, and notes on the display options
   (seconds/decimals, details line, remaining time) and on leap seconds
 - external links now have tooltips showing the URL
 - CHANGELOG and README links in About dialog, new Wiki link replacing changelog link in Menu
-
 
 ### Fixed
 - copy-to-clipboard buttons: tooltip was not displayed on Android, hold to show tooltip, hold longer

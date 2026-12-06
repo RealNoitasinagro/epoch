@@ -1820,6 +1820,30 @@ abstract class AppLocalizations {
   /// **'Apply'**
   String get timeShiftApply;
 
+  /// No description provided for @timeShiftApplyReasonAlreadyApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'This Time Shift is already in effect'**
+  String get timeShiftApplyReasonAlreadyApplied;
+
+  /// No description provided for @timeShiftApplyReasonInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The number is not a valid value'**
+  String get timeShiftApplyReasonInvalid;
+
+  /// No description provided for @timeShiftApplyReasonMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The number and the date and time above do not match'**
+  String get timeShiftApplyReasonMismatch;
+
+  /// No description provided for @timeShiftApplyReasonNoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to apply: date, time and zone match the system'**
+  String get timeShiftApplyReasonNoChange;
+
   /// No description provided for @timeShiftDate.
   ///
   /// In en, this message translates to:

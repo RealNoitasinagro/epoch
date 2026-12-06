@@ -313,6 +313,24 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
     Navigator.pop(context);
   }
 
+  /// Why Apply is disabled; null while it is enabled.
+  String? _applyDisabledReason(AppLocalizations l10n) {
+    final status = _evaluateInput().status;
+    if (status != TimeShiftInputStatus.empty &&
+        status != TimeShiftInputStatus.ok) {
+      return switch (status) {
+        TimeShiftInputStatus.needsScale => l10n.timeShiftInputNeedsScale,
+        TimeShiftInputStatus.differsFromChips =>
+          l10n.timeShiftApplyReasonMismatch,
+        _ => l10n.timeShiftApplyReasonInvalid,
+      };
+    }
+    if (_canSetAppClock) return null;
+    return EffectiveClock.isShifted
+        ? l10n.timeShiftApplyReasonAlreadyApplied
+        : l10n.timeShiftApplyReasonNoChange;
+  }
+
   void _resetToSystemTime() {
     EffectiveClock.reset();
     activeTimeShiftInputText = '';
@@ -839,7 +857,8 @@ class _TimeShiftScreenState extends State<TimeShiftScreen> {
               children: [
                 Expanded(
                   child: Tooltip(
-                    message: l10n.timeShiftHintApply,
+                    message:
+                        _applyDisabledReason(l10n) ?? l10n.timeShiftHintApply,
                     child: FilledButton.icon(
                       icon: const Icon(kIconTimeShift),
                       label: Text(l10n.timeShiftApply),
