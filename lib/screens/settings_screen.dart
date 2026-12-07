@@ -933,7 +933,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 if (_lmstMode == LmstMode.manual)
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(72, 0, 16, 8),
+                    padding: const EdgeInsets.fromLTRB(72, 0, 24, 8),
                     child: Row(
                       children: [
                         Expanded(
@@ -944,13 +944,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ),
                             decoration: InputDecoration(
                               labelText: l10n.labelLongitude,
-                              suffixText: '°',
                               hintText: TimeValueFormatter.formatDecimal(
                                 8.1427,
                                 _locale.toString(),
                                 4,
                                 thousandsSep: false,
                               ),
+                              suffixText: '°',
                               isDense: true,
                             ),
                             controller: _longitudeController,
@@ -976,7 +976,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   if (_lmstMode == LmstMode.locationAccess)
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(72, 0, 16, 8),
+                      padding: const EdgeInsets.fromLTRB(72, 0, 24, 8),
                       child: Row(
                         children: [
                           if (_locationLoading)
@@ -986,14 +986,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           else if (_lmstLongitude != null)
-                            Text(
-                              TimeValueFormatter.formatDecimal(
-                                _lmstLongitude!,
-                                _locale.toString(),
-                                4,
-                                thousandsSep: false,
-                              ),
-                              style: Theme.of(context).textTheme.bodyMedium,
+                            Row(
+                              children: [
+                                Text(
+                                  TimeValueFormatter.formatDecimal(
+                                    _lmstLongitude!,
+                                    _locale.toString(),
+                                    4,
+                                    thousandsSep: false,
+                                  ),
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
+                                Text('°'),
+                              ],
                             )
                           else
                             Text(
