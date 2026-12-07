@@ -69,6 +69,7 @@ also happen to spell out **E**legant **p**resentation **o**f
 - Show any moment from 1970-01-01 to 2038-01-19 (UTC; the limits of Unix time
   and of the available IANA data) in all values – running from there, or frozen
 - Date and time are set separately, for any time zone, with calendar and dial pickers
+- Moments can also be entered as a number (Unix time, TAI, GPS time, Julian date variants)
 - Your system clock stays untouched; the title bar shows the real system time
   while Time Shift is active, the Focus screen has an optional indicator
 - Optionally redefine "local" as the chosen time zone (virtual relocation),
@@ -143,11 +144,13 @@ which ones you care about, and explains what each one means.
   without touching your system clock
 - enjoy unusual time representations like Swatch Internet Time, day seconds,
   Roman numerals or binary clocks
+- want the time the way people say it, deliberately imprecise ("quarter to three"),
+  as words or on a clock face
 - do amateur astronomy and want a single app for sidereal time, LMST and
   Julian Date – in a night mode that does not ruin your dark adaptation
 - want a bedside or desk clock with a seven-segment look and burn-in protection
 - keep an eye on the Doomsday Clock (and its history)
-- just want to know what Unix time it is right now
+- just would like to know what Unix time it is right now – and when it turns `2,000,000,000`
 
 Epoch is built around flexibility:
 rather than making choices for you, it gives you the building blocks
@@ -201,39 +204,7 @@ There are slight differences between the two sets to highlight different aspects
 
 </details>
 
-Additional screenshots in `example_configs/{de-DE,en-US}/screenshots/`:
-
-<details>
-<summary>Click to expand (English)</summary>
-
-<p>
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/en-US/screenshots/epoch_settings_home.png" width="180" alt="en epoch_settings_home.json">
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/en-US/screenshots/epoch_settings_spaceflight.png" width="180" alt="en epoch_settings_spaceflight.json">
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/en-US/screenshots/epoch_settings_special_timezones.png" width="180" alt="en epoch_settings_special_timezones.json">
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/en-US/screenshots/epoch_settings_uno.png" width="180" alt="en epoch_settings_uno.json">
-</p>
-
-<p>
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/en-US/screenshots/epoch_settings_world_clock.png" width="180" alt="en epoch_settings_world_clock.json">
-</p>
-
-</details>
-
-<details>
-<summary>Click to expand (German)</summary>
-
-<p>
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/de-DE/screenshots/epoch_settings_home.png" width="180" alt="de epoch_settings_home.json">
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/de-DE/screenshots/epoch_settings_spaceflight.png" width="180" alt="de epoch_settings_spaceflight.json">
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/de-DE/screenshots/epoch_settings_special_timezones.png" width="180" alt="de epoch_settings_special_timezones.json">
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/de-DE/screenshots/epoch_settings_uno.png" width="180" alt="de epoch_settings_uno.json">
-</p>
-
-<p>
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/de-DE/screenshots/epoch_settings_world_clock.png" width="180" alt="en epoch_settings_world_clock.json">
-</p>
-
-</details>
+Additional screenshots in `example_configs/{de-DE,en-US}/screenshots/`.
 
 
 ## Platforms

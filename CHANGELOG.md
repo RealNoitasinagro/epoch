@@ -2,33 +2,38 @@
 
 ## [Unreleased]
 
+---
+
+## [1.8.0] - 2026-12-08
+
 ### Added
 - new value types for Civil: fuzzy time: the time in words, in six levels from "day or
   night" to "minute", and fuzzy clock: a graphical fuzzy time, five levels ([#3](https://github.com/RealNoitasinagro/epoch/issues/3))
 - Time Shift allows moments to be specified as numbers from other date-inherent value types (Unix,
   TAI, GPS, JD variants)
-- redesigned color selection for Focus screen: reduced clutter, less disturbing for night use, more
-  choices (new colors orange, magenta, violet, azure; random color, dynamic day quarter color)
 - remaining time of the day as an option for time, day second, day minute, day percent, decimal
   time, Swatch beats, New Earth Time and the Doomsday Clock
+- redesigned color selection for Focus screen: reduced clutter, less disturbing for night use, more
+  choices (new colors orange, magenta, violet, azure; random color, dynamic day quarter color)
 - new [example configs](example_configs) for fuzzy time/clock and remaining time
 
 ### Changed
-- Time Shift screen layout (help text moved into a dialog and expanded, dynamic tooltips for Apply)
-- info dialogs: formatting, paragraphs, several links, and notes on the display options
-  (seconds/decimals, details line, remaining time) and on leap seconds
+- info dialogs: formatting, paragraphs, several links, notes on the display options
+  (seconds/decimals, details line, remaining time) and on leap seconds, plus IANA zone
+- Time Shift screen layout (help text moved into a dialog and expanded, dynamic tooltips for Apply,
+  time zone shown with abbreviation and offset)
 - external links now have tooltips showing the URL
 - CHANGELOG and README links in About dialog, new Wiki link replacing changelog link in Menu
 
 ### Fixed
-- copy-to-clipboard buttons: tooltip was not displayed on Android, hold to show tooltip, hold longer
+- copy-to-clipboard buttons: tooltip was not displayed on Android; hold to show tooltip, hold longer
   (1.5 s) to copy without label ([#6](https://github.com/RealNoitasinagro/epoch/issues/6))
 - wrongly typed entries in the config could make the app get stuck on a black screen; import
   now warns about values that cannot be used
 - the same value could end up twice on a tab (e.g. by resetting a standard-time value to
   automatic), and the second one was hidden in edit mode; now both are shown and edit mode
   cannot be left before the duplicate is resolved
-- low contrasts, tooltip color and headline font in night theme; brightness slider color
+- low contrasts, tooltip and switches color, headline font in night theme; brightness slider color
 
 ---
 

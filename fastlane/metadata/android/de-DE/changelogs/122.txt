@@ -1,0 +1,9 @@
+Fuzzy time, besseres Time Shift, viele UI-Verbesserungen
+
+- Fuzzy time (Zahlwörter) mit 6 Umgenauigkeitsstufen
+- Fuzzy clock: 5 grafische Fuzzy-time-Anzeigen
+- Time-Shift-Zeitpunkte mit Unix-/TAI-/GPS-/JD-Varianten-Werten
+- Mehr Fokus-Screen-Farben, zufallsgwählt, nach Tagesviertel
+- Tagesrestzeit-Option für 8 Werttypen
+- Bessere Info-Dialoge, Time-Shift-Hilfe, Kopierknopf-Hinweise
+- Behoben: falsche Config-Werte (schwarzer Screen), Duplikate, schwache Nachtdesign-Kontraste

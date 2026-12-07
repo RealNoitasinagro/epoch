@@ -1,0 +1,9 @@
+Fuzzy time, better Time Shift, numerous UI improvements
+
+- Fuzzy time (in words) with 6 levels of fuzziness
+- Fuzzy clock: 5 graphical fuzzy time representations
+- Time Shift moments as Unix, TAI, GPS, or Julian date variant numbers
+- More Focus screen colors, random or by quarter of the day
+- Remaining time of the day as option for 8 values
+- Improved: info dialogs, Time Shift help, copy button hint
+- Fixed: faulty config values (black screen), duplicates on tabs, low contrast in night theme

@@ -551,7 +551,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get infoTextNewEarthTime =>
-      'New Earth Time (NET, 1999), also called degree time, splits the day into `360 degrees`: `0°` is midnight, `180°` noon.\nA degree lasts 4 minutes and is divided into 60 intervals of 4 seconds. There are no time zones, the whole world shares the same degree time. It is based on UTC+0.';
+      'New Earth Time (NET, 1999), also called degree time, splits the day into `360 degrees`: `0°` is midnight, `180°` noon; a degree lasts 4 minutes and is divided into 60 intervals of 4 seconds.\nThere are no time zones, the whole world shares the same degree time. It is based on UTC+0.';
 
   @override
   String get infoTextOctalTime =>

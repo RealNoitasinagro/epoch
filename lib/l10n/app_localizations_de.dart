@@ -218,7 +218,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hintFocusScreenOpen =>
-      'Doppelt antippen zum Wechsel in den Fokus-Screen';
+      'Doppelt antippen zum Wechsel in den Fokus-Modus';
 
   @override
   String get hintFocusScreenToggleDecimalsOff =>
@@ -557,7 +557,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get infoTextNewEarthTime =>
-      'Die New Earth Time (NET, 1999) teilt den Tag in `360 Grad` ein: `0°` entspricht Mitternacht, `180°` ist Mittag.\nEin Grad dauert 4 Minuten und ist unterteilt in 60 Intervalle von 4 Sekunden. Es gibt keine Zeitzonen, für die ganze Welt gilt dieselbe NET-Zeit. Sie basiert auf UTC+0.';
+      'Die New Earth Time (NET, 1999) teilt den Tag in `360 Grad` ein: `0°` entspricht Mitternacht, `180°` ist Mittag; ein Grad dauert 4 Minuten und ist unterteilt in 60 Intervalle von 4 Sekunden.\nEs gibt keine Zeitzonen, für die ganze Welt gilt dieselbe NET-Zeit. Sie basiert auf UTC+0.';
 
   @override
   String get infoTextOctalTime =>
@@ -1045,7 +1045,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get timeShiftDate => 'Datum';
 
   @override
-  String get timeShiftFocusIndicator => 'Indikator im Fokus-Screen';
+  String get timeShiftFocusIndicator => 'Indikator im Fokus-Modus';
 
   @override
   String get timeShiftFocusIndicatorSub =>
