@@ -164,17 +164,191 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{no values} =1{1 value} other{{count} values}}'**
   String dataTabValueCount(num count);
 
-  /// No description provided for @dialogueAbout.
+  /// No description provided for @dialogAbout.
   ///
   /// In en, this message translates to:
-  /// **'A time display app for nerds and amateur astronomers. Displays the current time in civil, technical, and astronomical time systems.'**
-  String get dialogueAbout;
+  /// **'About'**
+  String get dialogAbout;
 
-  /// No description provided for @dialogueAboutLegalese.
+  /// No description provided for @dialogAboutChangelog.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes in each version (CHANGELOG)'**
+  String get dialogAboutChangelog;
+
+  /// No description provided for @dialogAboutLegalese.
   ///
   /// In en, this message translates to:
   /// **'© 2026 RealEarthling'**
-  String get dialogueAboutLegalese;
+  String get dialogAboutLegalese;
+
+  /// No description provided for @dialogAboutReadme.
+  ///
+  /// In en, this message translates to:
+  /// **'Description of the features (README)'**
+  String get dialogAboutReadme;
+
+  /// No description provided for @dialogAboutText.
+  ///
+  /// In en, this message translates to:
+  /// **'A feature-rich time display app for nerds and amateur astronomers. Displays (not only) the current time in civil, technical and astronomical time systems, and a few curiosities.'**
+  String get dialogAboutText;
+
+  /// No description provided for @fuzzyDayPartAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'afternoon'**
+  String get fuzzyDayPartAfternoon;
+
+  /// No description provided for @fuzzyDayPartDeepNight.
+  ///
+  /// In en, this message translates to:
+  /// **'deep night'**
+  String get fuzzyDayPartDeepNight;
+
+  /// No description provided for @fuzzyDayPartEarlyAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'early afternoon'**
+  String get fuzzyDayPartEarlyAfternoon;
+
+  /// No description provided for @fuzzyDayPartEarlyEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'early evening'**
+  String get fuzzyDayPartEarlyEvening;
+
+  /// No description provided for @fuzzyDayPartEarlyMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'early morning'**
+  String get fuzzyDayPartEarlyMorning;
+
+  /// No description provided for @fuzzyDayPartEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'evening'**
+  String get fuzzyDayPartEvening;
+
+  /// No description provided for @fuzzyDayPartLateAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'late afternoon'**
+  String get fuzzyDayPartLateAfternoon;
+
+  /// No description provided for @fuzzyDayPartLateMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'late morning'**
+  String get fuzzyDayPartLateMorning;
+
+  /// No description provided for @fuzzyDayPartMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'morning'**
+  String get fuzzyDayPartMorning;
+
+  /// No description provided for @fuzzyDayPartNight.
+  ///
+  /// In en, this message translates to:
+  /// **'night'**
+  String get fuzzyDayPartNight;
+
+  /// No description provided for @fuzzyDayPartNoon.
+  ///
+  /// In en, this message translates to:
+  /// **'midday'**
+  String get fuzzyDayPartNoon;
+
+  /// No description provided for @fuzzyLevelDayOrNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Day or night'**
+  String get fuzzyLevelDayOrNight;
+
+  /// No description provided for @fuzzyLevelEarlyOrLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Early or late'**
+  String get fuzzyLevelEarlyOrLate;
+
+  /// No description provided for @fuzzyLevelFiveMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Five minutes'**
+  String get fuzzyLevelFiveMinutes;
+
+  /// No description provided for @fuzzyLevelMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'Minute'**
+  String get fuzzyLevelMinute;
+
+  /// No description provided for @fuzzyLevelPartOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of day'**
+  String get fuzzyLevelPartOfDay;
+
+  /// No description provided for @fuzzyLevelQuarterHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter hour'**
+  String get fuzzyLevelQuarterHour;
+
+  /// No description provided for @fuzzyWordDay.
+  ///
+  /// In en, this message translates to:
+  /// **'day'**
+  String get fuzzyWordDay;
+
+  /// No description provided for @fuzzyWordHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'half past'**
+  String get fuzzyWordHalf;
+
+  /// No description provided for @fuzzyWordMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'minutes'**
+  String get fuzzyWordMinutes;
+
+  /// No description provided for @fuzzyWordNight.
+  ///
+  /// In en, this message translates to:
+  /// **'night'**
+  String get fuzzyWordNight;
+
+  /// No description provided for @fuzzyWordOClock.
+  ///
+  /// In en, this message translates to:
+  /// **'o\'clock'**
+  String get fuzzyWordOClock;
+
+  /// No description provided for @fuzzyWordOneMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'one minute'**
+  String get fuzzyWordOneMinute;
+
+  /// No description provided for @fuzzyWordPast.
+  ///
+  /// In en, this message translates to:
+  /// **'past'**
+  String get fuzzyWordPast;
+
+  /// No description provided for @fuzzyWordQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'quarter'**
+  String get fuzzyWordQuarter;
+
+  /// No description provided for @fuzzyWordTo.
+  ///
+  /// In en, this message translates to:
+  /// **'to'**
+  String get fuzzyWordTo;
 
   /// No description provided for @hintAboutThisValue.
   ///
@@ -215,7 +389,7 @@ abstract class AppLocalizations {
   /// No description provided for @hintCopyToClipboard.
   ///
   /// In en, this message translates to:
-  /// **'Copy · Long-press for value only, no label'**
+  /// **'Copy · Hold longer for value only, no label'**
   String get hintCopyToClipboard;
 
   /// No description provided for @hintDeselect.
@@ -266,6 +440,24 @@ abstract class AppLocalizations {
   /// **'Edit time value'**
   String get hintEditTimeValue;
 
+  /// No description provided for @hintFocusScreenColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get hintFocusScreenColor;
+
+  /// No description provided for @hintFocusScreenColorDayQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes with the quarter of the day'**
+  String get hintFocusScreenColorDayQuarter;
+
+  /// No description provided for @hintFocusScreenColorRandom.
+  ///
+  /// In en, this message translates to:
+  /// **'A different color at every start'**
+  String get hintFocusScreenColorRandom;
+
   /// No description provided for @hintFocusScreenDetailsOff.
   ///
   /// In en, this message translates to:
@@ -313,6 +505,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hold to display seconds'**
   String get hintFocusScreenToggleSecondsOn;
+
+  /// No description provided for @hintHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get hintHelp;
 
   /// No description provided for @hintMatchAlsoCity.
   ///
@@ -422,6 +620,18 @@ abstract class AppLocalizations {
   /// **'Timezone-dependent value'**
   String get hintZoneIndicator;
 
+  /// No description provided for @infoLeapSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'UTC occasionally got a leap second added to follow the Earth\'s slowing rotation, 27 since 1972, the last one at the end of 2016. In October 2026, the *General Conference on Weights and Measures* decided to stop adding them from 2027.'**
+  String get infoLeapSeconds;
+
+  /// No description provided for @infoLinkAnalogClock24h.
+  ///
+  /// In en, this message translates to:
+  /// **'https://en.wikipedia.org/wiki/24-hour_analog_dial'**
+  String get infoLinkAnalogClock24h;
+
   /// No description provided for @infoLinkBinaryClockBcd.
   ///
   /// In en, this message translates to:
@@ -488,6 +698,12 @@ abstract class AppLocalizations {
   /// **'https://en.wikipedia.org/wiki/Julian_day'**
   String get infoLinkJulianDate;
 
+  /// No description provided for @infoLinkLeapSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'https://en.wikipedia.org/wiki/Leap_second'**
+  String get infoLinkLeapSeconds;
+
   /// No description provided for @infoLinkLmst.
   ///
   /// In en, this message translates to:
@@ -524,6 +740,12 @@ abstract class AppLocalizations {
   /// **'https://en.wikipedia.org/wiki/Roman_numerals'**
   String get infoLinkRomanNumeralsTime;
 
+  /// No description provided for @infoLinkSevenSegmentClock.
+  ///
+  /// In en, this message translates to:
+  /// **'https://en.wikipedia.org/wiki/Segment_display#Seven-segment_display'**
+  String get infoLinkSevenSegmentClock;
+
   /// No description provided for @infoLinkSwatchBeats.
   ///
   /// In en, this message translates to:
@@ -542,118 +764,226 @@ abstract class AppLocalizations {
   /// **'https://en.wikipedia.org/wiki/Unix_time'**
   String get infoLinkUnixSeconds;
 
+  /// No description provided for @infoOptionDecimals.
+  ///
+  /// In en, this message translates to:
+  /// **'The decimals can be hidden, globally per value type in Settings, or for this value in edit mode. Hidden decimals are cut off, not rounded.'**
+  String get infoOptionDecimals;
+
+  /// No description provided for @infoOptionDetailsAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'The detail line below the value line shows the same angle in degrees. It can be hidden for this value in edit mode.'**
+  String get infoOptionDetailsAngle;
+
+  /// No description provided for @infoOptionDetailsDate.
+  ///
+  /// In en, this message translates to:
+  /// **'The detail line below the value line shows the ISO week number (weeks start on Monday, week 1 contains the first Thursday) and the day of the year. It can be hidden globally or for this value.'**
+  String get infoOptionDetailsDate;
+
+  /// No description provided for @infoOptionDetailsZone.
+  ///
+  /// In en, this message translates to:
+  /// **'The detail line below the value line can show either the time zone display (abbreviation and/or UTC offset), or a notice within 7 days before a clock change. The time zone display can be configured globally (a particular format, or hidden). It can also be hidden for this value only. The clock change notice is shown regardless.'**
+  String get infoOptionDetailsZone;
+
+  /// No description provided for @infoOptionFuzzyClockLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'The imprecision level can be set for each value in edit mode (default: *Five minutes*).\n*Day or night*, *Part of day* and *Early or late* fill a sector of a 24-hour dial; *Quarter hour* and *Five minutes* point the hour hand at the cell and mark the minutes with an arc.'**
+  String get infoOptionFuzzyClockLevel;
+
+  /// No description provided for @infoOptionFuzzyTimeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'The imprecision level can be set for each value in edit mode (default: *Five minutes*).\nAt 14:27:\n*Day or night*: `day`\n*Part of day*: `afternoon`\n*Early or late*: `early afternoon`\n*Quarter hour*: `half past two`\n*Five minutes*: `twenty-five past two`\n*Minute*: `twenty-seven minutes past two`'**
+  String get infoOptionFuzzyTimeLevel;
+
+  /// No description provided for @infoOptionRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'This value type can show what is left until the next midnight of its time zone instead of what has elapsed (edit mode: \"Show what is left of the day\").'**
+  String get infoOptionRemaining;
+
+  /// No description provided for @infoOptionSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'The seconds can be hidden, globally per value type in Settings, or for this value in edit mode.'**
+  String get infoOptionSeconds;
+
+  /// No description provided for @infoRemainingDayMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: from `1,440:00` at midnight down to `0:01`. On a day with a clock change it starts at `1,380:00` or `1,500:00` (Lord Howe: `1,410:00` or `1,470:00`; Troll: `1,320:00` or `1,560:00`).'**
+  String get infoRemainingDayMinute;
+
+  /// No description provided for @infoRemainingDayPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: from `100.000` at midnight down to just above `0`. The notice from above regarding the real day length applies here as well.'**
+  String get infoRemainingDayPercent;
+
+  /// No description provided for @infoRemainingDaySecond.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: from `86,400` at midnight down to `1`. On a day with a clock change it starts at `82,800` or `90,000` (Lord Howe: `84,600` or `88,200`; Troll: `79,200` or `93,600`).'**
+  String get infoRemainingDaySecond;
+
+  /// No description provided for @infoRemainingDecimalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: from `10ʰ00ᵐ00ˢ` at midnight down to `0ʰ00ᵐ01ˢ`; together with the elapsed time it always adds up to 10 decimal hours.'**
+  String get infoRemainingDecimalTime;
+
+  /// No description provided for @infoRemainingDoomsdayClock.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: the time to midnight as a duration, e.g. `00:01:25`.'**
+  String get infoRemainingDoomsdayClock;
+
+  /// No description provided for @infoRemainingNewEarthTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: from `360°` at midnight UTC down to just above `0°`.'**
+  String get infoRemainingNewEarthTime;
+
+  /// No description provided for @infoRemainingSwatchBeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: from `1,000` at midnight BMT down to just above `0`, without the `@` that marks a moment.'**
+  String get infoRemainingSwatchBeats;
+
+  /// No description provided for @infoRemainingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: a duration without AM/PM, from `24:00:00` at midnight down to `00:00:01`; on a day with a clock change `23:00:00` or `25:00:00` (Lord Howe: `23:30:00` or `24:30:00`; Troll: `22:00:00` or `26:00:00`).'**
+  String get infoRemainingTime;
+
   /// No description provided for @infoTextAnalogClock12h.
   ///
   /// In en, this message translates to:
-  /// **'The current time in the selected timezone as an analog clock with a 12-hour face. The hour hand turns twice a day; from noon on, \"+12\" appears below the 12.'**
+  /// **'The current time in the selected time zone as an analog clock with a 12-hour face.\nThe hour hand turns twice a day; from noon on, \"+12\" appears below the 12.'**
   String get infoTextAnalogClock12h;
 
   /// No description provided for @infoTextAnalogClock24h.
   ///
   /// In en, this message translates to:
-  /// **'The current time in the selected timezone as an analog clock with a 24-hour face. The hour hand turns once a day. Minutes and seconds are read on the outer scale, hours on the inner one.'**
+  /// **'The current time in the selected time zone as an analog clock with a 24-hour face.\nThe hour hand turns once a day. Minutes and seconds are read on the outer scale, hours on the inner one.'**
   String get infoTextAnalogClock24h;
 
   /// No description provided for @infoTextBinaryClockBcd.
   ///
   /// In en, this message translates to:
-  /// **'Hours, minutes and seconds of the selected timezone as on a wall clock (24 hours of 60 minutes of 60 seconds), each decimal digit in binary (BCD, binary-coded decimal) in its own column of circles. Lit circles stand for 1, unlit circles for 0. The bottom circle is worth 2^0 = 1, above it 2^1 = 2, 2^2 = 4 etc.; a digit is the sum of its lit circles. Tens digits need 2 or 3 bits, units digits 4.'**
+  /// **'Hours, minutes and seconds of the selected time zone as on a wall clock (24 hours of 60 minutes of 60 seconds), each decimal digit in binary (BCD, binary-coded decimal) in its own column of circles.\nLit circles stand for `1`, unlit circles for `0`. The bottom circle is worth 2^0 = 1, above it 2^1 = 2, 2^2 = 4 etc.; a digit is the sum of its lit circles. Tens digits need 2 or 3 bits, units digits 4.'**
   String get infoTextBinaryClockBcd;
 
   /// No description provided for @infoTextBinaryClockColumns.
   ///
   /// In en, this message translates to:
-  /// **'Hours, minutes and seconds of the selected timezone as on a wall clock (24 hours of 60 minutes of 60 seconds), each as one binary number in its own column (5 bits for hours, 6 for minutes and seconds). Lit circles stand for 1, unlit circles for 0. The bottom circle is worth 2^0 = 1, above it 2^1 = 2, 2^2 = 4 etc.; a number is the sum of its lit circles.'**
+  /// **'Hours, minutes and seconds of the selected time zone as on a wall clock (24 hours of 60 minutes of 60 seconds), each as one binary number in its own column of circles (5 bits for hours, 6 for minutes and seconds).\nLit circles stand for `1`, unlit circles for `0`. The bottom circle is worth 2^0 = 1, above it 2^1 = 2, 2^2 = 4 etc.; a number is the sum of its lit circles.'**
   String get infoTextBinaryClockColumns;
 
   /// No description provided for @infoTextBinaryClockString.
   ///
   /// In en, this message translates to:
-  /// **'Hours, minutes and seconds of the selected timezone as on a wall clock (24 hours of 60 minutes of 60 seconds), each written as a binary number with 5, 6 and 6 digits. The rightmost digit of a number is worth 2^0 = 1, to its left 2^1 = 2, 2^2 = 4 etc. Example: 10110:110000:010111 is 22:48:23.'**
+  /// **'Hours, minutes and seconds of the selected time zone as on a wall clock (24 hours of 60 minutes of 60 seconds), each written as a binary number with 5, 6 and 6 digits.\nThe rightmost digit of a number is worth 2^0 = 1, to its left 2^1 = 2, 2^2 = 4 etc. Example: `10110:110000:010111` is 22:48:23.'**
   String get infoTextBinaryClockString;
 
   /// No description provided for @infoTextCcsdsJulianDate.
   ///
   /// In en, this message translates to:
-  /// **'CCSDS Julian Date (CCSDS JD) = JD − 2,436,204.5 (epoch: 1958-01-01 00:00:00 UT). Introduced by the Consultative Committee for Space Data Systems (CCSDS) for standardized spacecraft time codes, using 1958 as the historical reference date of International Atomic Time (TAI).'**
+  /// **'CCSDS Julian Date (CCSDS JD) = JD − 2,436,204.5 (epoch: `1958-01-01 00:00:00 UT`).\nIntroduced by the *Consultative Committee for Space Data Systems (CCSDS)* for standardized spacecraft time codes, using 1958 as the historical reference date of International Atomic Time (TAI).'**
   String get infoTextCcsdsJulianDate;
 
   /// No description provided for @infoTextCnesJulianDate.
   ///
   /// In en, this message translates to:
-  /// **'CNES Julian Date (CNES JD) = JD − 2,433,282.5 (epoch: 1950-01-01 00:00:00 UT). Introduced by the French space agency CNES as a compact day count for spaceflight calculations, using the beginning of 1950 as its reference epoch.'**
+  /// **'CNES Julian Date (CNES JD) = JD − 2,433,282.5 (epoch: `1950-01-01 00:00:00 UT`).\nIntroduced by the French space agency *CNES* as a compact day count for spaceflight calculations, using the beginning of 1950 as its reference epoch.'**
   String get infoTextCnesJulianDate;
 
   /// No description provided for @infoTextDate.
   ///
   /// In en, this message translates to:
-  /// **'The current calendar date in the selected timezone, by default with the ISO week number (weeks start on Monday, week 1 contains the first Thursday) and the day of the year below.'**
+  /// **'The current calendar date in the selected time zone.'**
   String get infoTextDate;
 
   /// No description provided for @infoTextDateTime.
   ///
   /// In en, this message translates to:
-  /// **'The current date and time in the selected timezone, combined in one value. Useful e.g. for world clock tabs and copying a complete timestamp to the clipboard.'**
+  /// **'The current date and time in the selected time zone, combined in one value.\nUseful e.g. for world clock tabs and copying a complete timestamp to the clipboard.'**
   String get infoTextDateTime;
 
   /// No description provided for @infoTextDayMinute.
   ///
   /// In en, this message translates to:
-  /// **'Minutes elapsed since midnight in the selected timezone, from 0 to 1,439. On a day with a clock change the last minute is 1,379 or 1,499 (Lord Howe: 1,409 or 1,469; Troll: 1,319 or 1,559).'**
+  /// **'Minutes elapsed since midnight in the selected time zone, from `0` to `1,439`.\nOn a day with a clock change the last minute is `1,379` or `1,499` (Lord Howe: `1,409` or `1,469`; Troll: `1,319` or `1,559`).'**
   String get infoTextDayMinute;
 
   /// No description provided for @infoTextDayPercent.
   ///
   /// In en, this message translates to:
-  /// **'Percentage of the day elapsed in the selected timezone, from 0 to just under 100. It relates to the real length of the day: on a day with a clock change that is 23 or 25 hours (Lord Howe: 23.5 or 24.5; Troll: 22 or 26), not 24.'**
+  /// **'Percentage of the day elapsed in the selected time zone, from `0` to just under `100`.\nIt relates to the real length of the day: on a day with a clock change that is 23 or 25 hours (Lord Howe: 23.5 or 24.5; Troll: 22 or 26), not 24.'**
   String get infoTextDayPercent;
 
   /// No description provided for @infoTextDaySecond.
   ///
   /// In en, this message translates to:
-  /// **'Seconds elapsed since midnight in the selected timezone, from 0 to 86,399. On a day with a clock change the last second is 82,799 or 89,999 (Lord Howe: 84,599 or 88,199; Troll: 79,199 or 93,599).'**
+  /// **'Seconds elapsed since midnight in the selected time zone, from `0` to `86,399`.\nOn a day with a clock change the last second is `82,799` or `89,999` (Lord Howe: `84,599` or `88,199`; Troll: `79,199` or `93,599`).'**
   String get infoTextDaySecond;
 
   /// No description provided for @infoTextDecimalTime.
   ///
   /// In en, this message translates to:
-  /// **'Decimal time, briefly in use in France in the 1790s, divides the day into 10 decimal hours of 100 decimal minutes of 100 decimal seconds, from 0h 00m 00s to 9h 99m 99s. On a normal day a decimal second lasts 0.864 s; on a day with a clock change the decimal day stretches or shrinks with the real day.'**
+  /// **'Decimal time, briefly in use in France in the 1790s, divides the day into 10 decimal hours of 100 decimal minutes of 100 decimal seconds, from `0ʰ00ᵐ00ˢ` to `9ʰ99ᵐ99ˢ`.\nOn a normal day a decimal second lasts 0.864 s; on a day with a clock change the decimal day stretches or shrinks with the real day.'**
   String get infoTextDecimalTime;
 
   /// No description provided for @infoTextDoomsdayClock.
   ///
   /// In en, this message translates to:
-  /// **'The Doomsday Clock is a symbol of how close humanity is to self-destruction, set by the Bulletin of the Atomic Scientists since 1947. Epoch shows the setting as a time of day; latest: 23:58:35, i.e. 85 seconds to midnight (January 2026). With Time Shift, historical settings are shown.'**
+  /// **'The Doomsday Clock is a symbol of how close humanity is to self-destruction, set by the *Bulletin of the Atomic Scientists* since 1947.\nEpoch shows the setting as a time of day; latest: `23:58:35`, i.e. `85` seconds to midnight (January 2026). With Time Shift, historical settings are shown.'**
   String get infoTextDoomsdayClock;
 
   /// No description provided for @infoTextDublinJulianDate.
   ///
   /// In en, this message translates to:
-  /// **'Dublin Julian Date (DJD) = JD − 2,415,020 (epoch: 1899-12-31 12:00:00 UT). Defined by the International Astronomical Union (IAU) in 1955 at its Dublin meeting as a convenient day count for astronomical calculations.'**
+  /// **'Dublin Julian Date (DJD) = JD − 2,415,020 (epoch: `1899-12-31 12:00:00 UT`).\nDefined by the *International Astronomical Union (IAU)* in 1955 at its Dublin meeting as a convenient day count for astronomical calculations.'**
   String get infoTextDublinJulianDate;
+
+  /// No description provided for @infoTextFuzzyClock.
+  ///
+  /// In en, this message translates to:
+  /// **'The current time in the selected time zone, as a deliberately imprecise clock that shows the same fuzzy time as the *Fuzzy time* value.\nUp to *Early or late* there is no hand, only the filled part of the day. The hour hand of the finer levels points at the middle of the cell, not at the exact time. There are no seconds, and the minute level is left to the analog clocks.'**
+  String get infoTextFuzzyClock;
+
+  /// No description provided for @infoTextFuzzyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'The current time in the selected time zone the way people say it, deliberately imprecise: from just `day` or `night` to `twenty-seven minutes past two`.\nIt always uses the 12-hour dial, whatever the time format, and shows no seconds. Noon and midnight are both `twelve` unless a part of the day is shown. Parts of the day have fixed boundaries, the same in every language: daytime is 06:00 to 22:00.'**
+  String get infoTextFuzzyTime;
 
   /// No description provided for @infoTextGmst.
   ///
   /// In en, this message translates to:
-  /// **'Greenwich Mean Sidereal Time (GMST) – the hour angle of the vernal equinox at Greenwich, i.e. which part of the sky is overhead there. A sidereal day lasts 23 h 56 min 4.09 s, almost 4 minutes less than a solar day, so GMST gains about 3 min 56 s per day on the clock and runs through one more day than the clock over a year.'**
+  /// **'Greenwich Mean Sidereal Time (GMST) – the hour angle of the vernal equinox at Greenwich, i.e. which part of the sky is overhead there.\nA sidereal day lasts 23 h 56 min 4.09 s, almost 4 minutes less than a solar day, so GMST gains about 3 min 56 s per day on the clock and runs through one more day than the clock over a year.'**
   String get infoTextGmst;
 
   /// No description provided for @infoTextGps.
   ///
   /// In en, this message translates to:
-  /// **'GPS time counts seconds since 1980-01-06 00:00:00 UTC without any leap seconds. It matched UTC at the start; UTC has since added 18 leap seconds, so GPS time is 18 s ahead of UTC and 19 s behind TAI. From 2027 UTC adds no more leap seconds, so the gap stays at 18 s.'**
+  /// **'GPS time counts seconds since `1980-01-06 00:00:00 UTC` without any leap seconds.\nIt matched UTC at the start; UTC has since added 18 leap seconds, so GPS time is 18 s ahead of UTC and 19 s behind TAI.'**
   String get infoTextGps;
 
   /// No description provided for @infoTextHexadecimalTime.
   ///
   /// In en, this message translates to:
-  /// **'Seconds elapsed since midnight in the selected timezone, shown in base 16 (hexadecimal) and grouped in pairs from the right: from 0_00_00 to 1_51_7F on a normal day. A day with a clock change ends earlier or later.'**
+  /// **'Seconds elapsed since midnight in the selected time zone, shown in base 16 (hexadecimal) and grouped in pairs from the right: from `0_00_00` to `1_51_7F` on a normal day.\nA day with a clock change ends earlier or later.'**
   String get infoTextHexadecimalTime;
 
   /// No description provided for @infoTextJulianDate.
   ///
   /// In en, this message translates to:
-  /// **'Julian Date (JD) counts days since noon on January 1, 4713 BC in the proleptic Julian calendar (epoch: -4712-01-01 12:00:00 UT). The standard time reference in astronomy for calculating intervals between events. A JD is the Julian day number plus the fraction of a day since the preceding noon UT; at midnight UT it therefore ends in .5.'**
+  /// **'Julian Date (JD) counts days since noon on January 1, 4713 BC in the proleptic Julian calendar (epoch: `-4712-01-01 12:00:00 UT`).\nThe standard time reference in astronomy for calculating intervals between events. A JD is the Julian day number plus the fraction of a day since the preceding noon UT; at midnight UT it therefore ends in .5.'**
   String get infoTextJulianDate;
 
   /// No description provided for @infoTextLmst.
@@ -665,68 +995,74 @@ abstract class AppLocalizations {
   /// No description provided for @infoTextModifiedJulianDate.
   ///
   /// In en, this message translates to:
-  /// **'Modified Julian Date (MJD) = JD − 2,400,000.5 (epoch: 1858-11-17 00:00:00 UT). Starts at midnight rather than noon, and has smaller numbers. Introduced by the Smithsonian Astrophysical Observatory in 1957 for satellite tracking, including the orbit of Sputnik.'**
+  /// **'Modified Julian Date (MJD) = JD − 2,400,000.5 (epoch: `1858-11-17 00:00:00 UT`).\nStarts at midnight rather than noon, and has smaller numbers. Introduced by the *Smithsonian Astrophysical Observatory* in 1957 for satellite tracking, including the orbit of Sputnik.'**
   String get infoTextModifiedJulianDate;
 
   /// No description provided for @infoTextModifiedJulianDate2000.
   ///
   /// In en, this message translates to:
-  /// **'Modified Julian Date 2000 (MJD2000) = JD − 2,451,544.5 or MJD − 51,544 (epoch: 2000-01-01 00:00:00 UTC). Used in geodesy, geophysics, and spaceflight to simplify calculations with smaller numbers by shifting the reference to the beginning of the year 2000.'**
+  /// **'Modified Julian Date 2000 (MJD2000) = JD − 2,451,544.5 or MJD − 51,544 (epoch: `2000-01-01 00:00:00 UTC`).\nUsed in geodesy, geophysics, and spaceflight to simplify calculations with smaller numbers by shifting the reference to the beginning of the year 2000.'**
   String get infoTextModifiedJulianDate2000;
 
   /// No description provided for @infoTextNewEarthTime.
   ///
   /// In en, this message translates to:
-  /// **'New Earth Time (NET, 1999), also called degree time, splits the day into 360 degrees: 0° is midnight, 180° noon. A degree lasts 4 minutes and is divided into 60 intervals of 4 seconds. There are no time zones: the whole world shares the same degree time. It is based on UTC+0.'**
+  /// **'New Earth Time (NET, 1999), also called degree time, splits the day into `360 degrees`: `0°` is midnight, `180°` noon; a degree lasts 4 minutes and is divided into 60 intervals of 4 seconds.\nThere are no time zones, the whole world shares the same degree time. It is based on UTC+0.'**
   String get infoTextNewEarthTime;
 
   /// No description provided for @infoTextOctalTime.
   ///
   /// In en, this message translates to:
-  /// **'Seconds elapsed since midnight in the selected timezone, shown in base 8 (octal) with six digits: from 000000 to 250577 on a normal day. A day with a clock change ends earlier or later.'**
+  /// **'Seconds elapsed since midnight in the selected time zone, shown in base 8 (octal) with six digits: from `000000` to `250577` on a normal day.\nA day with a clock change ends earlier or later.'**
   String get infoTextOctalTime;
 
   /// No description provided for @infoTextReducedJulianDate.
   ///
   /// In en, this message translates to:
-  /// **'Reduced Julian Date (RJD) = JD − 2,400,000 (epoch: 1858-11-16 12:00:00 UT). A simple reduction of the Julian Date used mainly in astronomy to make the numbers shorter, while retaining the original noon-based start of the Julian day.'**
+  /// **'Reduced Julian Date (RJD) = JD − 2,400,000 (epoch: `1858-11-16 12:00:00 UT`).\nA simple reduction of the Julian Date used mainly in astronomy to make the numbers shorter, while retaining the original noon-based start of the Julian day.'**
   String get infoTextReducedJulianDate;
 
   /// No description provided for @infoTextRomanNumeralsTime.
   ///
   /// In en, this message translates to:
-  /// **'The current time in the selected timezone, shown in Roman numerals. Roman numerals have no zero, so, as medieval scholars did, N for nulla (Latin for \'none\') stands in for it.'**
+  /// **'The current time in the selected time zone, shown in Roman numerals.\nRoman numerals have no zero, so, as medieval scholars did, `N` for *nulla* (Latin for \'none\') stands in for it.'**
   String get infoTextRomanNumeralsTime;
 
   /// No description provided for @infoTextSevenSegmentClock.
   ///
   /// In en, this message translates to:
-  /// **'The current time in the selected timezone in alarm clock design.'**
+  /// **'The current time in the selected time zone in alarm clock design.'**
   String get infoTextSevenSegmentClock;
 
   /// No description provided for @infoTextSwatchBeats.
   ///
   /// In en, this message translates to:
-  /// **'Swatch Internet Time (1998) divides the day into 1000 .beats of 86.4 seconds each. There are no time zones: the whole world shares the same .beat time. It is based on UTC+1, which Swatch calls Biel Mean Time (BMT).'**
+  /// **'Swatch Internet Time (1998) divides the day into 1000 .beats of 86.4 seconds each, from `@0` to `@999`.\nThere are no time zones, the whole world shares the same .beat time. It is based on UTC+1, which Swatch calls Biel Mean Time (BMT).'**
   String get infoTextSwatchBeats;
 
   /// No description provided for @infoTextTai.
   ///
   /// In en, this message translates to:
-  /// **'International Atomic Time (TAI, French: Temps Atomique International) is a continuous scale without leap seconds: atomic clocks just keep ticking, and it is UTC that gets adjusted, so TAI is 37 s ahead of UTC. Epoch shows TAI the way Unix time counts (seconds since 1970-01-01 00:00:00 UTC), i.e. Unix time plus 37. According to a decision by the General Conference on Weights and Measures in October 2026, there will be no more leap seconds, so the 37 s stay.'**
+  /// **'International Atomic Time (TAI, French: *Temps Atomique International*) is a continuous scale without leap seconds.\nAtomic clocks just keep ticking, and it is UTC that gets adjusted, so TAI is 37 s ahead of UTC. Epoch shows TAI the way Unix time counts (seconds since `1970-01-01 00:00:00 UTC`), i.e. Unix time plus 37.'**
   String get infoTextTai;
 
   /// No description provided for @infoTextTime.
   ///
   /// In en, this message translates to:
-  /// **'The current time in the selected timezone, by default with the time zone abbreviation and UTC offset below. Within 7 days before a clock change, a notice about it replaces them.'**
+  /// **'The current time in the selected time zone.'**
   String get infoTextTime;
 
   /// No description provided for @infoTextUnixSeconds.
   ///
   /// In en, this message translates to:
-  /// **'Seconds since the Unix epoch, 1970-01-01 00:00:00 UTC. Unix time counts every day as exactly 86,400 seconds and ignores leap seconds. A signed 32-bit counter overflows on 2038-01-19 at 03:14:07 UTC (the \"Year 2038 problem\"); Time Shift stops there, too.'**
+  /// **'Seconds since the Unix epoch, `1970-01-01 00:00:00 UTC`.\nUnix time counts every day as exactly 86,400 seconds and ignores leap seconds. A signed 32-bit counter overflows on 2038-01-19 at 03:14:07 UTC (the \"Year 2038 problem\"); Time Shift stops there, too.'**
   String get infoTextUnixSeconds;
+
+  /// No description provided for @infoZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone of this value: `{zone}`'**
+  String infoZone(String zone);
 
   /// No description provided for @labelDay.
   ///
@@ -758,11 +1094,23 @@ abstract class AppLocalizations {
   /// **'tomorrow'**
   String get labelDstChangeTomorrow;
 
+  /// No description provided for @labelFuzzyTimePrecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Imprecision'**
+  String get labelFuzzyTimePrecision;
+
   /// No description provided for @labelHours.
   ///
   /// In en, this message translates to:
   /// **'HH'**
   String get labelHours;
+
+  /// No description provided for @labelInfoDisplayOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Display options'**
+  String get labelInfoDisplayOptions;
 
   /// No description provided for @labelLocal.
   ///
@@ -812,6 +1160,12 @@ abstract class AppLocalizations {
   /// **'Next clock changes'**
   String get labelNextClockChanges;
 
+  /// No description provided for @labelRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'remaining'**
+  String get labelRemaining;
+
   /// No description provided for @labelSeconds.
   ///
   /// In en, this message translates to:
@@ -830,6 +1184,12 @@ abstract class AppLocalizations {
   /// **'Show details line'**
   String get labelShowDetails;
 
+  /// No description provided for @labelShowRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Show what is left of the day'**
+  String get labelShowRemaining;
+
   /// No description provided for @labelShowSeconds.
   ///
   /// In en, this message translates to:
@@ -842,17 +1202,29 @@ abstract class AppLocalizations {
   /// **'YYYY'**
   String get labelYear;
 
-  /// No description provided for @messageAlreadyDisplayed.
+  /// No description provided for @linkWiki.
   ///
   /// In en, this message translates to:
-  /// **'This value is already displayed.'**
-  String get messageAlreadyDisplayed;
+  /// **'Wiki'**
+  String get linkWiki;
 
-  /// No description provided for @messageCopiedToClipboard.
+  /// No description provided for @messageCopiedValueOnly.
   ///
   /// In en, this message translates to:
-  /// **'Copied: {label}'**
-  String messageCopiedToClipboard(String label);
+  /// **'Copied value only: {label}'**
+  String messageCopiedValueOnly(String label);
+
+  /// No description provided for @messageCopiedWithLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied with label: {label}\nHold the button longer to copy the value only.'**
+  String messageCopiedWithLabel(String label);
+
+  /// No description provided for @messageDuplicateValue.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{label}\" is shown twice. Change or remove one of the two values to finish editing. Clock change mode, remaining time of the day and precision of fuzzy time make values different; label, seconds and details line do not.'**
+  String messageDuplicateValue(String label);
 
   /// No description provided for @messageEmptyTab.
   ///
@@ -881,7 +1253,7 @@ abstract class AppLocalizations {
   /// No description provided for @messageNoTimezone.
   ///
   /// In en, this message translates to:
-  /// **'No matching timezone found.'**
+  /// **'No matching timezone found'**
   String get messageNoTimezone;
 
   /// No description provided for @messagePatternNeedsHour.
@@ -931,6 +1303,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings imported'**
   String get messageSettingsImported;
+
+  /// No description provided for @messageSettingsImportedIgnored.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Settings imported, 1 value ignored: {keys}} other{Settings imported, {count} values ignored: {keys}}}'**
+  String messageSettingsImportedIgnored(int count, String keys);
 
   /// No description provided for @messageSettingsReset.
   ///
@@ -1015,12 +1393,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unix Epoch'**
   String get sectionUnix;
-
-  /// No description provided for @settingsAbout.
-  ///
-  /// In en, this message translates to:
-  /// **'About'**
-  String get settingsAbout;
 
   /// No description provided for @settingsCustomFormat.
   ///
@@ -1346,12 +1718,6 @@ abstract class AppLocalizations {
   /// **'Value display'**
   String get settingsValueDisplay;
 
-  /// No description provided for @settingsWhatsNew.
-  ///
-  /// In en, this message translates to:
-  /// **'What\'s New'**
-  String get settingsWhatsNew;
-
   /// No description provided for @settingsZoneDisplayMode.
   ///
   /// In en, this message translates to:
@@ -1454,6 +1820,30 @@ abstract class AppLocalizations {
   /// **'Apply'**
   String get timeShiftApply;
 
+  /// No description provided for @timeShiftApplyReasonAlreadyApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'This Time Shift is already in effect'**
+  String get timeShiftApplyReasonAlreadyApplied;
+
+  /// No description provided for @timeShiftApplyReasonInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The number is not a valid value'**
+  String get timeShiftApplyReasonInvalid;
+
+  /// No description provided for @timeShiftApplyReasonMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The number and the date and time above do not match'**
+  String get timeShiftApplyReasonMismatch;
+
+  /// No description provided for @timeShiftApplyReasonNoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to apply: date, time and zone match the system'**
+  String get timeShiftApplyReasonNoChange;
+
   /// No description provided for @timeShiftDate.
   ///
   /// In en, this message translates to:
@@ -1493,7 +1883,7 @@ abstract class AppLocalizations {
   /// No description provided for @timeShiftHint.
   ///
   /// In en, this message translates to:
-  /// **'\"{apply}\" sets the moment Epoch uses for all time values – from the past or the future, running or frozen – without changing your device\'s clock. You can return to the system time at any time with \"{reset}\". The setting is not saved by itself: after a restart, Epoch shows the system time – unless you saved a start value (below). The chosen time zone can also stand in for \"local\".'**
+  /// **'\"{apply}\" sets the moment Epoch uses for all time values – from the past or the future, running or frozen – without changing your device\'s clock. You can return to the system time at any time with \"{reset}\".\nThe setting is not saved by itself: after a restart, Epoch shows the system time – unless you saved a start value (at the bottom of the page). The chosen time zone can also stand in for \"local\".'**
   String timeShiftHint(String apply, String reset);
 
   /// No description provided for @timeShiftHintApply.
@@ -1502,10 +1892,16 @@ abstract class AppLocalizations {
   /// **'Applies the selected date and time to the whole app.'**
   String get timeShiftHintApply;
 
+  /// No description provided for @timeShiftHintInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Below the time, a moment can also be entered as a number: Unix time, TAI, GPS time or a Julian date variant.\nIf several scales fit the number, choose one. Once a scale is chosen, the field shows the date and time set above on that scale.\nWhile the field and the date and time disagree, \"{apply}\" stays disabled.'**
+  String timeShiftHintInput(String apply);
+
   /// No description provided for @timeShiftHintRange.
   ///
   /// In en, this message translates to:
-  /// **'Supported range: {earliest} to {latest}, limited by Unix time and the available IANA time zone data.'**
+  /// **'`{earliest}`\nto\n`{latest}`,\n limited by Unix time and the available IANA time zone data.'**
   String timeShiftHintRange(String earliest, String latest);
 
   /// No description provided for @timeShiftHintReset.
@@ -1532,6 +1928,48 @@ abstract class AppLocalizations {
   /// **'Hours'**
   String get timeShiftHours;
 
+  /// No description provided for @timeShiftInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter as number'**
+  String get timeShiftInput;
+
+  /// No description provided for @timeShiftInputClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear input'**
+  String get timeShiftInputClear;
+
+  /// No description provided for @timeShiftInputNeedsScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Several scales fit: choose one'**
+  String get timeShiftInputNeedsScale;
+
+  /// No description provided for @timeShiftInputNotANumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a number'**
+  String get timeShiftInputNotANumber;
+
+  /// No description provided for @timeShiftInputOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a moment in the supported range on this scale'**
+  String get timeShiftInputOutOfRange;
+
+  /// No description provided for @timeShiftInputRangesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported values (text input)'**
+  String get timeShiftInputRangesHeading;
+
+  /// No description provided for @timeShiftInputScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale'**
+  String get timeShiftInputScale;
+
   /// No description provided for @timeShiftMinutes.
   ///
   /// In en, this message translates to:
@@ -1543,6 +1981,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Supported range: {earliest} to {latest}'**
   String timeShiftOutOfRange(String earliest, String latest);
+
+  /// No description provided for @timeShiftRangeHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported range (Time Shift)'**
+  String get timeShiftRangeHeading;
 
   /// No description provided for @timeShiftReset.
   ///
@@ -1735,6 +2179,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dublin Julian Date'**
   String get valueTypeDublinJulianDate;
+
+  /// No description provided for @valueTypeFuzzyClock.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuzzy clock'**
+  String get valueTypeFuzzyClock;
+
+  /// No description provided for @valueTypeFuzzyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuzzy time'**
+  String get valueTypeFuzzyTime;
 
   /// No description provided for @valueTypeGmst.
   ///

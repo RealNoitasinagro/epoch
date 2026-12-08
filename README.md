@@ -18,9 +18,9 @@ also happen to spell out **E**legant **p**resentation **o**f
 
 ## Highlights
 
-- **31 time values in one app** – civil, technical, astronomical and curious:
+- **33 time values in one app** – civil, technical, astronomical and curious:
   from Unix time, TAI and GPS time to sidereal time, Julian Date variants,
-  Swatch Internet Time and the Doomsday Clock
+  Swatch Internet Time, fuzzy time and the Doomsday Clock
 - **Your own time zone engine** – every IANA time zone, found by city, country,
   capital, name, abbreviation or UTC offset (English and German), with its own
   IANA database that does not depend on your device's system updates
@@ -37,8 +37,8 @@ also happen to spell out **E**legant **p**resentation **o**f
 
 ### Time systems
 - **Civil** – date (with ISO week and day of the year), time, date & time,
-  day second, day minute, day percent, seven-segment clock, analog clocks (12 or 24-hour face);
-  for any time zone
+  day second, day minute, day percent, seven-segment clock, analog clocks (12 or 24-hour face),
+  fuzzy time and fuzzy clock; for any time zone
 - **Technical** – Unix time, International Atomic Time (TAI), GPS time
   (with historical leap seconds)
 - **Astronomical** – Greenwich and Local Mean Sidereal Time (GMST, LMST),
@@ -49,6 +49,7 @@ also happen to spell out **E**legant **p**resentation **o**f
   and the Doomsday Clock
 - On days with a clock change, day second, day minute, day percent and decimal/octal/hexadecimal
   time use the real length of the day (23 or 25 hours, Lord Howe: 23.5 or 24.5, Troll: 22 or 26)
+- Many of the Civil types, and some of the Curiosities, can show the remaining time of the day
 
 ### Time zones
 - Search by city, country, capital, zone name or abbreviation (also historical
@@ -68,6 +69,7 @@ also happen to spell out **E**legant **p**resentation **o**f
 - Show any moment from 1970-01-01 to 2038-01-19 (UTC; the limits of Unix time
   and of the available IANA data) in all values – running from there, or frozen
 - Date and time are set separately, for any time zone, with calendar and dial pickers
+- Moments can also be entered as a number (Unix time, TAI, GPS time, Julian date variants)
 - Your system clock stays untouched; the title bar shows the real system time
   while Time Shift is active, the Focus screen has an optional indicator
 - Optionally redefine "local" as the chosen time zone (virtual relocation),
@@ -128,7 +130,7 @@ also happen to spell out **E**legant **p**resentation **o**f
 ## What makes Epoch different?
 
 Most clock apps show you one or two time formats.
-Epoch shows you 31 different time values simultaneously, lets you pick exactly
+Epoch shows you 33 different time values simultaneously, lets you pick exactly
 which ones you care about, and explains what each one means.
 
 **Epoch is for you if you...**
@@ -142,11 +144,13 @@ which ones you care about, and explains what each one means.
   without touching your system clock
 - enjoy unusual time representations like Swatch Internet Time, day seconds,
   Roman numerals or binary clocks
+- want the time the way people say it, deliberately imprecise ("quarter to three"),
+  as words or on a clock face
 - do amateur astronomy and want a single app for sidereal time, LMST and
   Julian Date – in a night mode that does not ruin your dark adaptation
 - want a bedside or desk clock with a seven-segment look and burn-in protection
 - keep an eye on the Doomsday Clock (and its history)
-- just want to know what Unix time it is right now
+- just would like to know what Unix time it is right now – and when it turns `2,000,000,000`
 
 Epoch is built around flexibility:
 rather than making choices for you, it gives you the building blocks
@@ -200,39 +204,7 @@ There are slight differences between the two sets to highlight different aspects
 
 </details>
 
-Additional screenshots in `example_configs/{de-DE,en-US}/screenshots/`:
-
-<details>
-<summary>Click to expand (English)</summary>
-
-<p>
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/en-US/screenshots/epoch_settings_home.png" width="180" alt="en epoch_settings_home.json">
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/en-US/screenshots/epoch_settings_spaceflight.png" width="180" alt="en epoch_settings_spaceflight.json">
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/en-US/screenshots/epoch_settings_special_timezones.png" width="180" alt="en epoch_settings_special_timezones.json">
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/en-US/screenshots/epoch_settings_uno.png" width="180" alt="en epoch_settings_uno.json">
-</p>
-
-<p>
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/en-US/screenshots/epoch_settings_world_clock.png" width="180" alt="en epoch_settings_world_clock.json">
-</p>
-
-</details>
-
-<details>
-<summary>Click to expand (German)</summary>
-
-<p>
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/de-DE/screenshots/epoch_settings_home.png" width="180" alt="de epoch_settings_home.json">
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/de-DE/screenshots/epoch_settings_spaceflight.png" width="180" alt="de epoch_settings_spaceflight.json">
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/de-DE/screenshots/epoch_settings_special_timezones.png" width="180" alt="de epoch_settings_special_timezones.json">
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/de-DE/screenshots/epoch_settings_uno.png" width="180" alt="de epoch_settings_uno.json">
-</p>
-
-<p>
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/example_configs/de-DE/screenshots/epoch_settings_world_clock.png" width="180" alt="en epoch_settings_world_clock.json">
-</p>
-
-</details>
+Additional screenshots in `example_configs/{de-DE,en-US}/screenshots/`.
 
 
 ## Platforms

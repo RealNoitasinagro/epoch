@@ -1,1 +1,1 @@
-Zeitanzeige für Nerds: Unix, Sternzeit, Binäruhren und mehr.
+Zeitanzeige für Nerds: Unix, Sternzeit, Binäruhren, Fuzzy time und mehr.

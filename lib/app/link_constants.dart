@@ -1,0 +1,10 @@
+const repoLink = 'https://github.com/RealNoitasinagro/epoch';
+const wikiLink = '$repoLink/wiki';
+const issuesLink = '$repoLink/issues';
+const readmeLink = '$repoLink#readme';
+const changelogLink = '$repoLink/blob/main/CHANGELOG.md';
+const commitLinkText = 'Commit (GitHub)';
+const timezoneLink = 'https://pub.dev/packages/timezone';
+const timezoneLinkText = 'timezone package website';
+const ianaLink = 'https://www.iana.org/time-zones';
+const ianaLinkText = 'IANA Time Zones website';

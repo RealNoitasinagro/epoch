@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import '../../app/layout_constants.dart';
 import '../../l10n/app_localizations.dart';
-import '../../layout_constants.dart';
-import '../../models/app_settings.dart';
 import '../../models/time_value.dart';
+import '../../settings/app_settings.dart';
+import '../../time/fuzzy_time.dart';
 import 'analog_clock.dart';
 import 'binary_coded_decimal_clock.dart';
 import 'binary_columns_clock.dart';
+import 'fuzzy_clock.dart';
 import 'seven_segment_clock.dart';
 
 /// Builds the clock widget of a graphical [ValueType]. [focusSize] selects the
@@ -18,7 +20,8 @@ Widget buildGraphicalClock({
   required bool hourFormat24,
   required Color segmentColor,
   bool focusSize = false,
-  Color? dayQuarterColor
+  Color? dayQuarterColor,
+  FuzzyTimeLevel fuzzyLevel = kDefaultFuzzyTimeLevel,
 }) {
   return switch (valueType) {
     ValueType.sevenSegmentClock => SevenSegmentClock(
@@ -34,8 +37,17 @@ Widget buildGraphicalClock({
     ValueType.analogClock12h || ValueType.analogClock24h => AnalogClock(
       now: now,
       scale: valueType == ValueType.analogClock12h
-          ? AnalogClockScale.twelveHour : AnalogClockScale.twentyFourHour,
+          ? AnalogClockScale.twelveHour
+          : AnalogClockScale.twentyFourHour,
       showSeconds: showSeconds,
+      color: segmentColor,
+      diameter: focusSize
+          ? kGraphicalAnalogClockDiameterFocus
+          : kGraphicalAnalogClockDiameterDefault,
+    ),
+    ValueType.fuzzyClock => FuzzyClock(
+      now: now,
+      level: fuzzyLevel,
       color: segmentColor,
       diameter: focusSize
           ? kGraphicalAnalogClockDiameterFocus
@@ -64,11 +76,13 @@ Widget buildGraphicalClock({
 }
 
 /// Foreground color of the seven-segment clock for the theme setting.
-Color graphicalClockColor(AppThemeMode themeMode, Brightness systemBrightness) =>
-    switch (themeMode) {
-      AppThemeMode.light  => Colors.black,
-      AppThemeMode.dark   => Colors.white,
-      AppThemeMode.night  => kColorNightRed,
-      AppThemeMode.system => systemBrightness == Brightness.dark
-          ? Colors.white : Colors.black,
-    };
+Color graphicalClockColor(
+  AppThemeMode themeMode,
+  Brightness systemBrightness,
+) => switch (themeMode) {
+  AppThemeMode.light => Colors.black,
+  AppThemeMode.dark => Colors.white,
+  AppThemeMode.night => kColorNightRed,
+  AppThemeMode.system =>
+    systemBrightness == Brightness.dark ? Colors.white : Colors.black,
+};

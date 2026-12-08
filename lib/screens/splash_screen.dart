@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import '../layout_constants.dart';
+import '../app/layout_constants.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -35,20 +35,19 @@ class _SplashScreenState extends State<SplashScreen> {
             child: SizedBox(
               width: 260,
               height: 260,
-              child: Image.asset(
-                'assets/icon/epoch_icon_splash.png',
-                fit: BoxFit.contain,
-              ),
+              child: Image.asset(kAppIconSplash, fit: BoxFit.contain),
             ),
           ),
           Positioned(
-            left: 0, right: 0, bottom: 32,
+            left: 0,
+            right: 0,
+            bottom: 32,
             child: Text(
               _version,
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: kColorNightRed,
-                fontFamily: fontFamilyDefault,
+                fontFamily: kFontFamilyDefault,
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
               ),

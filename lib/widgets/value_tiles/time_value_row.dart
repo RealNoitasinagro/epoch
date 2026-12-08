@@ -1,0 +1,188 @@
+import 'package:flutter/material.dart';
+import 'package:timezone/timezone.dart' as tz;
+import '../../app/epoch_app.dart';
+import '../../app/layout_constants.dart';
+import '../../app/theme_colors.dart';
+import '../../formatting/time_value_formatter.dart';
+import '../../formatting/time_value_texts.dart';
+import '../../formatting/value_info.dart';
+import '../../l10n/app_localizations.dart';
+import '../../models/time_value.dart';
+import '../../screens/focus_screen.dart';
+import '../../time/effective_clock.dart';
+import '../../time/time_utils.dart';
+import '../../time/zone_abbreviations.dart';
+import '../../time/zone_rules.dart';
+import '../../time/zoned_moment.dart';
+import '../info_content.dart';
+import '../section_header.dart';
+
+abstract class TimeValueRow extends StatelessWidget {
+  final TimeValue timeValue;
+  final DateTime now;
+
+  const TimeValueRow({super.key, required this.timeValue, required this.now});
+
+  void showInfo(BuildContext context, AppLocalizations l10n) {
+    final localIanaZone = EpochApp.of(context).localIanaZone;
+    final moment = ZonedMoment.of(timeValue, now, localIanaZone);
+    String? ianaZoneId = moment.ianaZone;
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true,
+        title: Text(timeValue.localizedDisplayLabel(l10n)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            InfoContent(blocks: buildInfoBlocks(timeValue, l10n, ianaZoneId)),
+            if (ianaZoneId != null &&
+                timeValue.timezoneClockChangeMode ==
+                    TimezoneClockChangeMode.auto)
+              ..._buildDstTransitionsSection(ianaZoneId, ctx, l10n),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void openFocusScreen(BuildContext context, String locale) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => FocusScreen(timeValue: timeValue, locale: locale),
+        fullscreenDialog: true,
+      ),
+    );
+  }
+
+  List<Widget> _buildDstTransitionsSection(
+    String ianaZone,
+    BuildContext context,
+    AppLocalizations l10n,
+  ) {
+    final app = EpochApp.of(context);
+    final settings = app.formatSettings;
+    final transitions = TimeUtils.nextDstTransitions(
+      ianaZone,
+      EffectiveClock.now().toUtc(),
+      count: 4,
+    );
+    if (transitions.isEmpty) return [];
+
+    final textTheme = Theme.of(context).textTheme;
+    final locale = l10n.localeName;
+
+    Widget transitionRow(DateTime utcTime) {
+      final DateTime localTime = localWallClockAt(
+        utcTime,
+        settings.localIanaZone,
+      ); // time in the zone "local" stands for
+      final tz.TZDateTime zonedTime = TimeUtils.inZone(
+        utcTime,
+        ianaZone,
+      ); // time in the named zone
+
+      final wallClock = TimeUtils.wallClockAroundTransition(ianaZone, utcTime);
+      final sameDay =
+          wallClock.before.year == wallClock.after.year &&
+          wallClock.before.month == wallClock.after.month &&
+          wallClock.before.day == wallClock.after.day;
+      final abbrs = TimeUtils.dstTransitionAbbreviations(ianaZone, utcTime);
+      final abbrBefore = localizeTimezoneAbbr(abbrs.before, l10n.localeName);
+      final abbrAfter = localizeTimezoneAbbr(abbrs.after, l10n.localeName);
+
+      // Abbreviation and offset, as in the time zone search: tells apart the
+      // two occurrences of a repeated hour even if the abbreviations are unfamiliar.
+      String describeWallClock(
+        DateTime wall,
+        String abbreviation,
+        Duration offset,
+      ) {
+        final zone =
+            '$abbreviation ${formatUtcOffset(offset, withUtcPrefix: true)}';
+        return sameDay
+            ? TimeValueFormatter.formatTime(
+                settings.hourFormat24,
+                wall.hour,
+                wall.minute,
+                wall.second,
+                tzSuffix: zone,
+              )
+            : TimeValueFormatter.formatDateTime(
+                settings.hourFormat24,
+                locale,
+                wall,
+                zone,
+              );
+      }
+
+      final zonedStr =
+          '${TimeValueFormatter.formatDate(locale, wallClock.after)}\n'
+          '  ${describeWallClock(wallClock.before, abbrBefore.padRight(5), wallClock.offsetBefore)}\n'
+          '→ ${describeWallClock(wallClock.after, abbrAfter.padRight(5), wallClock.offsetAfter)}';
+
+      final localStr = TimeValueFormatter.formatDateTime(
+        settings.hourFormat24,
+        locale,
+        localTime,
+        null,
+      );
+      // Only show local time if it differs from zoned time (different day or hour):
+      final showLocal =
+          zonedTime.day != localTime.day ||
+          zonedTime.hour != localTime.hour ||
+          zonedTime.month != localTime.month;
+
+      final localAbbrAtTransition = () {
+        try {
+          final localLoc = tz.getLocation(settings.localIanaZone);
+          final abbr = tz.TZDateTime.from(
+            utcTime,
+            localLoc,
+          ).timeZone.abbreviation;
+          return localizeTimezoneAbbr(abbr, l10n.localeName);
+        } catch (_) {
+          return '';
+        }
+      }();
+
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            zonedStr,
+            style: textTheme.bodySmall?.copyWith(
+              fontFamily: kFontFamilyDefault,
+            ),
+          ),
+          if (showLocal)
+            Text(
+              '(= ${l10n.labelLocal.toLowerCase()}: $localStr $localAbbrAtTransition)',
+              style: textTheme.bodySmall?.copyWith(
+                fontFamily: kFontFamilyDefault,
+                color: mutedColor(context),
+              ),
+            ),
+        ],
+      );
+    }
+
+    return [
+      const SizedBox(height: 24),
+      SectionHeader(label: l10n.labelNextClockChanges),
+      const SizedBox(height: 8),
+      for (var index = 0; index < transitions.length; index++) ...[
+        if (index > 0) const Divider(height: 16),
+        transitionRow(transitions[index]),
+      ],
+    ];
+  }
+}

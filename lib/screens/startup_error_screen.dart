@@ -1,12 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../app_themes.dart';
-import '../build_info.dart';
+import '../app/app_themes.dart';
+import '../app/build_info.dart';
+import '../app/layout_constants.dart';
+import '../app/link_constants.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/system_locale.dart';
-import '../layout_constants.dart';
-import '../link_constants.dart';
+import '../widgets/app_snack_bar.dart';
 import '../widgets/link_text.dart';
 
 /// Shown instead of a blank screen when the app cannot start, e.g. because
@@ -23,14 +24,16 @@ class StartupErrorScreen extends StatelessWidget {
   });
 
   static AppLocalizations _localizations() => lookupAppLocalizations(
-      supportedSystemLocale(fallback: const Locale('en')));
+    supportedSystemLocale(fallback: const Locale('en')),
+  );
 
   @override
   Widget build(BuildContext context) {
     final l10n = _localizations();
     final textTheme = Theme.of(context).textTheme;
     final platform = kIsWeb
-        ? 'web (${defaultTargetPlatform.name})' : defaultTargetPlatform.name;
+        ? 'web (${defaultTargetPlatform.name})'
+        : defaultTargetPlatform.name;
     final details = '$kBuildInfo\n$platform\n\n$error\n\n$stackTrace';
     return Scaffold(
       body: SafeArea(
@@ -41,12 +44,16 @@ class StartupErrorScreen extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(Icons.error_outline,
-                      color: Theme.of(context).colorScheme.error),
+                  Icon(
+                    Icons.error_outline,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(l10n.startupErrorTitle,
-                        style: textTheme.titleLarge),
+                    child: Text(
+                      l10n.startupErrorTitle,
+                      style: textTheme.titleLarge,
+                    ),
                   ),
                 ],
               ),
@@ -60,7 +67,9 @@ class StartupErrorScreen extends StatelessWidget {
                   child: SelectableText(
                     details,
                     style: const TextStyle(
-                        fontFamily: fontFamilyDefault, fontSize: 12),
+                      fontFamily: kFontFamilyDefault,
+                      fontSize: 12,
+                    ),
                   ),
                 ),
               ),
@@ -70,13 +79,14 @@ class StartupErrorScreen extends StatelessWidget {
                 label: Text(l10n.startupErrorCopy),
                 onPressed: () async {
                   await Clipboard.setData(
-                      ClipboardData(text: '$issuesLink\n\n$details')
+                    ClipboardData(text: '$issuesLink\n\n$details'),
                   );
                   if (!context.mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                    content: Text(l10n.startupErrorCopied),
-                    behavior: SnackBarBehavior.floating,
-                  ));
+                  showAppSnackBar(
+                    context,
+                    l10n.startupErrorCopied,
+                    duration: kSnackBarShort,
+                  );
                 },
               ),
             ],

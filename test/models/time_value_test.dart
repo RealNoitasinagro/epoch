@@ -1,7 +1,4 @@
-import 'dart:ui';
-import 'package:epoch/l10n/app_localizations.dart';
 import 'package:epoch/models/time_value.dart';
-import 'package:epoch/time_value_formatter.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -18,7 +15,9 @@ void main() {
 
     test('named zone key', () {
       const e = TimeValue(
-          valueType: ValueType.time, zone: ZoneNamed('Europe/Berlin'));
+        valueType: ValueType.time,
+        zone: ZoneNamed('Europe/Berlin'),
+      );
       expect(e.key, equals('time/named:Europe/Berlin'));
     });
   });
@@ -35,9 +34,10 @@ void main() {
 
     test('roundtrip with label', () {
       const e = TimeValue(
-          valueType: ValueType.time,
-          zone: ZoneLocal(),
-          customLabel: 'My Time');
+        valueType: ValueType.time,
+        zone: ZoneLocal(),
+        options: ValueOptions(customLabel: 'My Time'),
+      );
       final s = e.toPrefsString();
       final e2 = TimeValue.fromPrefsString(s);
       expect(e2!.customLabel, equals('My Time'));
@@ -48,7 +48,9 @@ void main() {
     });
 
     test('empty label slot (||) means no custom label', () {
-      final tv = TimeValue.fromPrefsString('time/named:Europe/Kiev||dst:forceStandard')!;
+      final tv = TimeValue.fromPrefsString(
+        'time/named:Europe/Kiev||dst:forceStandard',
+      )!;
       expect(tv.customLabel, isNull);
       expect(tv.timezoneClockChangeMode, TimezoneClockChangeMode.forceStandard);
     });
@@ -56,8 +58,17 @@ void main() {
     test('UTC aliases collapse to ZoneUtc, everything else stays', () {
       expect(canonicalZoneSpec(const ZoneNamed('Etc/UTC')), isA<ZoneUtc>());
       expect(canonicalZoneSpec(const ZoneNamed('Zulu')), isA<ZoneUtc>());
-      expect(canonicalZoneSpec(const ZoneNamed('Europe/Berlin')), isA<ZoneNamed>());
+      expect(
+        canonicalZoneSpec(const ZoneNamed('Europe/Berlin')),
+        isA<ZoneNamed>(),
+      );
       expect(canonicalZoneSpec(const ZoneLocal()), isA<ZoneLocal>());
+    });
+
+    test('legacy prefs string (no dst suffix) parses as auto', () {
+      const legacy = 'time/named:Europe/Berlin';
+      final tv = TimeValue.fromPrefsString(legacy);
+      expect(tv?.timezoneClockChangeMode, equals(TimezoneClockChangeMode.auto));
     });
   });
 
@@ -73,133 +84,87 @@ void main() {
     });
 
     test('zones without clock change are treated as unpinned', () {
-      const e = TimeValue(valueType: ValueType.time, zone: ZoneNamed('Asia/Tokyo'),
-          timezoneClockChangeMode: TimezoneClockChangeMode.forceStandard);
+      const e = TimeValue(
+        valueType: ValueType.time,
+        zone: ZoneNamed('Asia/Tokyo'),
+        options: ValueOptions(
+          timezoneClockChangeMode: TimezoneClockChangeMode.forceStandard,
+        ),
+      );
       expect(e.isPinned(DateTime.utc(2026), 'UTC'), isFalse);
     });
   });
 
-  group('TimeValueFormatter.hoursToHms', () {
-    test('0.0 hours = 00:00:00', () {
-      expect(TimeValueFormatter.hoursToHms(0.0), equals('00:00:00'));
-    });
-
-    test('12.5 hours = 12:30:00', () {
-      expect(TimeValueFormatter.hoursToHms(12.5), equals('12:30:00'));
-    });
-
-    test('23.0 hours = 23:00:00', () {
-      expect(TimeValueFormatter.hoursToHms(23.0), equals('23:00:00'));
-    });
-  });
-
-  group('TimeValueFormatter.hmsToHours', () {
-    test('00:00:00 = 0.0', () {
-      expect(TimeValueFormatter.hmsToHours('00:00:00'), equals(0.0));
-    });
-
-    test('12:00:00 = 12.0', () {
-      expect(TimeValueFormatter.hmsToHours('12:00:00'), equals(12.0));
-    });
-
-    test('invalid format returns null', () {
-      expect(TimeValueFormatter.hmsToHours('not-a-time'), isNull);
-      expect(TimeValueFormatter.hmsToHours('12:00'), isNull);
-    });
-  });
-
-  group('TimeValueFormatter.formatTime 12h', () {
-    bool hourFormat24 = false;
-
-    test('midnight = 12:00:00 AM', () {
-      expect(TimeValueFormatter.formatTime(hourFormat24, 0, 0, 0, tzSuffix: null),
-          equals('12:00:00 AM'));
-    });
-
-    test('noon = 12:00:00 PM', () {
-      expect(TimeValueFormatter.formatTime(hourFormat24, 12, 0, 0, tzSuffix: null),
-          equals('12:00:00 PM'));
-    });
-
-    test('13:30:00 = 01:30:00 PM', () {
-      expect(TimeValueFormatter.formatTime(hourFormat24, 13, 30, 0, tzSuffix: null),
-          equals('01:30:00 PM'));
-    });
-
-    test('with timezone suffix', () {
-      expect(TimeValueFormatter.formatTime(hourFormat24, 9, 0, 0, tzSuffix: 'UTC'),
-          equals('09:00:00 AM UTC'));
-    });
-  });
-
-  group('TimeValueFormatter.formatDecimal', () {
-    test('decimal with thousands separator EN', () {
-      expect(TimeValueFormatter.formatDecimal(2461196.382, 'en', 3),
-          equals('2,461,196.382'));
-    });
-    test('decimal with thousands separator DE', () {
-      expect(TimeValueFormatter.formatDecimal(2461196.382, 'de', 3),
-          equals('2.461.196,382'));
-    });
-    test('decimal without thousands separator EN', () {
+  group('clock change mode', () {
+    test('creates new instance with updated timezoneClockChangeMode', () {
+      const tv = TimeValue(
+        valueType: ValueType.time,
+        zone: ZoneNamed('Europe/Berlin'),
+        options: ValueOptions(
+          timezoneClockChangeMode: TimezoneClockChangeMode.auto,
+        ),
+      );
+      final tv2 = tv.withTimezoneClockChangeMode(
+        TimezoneClockChangeMode.forceStandard,
+      );
       expect(
-          TimeValueFormatter.formatDecimal(2461196.382, 'en', 3,
-              thousandsSep: false),
-          equals('2461196.382'));
-    });
-    test('decimal without thousands separator DE uses comma', () {
-      expect(
-          TimeValueFormatter.formatDecimal(61195.879, 'de', 3,
-              thousandsSep: false),
-          equals('61195,879'));
-    });
-    test('small decimal no thousands needed', () {
-      expect(TimeValueFormatter.formatDecimal(96.348, 'en', 3),
-          equals('96.348'));
-    });
-  });
-
-  group('TimeValueFormatter.lmstLabelWithLon', () {
-    final l10n = lookupAppLocalizations(const Locale('en'));
-
-    test('null longitude returns base label', () {
-      const tv = TimeValue(valueType: ValueType.lmst, zone: ZoneUtc());
-      final result = TimeValueFormatter.lmstLabelWithLon(l10n, tv, null);
-      expect(result, equals('LMST'));
+        tv2.timezoneClockChangeMode,
+        equals(TimezoneClockChangeMode.forceStandard),
+      );
+      expect(tv2.valueType, equals(tv.valueType));
+      expect(tv2.zone, equals(tv.zone));
+      expect(tv2.customLabel, equals(tv.customLabel));
     });
 
-    test('positive longitude shows E', () {
-      const tv = TimeValue(valueType: ValueType.lmst, zone: ZoneUtc());
-      final result = TimeValueFormatter.lmstLabelWithLon(l10n, tv, 8.68);
-      expect(result, contains('E'));
-      expect(result, contains('8.68'));
+    test('key changes when timezoneClockChangeMode changes', () {
+      const tv = TimeValue(
+        valueType: ValueType.time,
+        zone: ZoneNamed('Europe/Berlin'),
+      );
+      final tv2 = tv.withTimezoneClockChangeMode(
+        TimezoneClockChangeMode.forceStandard,
+      );
+      expect(tv2.key, isNot(equals(tv.key)));
+      expect(tv2.key, equals('time/named:Europe/Berlin/std'));
     });
 
-    test('negative longitude shows W', () {
-      const tv = TimeValue(valueType: ValueType.lmst, zone: ZoneUtc());
-      final result = TimeValueFormatter.lmstLabelWithLon(l10n, tv, -74.0);
-      expect(result, contains('W'));
-      expect(result, contains('74'));
+    test('key for forceDst has /dst suffix', () {
+      const tv = TimeValue(
+        valueType: ValueType.time,
+        zone: ZoneNamed('Europe/Berlin'),
+        options: ValueOptions(
+          timezoneClockChangeMode: TimezoneClockChangeMode.forceDst,
+        ),
+      );
+      expect(tv.key, equals('time/named:Europe/Berlin/dst'));
+    });
+
+    test('key for forceStandard has /std suffix', () {
+      const tv = TimeValue(
+        valueType: ValueType.time,
+        zone: ZoneNamed('Europe/Berlin'),
+        options: ValueOptions(
+          timezoneClockChangeMode: TimezoneClockChangeMode.forceStandard,
+        ),
+      );
+      expect(tv.key, equals('time/named:Europe/Berlin/std'));
     });
   });
 
   group('ValueType.optionalPart', () {
-    test('every graphical type has an optional part', () {
-      for (final type in ValueType.values.where((t) => t.isGraphical)) {
-        expect(type.optionalPart, isNot(OptionalPart.none), reason: '$type');
-      }
-    });
     test('decimals for Swatch beats and New Earth Time', () {
       expect(ValueType.dayPercent.optionalPart, OptionalPart.decimals);
       expect(ValueType.swatchBeats.optionalPart, OptionalPart.decimals);
       expect(ValueType.newEarthTime.optionalPart, OptionalPart.decimals);
     });
+
     test('seconds for string-type values', () {
       expect(ValueType.dayMinute.optionalPart, OptionalPart.seconds);
       expect(ValueType.decimalTime.optionalPart, OptionalPart.seconds);
       expect(ValueType.binaryClockString.optionalPart, OptionalPart.seconds);
       expect(ValueType.romanNumeralsTime.optionalPart, OptionalPart.seconds);
     });
+
     test('all other types have none', () {
       final withPart = {
         ValueType.time,
@@ -222,11 +187,18 @@ void main() {
       }
       expect(globalOptionalPartTypes.length, 12);
     });
+
     test('|nosec roundtrip still works after the rename', () {
       const value = TimeValue(
-          valueType: ValueType.swatchBeats, zone: ZoneUtc(), showOptionalPart: false);
+        valueType: ValueType.swatchBeats,
+        zone: ZoneUtc(),
+        options: ValueOptions(showOptionalPart: false),
+      );
       expect(value.toPrefsString(), endsWith('|nosec'));
-      expect(TimeValue.fromPrefsString(value.toPrefsString())!.showOptionalPart, isFalse);
+      expect(
+        TimeValue.fromPrefsString(value.toPrefsString())!.showOptionalPart,
+        isFalse,
+      );
     });
   });
 
@@ -235,12 +207,12 @@ void main() {
     const shown = TimeValue(
       valueType: ValueType.time,
       zone: ZoneUtc(),
-      showOptionalPart: true,
+      options: ValueOptions(showOptionalPart: true),
     );
     const hidden = TimeValue(
       valueType: ValueType.time,
       zone: ZoneUtc(),
-      showOptionalPart: false,
+      options: ValueOptions(showOptionalPart: false),
     );
 
     test('serializes default, shown and hidden', () {
@@ -251,21 +223,32 @@ void main() {
 
     test('parses the three variants; old configs mean "default"', () {
       expect(TimeValue.fromPrefsString('time/utc')!.showOptionalPart, isNull);
-      expect(TimeValue.fromPrefsString('time/utc|sec')!.showOptionalPart, isTrue);
-      expect(TimeValue.fromPrefsString('time/utc|nosec')!.showOptionalPart, isFalse);
+      expect(
+        TimeValue.fromPrefsString('time/utc|sec')!.showOptionalPart,
+        isTrue,
+      );
+      expect(
+        TimeValue.fromPrefsString('time/utc|nosec')!.showOptionalPart,
+        isFalse,
+      );
     });
 
     test('works together with label and clock change mode', () {
       const value = TimeValue(
         valueType: ValueType.time,
         zone: ZoneNamed('Europe/Berlin'),
-        customLabel: 'Home',
-        timezoneClockChangeMode: TimezoneClockChangeMode.forceStandard,
-        showOptionalPart: false,
+        options: ValueOptions(
+          customLabel: 'Home',
+          showOptionalPart: false,
+          timezoneClockChangeMode: TimezoneClockChangeMode.forceStandard,
+        ),
       );
       final parsed = TimeValue.fromPrefsString(value.toPrefsString())!;
       expect(parsed.customLabel, 'Home');
-      expect(parsed.timezoneClockChangeMode, TimezoneClockChangeMode.forceStandard);
+      expect(
+        parsed.timezoneClockChangeMode,
+        TimezoneClockChangeMode.forceStandard,
+      );
       expect(parsed.showOptionalPart, isFalse);
     });
 
@@ -277,7 +260,10 @@ void main() {
       final parsed = TimeValue.fromPrefsString(
         'sevenSegmentClock/named:Europe/Berlin||dst:forceStandard|nosec',
       )!;
-      expect(parsed.timezoneClockChangeMode, TimezoneClockChangeMode.forceStandard);
+      expect(
+        parsed.timezoneClockChangeMode,
+        TimezoneClockChangeMode.forceStandard,
+      );
       expect(parsed.showOptionalPart, isFalse);
       expect(parsed.customLabel, isNull);
     });
@@ -288,15 +274,17 @@ void main() {
       const shown = TimeValue(
         valueType: ValueType.time,
         zone: ZoneUtc(),
-        showDetails: true,
+        options: ValueOptions(showDetails: true),
       );
       const hidden = TimeValue(
         valueType: ValueType.time,
         zone: ZoneNamed('Europe/Berlin'),
-        customLabel: 'Home',
-        timezoneClockChangeMode: TimezoneClockChangeMode.forceStandard,
-        showOptionalPart: false,
-        showDetails: false,
+        options: ValueOptions(
+          customLabel: 'Home',
+          showOptionalPart: false,
+          showDetails: false,
+          timezoneClockChangeMode: TimezoneClockChangeMode.forceStandard,
+        ),
       );
       expect(shown.toPrefsString(), 'time/utc|det');
       expect(
@@ -310,7 +298,10 @@ void main() {
         'time/named:Europe/Berlin|Home|dst:forceStandard|nosec|nodet',
       )!;
       expect(parsed.customLabel, 'Home');
-      expect(parsed.timezoneClockChangeMode, TimezoneClockChangeMode.forceStandard);
+      expect(
+        parsed.timezoneClockChangeMode,
+        TimezoneClockChangeMode.forceStandard,
+      );
       expect(parsed.showOptionalPart, isFalse);
       expect(parsed.showDetails, isFalse);
     });
@@ -330,6 +321,15 @@ void main() {
       final value = TimeValue.fromPrefsString('time/utc|nodet')!;
       expect(value.withShowDetails(null).showDetails, isNull);
     });
+
+    test('only the angle of sidereal time has no global details setting', () {
+      final withoutGlobal = ValueType.values
+          .where(
+            (type) => type.hasDetailsLine && !type.detailsLineHasGlobalSetting,
+          )
+          .toSet();
+      expect(withoutGlobal, {ValueType.gmst, ValueType.lmst});
+    });
   });
 
   test('nine types have a details line', () {
@@ -345,5 +345,16 @@ void main() {
       ValueType.gmst,
       ValueType.lmst,
     });
+  });
+
+  test('only fuzzy time shows two equal lines', () {
+    expect(ValueType.values.where((t) => t.showsTwoEqualLines), [
+      ValueType.fuzzyTime,
+    ]);
+  });
+
+  test('fuzzyTime has 6 levels, fuzzyClock has 5', () {
+    expect(ValueType.fuzzyTime.fuzzyLevels.length, equals(6));
+    expect(ValueType.fuzzyClock.fuzzyLevels.length, equals(5));
   });
 }

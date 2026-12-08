@@ -1,0 +1,8 @@
+{
+  "#about_this_config": "requires 1.8.0 or newer, otherwise unknown settings are ignored on import",
+  "active_tab": 0,
+  "all_tabs": [
+    "1795785455127_1\tFuzzy time & clock\t\t1\tfuzzyTime/local|fz:dayOrNight\tfuzzyClock/local|fz:dayOrNight\tfuzzyTime/local|fz:partOfDay\tfuzzyClock/local|fz:partOfDay\tfuzzyTime/local|fz:earlyOrLate\tfuzzyClock/local|fz:earlyOrLate\tfuzzyTime/local|fz:quarterHour\tfuzzyClock/local|fz:quarterHour\tfuzzyTime/local|Fuzzy time (local) – Five minutes (This is the default.)\tfuzzyClock/local|Fuzzy clock (local) – Five minutes (This is the default.)\tfuzzyTime/local|fz:minute\tanalogClock12h/local|nosec"
+  ],
+  "locale": "en"
+}

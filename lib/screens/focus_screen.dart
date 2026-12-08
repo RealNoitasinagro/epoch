@@ -1,40 +1,32 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:screen_brightness/screen_brightness.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
-import '../effective_clock.dart';
+import '../app/day_quarter_color.dart';
+import '../app/epoch_app.dart';
+import '../app/layout_constants.dart';
+import '../formatting/value_display.dart';
 import '../l10n/app_localizations.dart';
-import '../layout_constants.dart';
-import '../main.dart';
-import '../models/app_settings.dart';
 import '../models/time_value.dart';
-import '../second_ticker.dart';
+import '../settings/app_settings.dart';
+import '../settings/focus_colors.dart';
+import '../time/effective_clock.dart';
+import '../time/seconds_ticker.dart';
+import '../time/zoned_moment.dart';
 import '../widgets/clocks/graphical_clock.dart';
+import '../widgets/focus_palette.dart';
 import '../widgets/time_shift_indicator.dart';
-import '../widgets/time_string_row.dart';
-import '../zoned_moment.dart';
-
-const _colorOptions = [
-  kColorWhite,
-  kColorNightRed,
-  kColorMatrixGreen,
-  kColorAmber,
-  kColorCyan,
-  kColorGrey,
-];
+import 'home_screen.dart';
 
 class FocusScreen extends StatefulWidget {
   final TimeValue timeValue;
   final String locale;
 
-  const FocusScreen({
-    super.key,
-    required this.timeValue,
-    required this.locale,
-  });
+  const FocusScreen({super.key, required this.timeValue, required this.locale});
 
   @override
   State<FocusScreen> createState() => _FocusScreenState();
@@ -43,10 +35,19 @@ class FocusScreen extends StatefulWidget {
 class _FocusScreenState extends State<FocusScreen> {
   static const _controlsAutoHideDelay = Duration(seconds: 8);
   static const _controlsHideDuration = Duration(milliseconds: 500);
+  static const _pixelShiftInterval = Duration(seconds: 180);
+  static const _safetyMargin = 8.0; // extra breathing room, both ends
 
   late DateTime _now;
-  Color _textColor = Colors.white;
-  bool? _showLine2;  // null until the first build, then follows the button
+
+  Color _fixedColor = Colors.white;
+  FocusColorMode _colorMode = FocusColorMode.fixed;
+  Color _randomColor = Colors.white;
+  bool _paletteOpen = false;
+  static Color?
+  _lastRandomColor; // different color at every start (within one session)
+
+  bool? _showLine2; // null until the first build, then follows the button
   late bool _showOptionalPart;
 
   double? _brightness;
@@ -55,13 +56,11 @@ class _FocusScreenState extends State<FocusScreen> {
 
   final _valueDisplayKey = GlobalKey();
   bool _pixelShiftEnabled = kDefaultFocusPixelShift;
-  int _pixelShiftDirection = 1;  // +1 or -1
+  int _pixelShiftDirection = 1; // +1 or -1
   int _pixelShiftIndex = 0;
   bool _pixelShiftInitialized = false;
   double _pixelShiftOffsetY = 0;
   Timer? _pixelShiftTimer;
-  static const _pixelShiftInterval = Duration(seconds: 180);
-  static const _safetyMargin = 8.0;  // extra breathing room, both ends
 
   ValueNotifier<bool>? _nightModeNotifier;
 
@@ -74,18 +73,23 @@ class _FocusScreenState extends State<FocusScreen> {
   List<double> get _pixelShiftLevels {
     final screenHeight = MediaQuery.of(context).size.height;
     final contentHeight = _measuredContentHeight ?? 0;
-    final available = screenHeight
-        - _topReservedForShift
-        - _bottomReservedForShift
-        - contentHeight;
-    final maxOffset = ((available / 2) - _safetyMargin).clamp(0.0, double.infinity);
+    final available =
+        screenHeight -
+        _topReservedForShift -
+        _bottomReservedForShift -
+        contentHeight;
+    final maxOffset = ((available / 2) - _safetyMargin).clamp(
+      0.0,
+      double.infinity,
+    );
 
     if (maxOffset < 2) return const [0.0];
-    const targetStepSize = 18.0;  // aim for ~18px between adjacent levels
+    const targetStepSize = 18.0; // aim for ~18px between adjacent levels
     final halfSteps = (maxOffset / targetStepSize).floor().clamp(1, 6);
-    final steps = halfSteps * 2 + 1;  // odd count, always includes center (0.0)
+    final steps = halfSteps * 2 + 1; // odd count, always includes center (0.0)
     return List.generate(
-        steps, (i) => -maxOffset + (2 * maxOffset * i / (steps - 1))
+      steps,
+      (i) => -maxOffset + (2 * maxOffset * i / (steps - 1)),
     );
   }
 
@@ -98,6 +102,27 @@ class _FocusScreenState extends State<FocusScreen> {
   bool get _showTimeShiftIndicator =>
       EpochApp.of(context).focusTimeShiftIndicator;
 
+  /// The color of the value and the controls.
+  Color get _textColor => switch (_colorMode) {
+    FocusColorMode.fixed => _fixedColor,
+    FocusColorMode.dayQuarter => dayQuarterColorOfHour(_quarterHour()),
+    FocusColorMode.random => _randomColor,
+  };
+
+  /// Hour of the wall clock that decides the quarter of the day: that of the
+  /// value's zone, or of "local" for values without a zone.
+  int _quarterHour() {
+    final localIanaZone = EpochApp.of(context).localIanaZone;
+    if (widget.timeValue.isZoneIndependent) {
+      return localWallClockAt(_now, localIanaZone).hour;
+    }
+    return ZonedMoment.of(
+      widget.timeValue,
+      _now.toUtc(),
+      localIanaZone,
+    ).wallClock.hour;
+  }
+
   void _updateNow() {
     if (!mounted) return;
     setState(() => _now = EffectiveClock.now());
@@ -107,10 +132,11 @@ class _FocusScreenState extends State<FocusScreen> {
   void initState() {
     super.initState();
     final app = EpochApp.of(context);
-    _nightModeNotifier = app.nightModeNotifier..addListener(_onNightModeChanged);
+    _nightModeNotifier = app.nightModeNotifier
+      ..addListener(_onNightModeChanged);
     _showOptionalPart = app.formatSettings.showsOptionalPart(widget.timeValue);
     _now = EffectiveClock.now();
-    SecondTicker.instance.addListener(_updateNow);
+    SecondsTicker.instance.addListener(_updateNow);
     WakelockPlus.enable();
     _initPixelShift();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
@@ -132,13 +158,17 @@ class _FocusScreenState extends State<FocusScreen> {
   }
 
   void _remeasureContent() {
-    final box = _valueDisplayKey.currentContext?.findRenderObject() as RenderBox?;
+    final box =
+        _valueDisplayKey.currentContext?.findRenderObject() as RenderBox?;
     if (box == null || !box.hasSize) return;
-    final height = (box.size.height / 4).round() * 4.0;  // quantize to 4px steps
-    if (height != _measuredContentHeight) {
+    final height = (box.size.height / 4).round() * 4.0; // quantize to 4px steps
+    // Only grows: a content that changes its size (fuzzy time) must not send
+    // the shift back to the middle, and the room is that of the largest one.
+    if (height > (_measuredContentHeight ?? 0)) {
       setState(() {
         _measuredContentHeight = height;
-        if (_pixelShiftEnabled && _pixelShiftInitialized) _resetPixelShiftPosition();
+        if (_pixelShiftEnabled && _pixelShiftInitialized)
+          _resetPixelShiftPosition();
       });
     }
   }
@@ -149,7 +179,7 @@ class _FocusScreenState extends State<FocusScreen> {
     setState(() => _pixelShiftEnabled = enabled);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      _resetPixelShiftPosition();  // context/MediaQuery is safe here
+      _resetPixelShiftPosition(); // context/MediaQuery is safe here
       _pixelShiftInitialized = true;
       if (enabled) _startPixelShiftTimer();
     });
@@ -157,7 +187,10 @@ class _FocusScreenState extends State<FocusScreen> {
 
   void _startPixelShiftTimer() {
     _pixelShiftTimer?.cancel();
-    _pixelShiftTimer = Timer.periodic(_pixelShiftInterval, (_) => _rerollPixelShift());
+    _pixelShiftTimer = Timer.periodic(
+      _pixelShiftInterval,
+      (_) => _rerollPixelShift(),
+    );
   }
 
   void _rerollPixelShift() {
@@ -205,20 +238,52 @@ class _FocusScreenState extends State<FocusScreen> {
 
   Future<void> _initBrightness() async {
     final isNightMode = EpochApp.of(context).isNightMode;
-    final savedColor = await loadFocusColor(isNightMode);
-    double initial;
+    var fixedColor = isNightMode
+        ? kDefaultFocusColorNight
+        : kDefaultFocusColorLight;
+    var colorMode = FocusColorMode.fixed;
+    var initial = kDefaultFocusBrightness;
     try {
+      fixedColor = await loadFocusColor(isNightMode);
+      colorMode = await loadFocusColorMode(isNightMode);
       initial = await loadFocusBrightness(isNightMode);
       if (!kIsWeb && !Platform.isLinux) {
         await ScreenBrightness().setApplicationScreenBrightness(initial);
       }
     } catch (_) {
-      initial = kDefaultFocusBrightness;
+      // Defaults stay: the screen must always come up and be left again.
     }
-    if (mounted) setState(() {
-      _brightness = initial;
-      _textColor = savedColor;
+    if (mounted)
+      setState(() {
+        _brightness = initial;
+        _fixedColor = fixedColor;
+        _colorMode = colorMode;
+        if (colorMode == FocusColorMode.random) _pickRandomColor();
+      });
+  }
+
+  void _pickRandomColor() {
+    _randomColor = pickRandomFocusColor(Random(), exclude: _lastRandomColor);
+    _lastRandomColor = _randomColor;
+  }
+
+  /// A solid [color], or one of the automatic modes. In night mode this only
+  /// holds for the session.
+  void _selectColor({
+    Color? color,
+    FocusColorMode mode = FocusColorMode.fixed,
+  }) {
+    setState(() {
+      _colorMode = mode;
+      if (color != null) _fixedColor = color;
+      if (mode == FocusColorMode.random) _pickRandomColor();
+      _paletteOpen = false;
     });
+    if (!EpochApp.of(context).isNightMode) {
+      if (color != null) saveFocusColor(color);
+      saveFocusColorMode(mode);
+    }
+    _scheduleControlsHide();
   }
 
   Future<void> _saveBrightness(double value) async {
@@ -235,7 +300,12 @@ class _FocusScreenState extends State<FocusScreen> {
   void _scheduleControlsHide() {
     _controlsHideTimer?.cancel();
     _controlsHideTimer = Timer(_controlsAutoHideDelay, () {
-      if (mounted) setState(() => _controlsVisible = false);
+      if (mounted) {
+        setState(() {
+          _controlsVisible = false;
+          _paletteOpen = false;
+        });
+      }
     });
   }
 
@@ -280,7 +350,7 @@ class _FocusScreenState extends State<FocusScreen> {
     if (withDetails && timeValue.valueType.hasDetailsLine) {
       timeValue = timeValue.withShowDetails(true);
     }
-    return TimeStringRow.computeDisplay(
+    return computeDisplay(
       timeValue,
       _now,
       widget.locale,
@@ -291,31 +361,44 @@ class _FocusScreenState extends State<FocusScreen> {
 
   void _exit() {
     WakelockPlus.disable();
-    if (!kIsWeb && !Platform.isLinux) ScreenBrightness().resetApplicationScreenBrightness();
+    if (!kIsWeb && !Platform.isLinux)
+      ScreenBrightness().resetApplicationScreenBrightness();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     if (Navigator.of(context).canPop()) {
       Navigator.of(context).pop();
     } else {
       // FocusScreen was the initial route (startup focus value set) –
       // there's nothing to pop back to, so replace with HomeScreen instead:
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => const HomeScreen()),
-      );
+      Navigator.of(
+        context,
+      ).pushReplacement(MaterialPageRoute(builder: (_) => const HomeScreen()));
     }
   }
 
   @override
   void dispose() {
-    SecondTicker.instance.removeListener(_updateNow);
+    SecondsTicker.instance.removeListener(_updateNow);
     _controlsHideTimer?.cancel();
     _pixelShiftTimer?.cancel();
     _nightModeNotifier?.removeListener(_onNightModeChanged);
     // Cleanup is in _exit(); if disposed without _exit (e.g. back button),
     // restore here too:
     WakelockPlus.disable();
-    if (!kIsWeb && !Platform.isLinux) ScreenBrightness().resetApplicationScreenBrightness();
+    if (!kIsWeb && !Platform.isLinux)
+      ScreenBrightness().resetApplicationScreenBrightness();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
+  }
+
+  Widget _paletteButton(AppLocalizations l10n) {
+    return IconButton(
+      icon: Icon(Icons.palette, color: _textColor, size: 28),
+      tooltip: l10n.hintFocusScreenColor,
+      onPressed: () {
+        setState(() => _paletteOpen = !_paletteOpen);
+        _scheduleControlsHide();
+      },
+    );
   }
 
   @override
@@ -326,8 +409,9 @@ class _FocusScreenState extends State<FocusScreen> {
     final tabDisplay = _display(withDetails: false);
     final fullDisplay = _display(withDetails: true);
     _showLine2 ??= tabDisplay.line2.isNotEmpty;
-    final hasLine2 =
-        fullDisplay.line2.isNotEmpty && !widget.timeValue.valueType.isGraphical;
+    bool graphical = widget.timeValue.valueType.isGraphical;
+    final equalLines = widget.timeValue.valueType.showsTwoEqualLines;
+    final hasLine2 = !equalLines && fullDisplay.line2.isNotEmpty && !graphical;
     final optionalPart = widget.timeValue.valueType.optionalPart;
 
     if (_brightness == null) {
@@ -338,10 +422,10 @@ class _FocusScreenState extends State<FocusScreen> {
       backgroundColor: Colors.black,
       body: GestureDetector(
         onDoubleTap: _exit,
-        onTap: _showControls,
-        // onLongPress: optionalPart != OptionalPart.none
-        //   ? _toggleOptionalPart
-        //   : null,
+        onTap: () {
+          if (_paletteOpen) setState(() => _paletteOpen = false);
+          _showControls();
+        },
         behavior: HitTestBehavior.opaque,
         child: OrientationBuilder(
           builder: (context, orientation) {
@@ -351,6 +435,7 @@ class _FocusScreenState extends State<FocusScreen> {
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 if (mounted) _scheduleControlsHide();
               });
+              _measuredContentHeight = null;
               // Level set may differ (graphical clocks have tighter
               // portrait/landscape ranges) – recenter to stay safe:
               _pixelShiftIndex = _pixelShiftLevels.length ~/ 2;
@@ -370,12 +455,15 @@ class _FocusScreenState extends State<FocusScreen> {
                     duration: const Duration(seconds: 2),
                     curve: Curves.easeInOut,
                     transform: Matrix4.translationValues(
-                        0, _pixelShiftOffsetY, 0),
+                      0,
+                      _pixelShiftOffsetY,
+                      0,
+                    ),
                     child: GestureDetector(
-                        onLongPress: optionalPart != OptionalPart.none
-                            ? _toggleOptionalPart
-                            : null,
-                        child: _buildValueDisplay(isLandscape)
+                      onLongPress: optionalPart != OptionalPart.none
+                          ? _toggleOptionalPart
+                          : null,
+                      child: _buildValueDisplay(isLandscape),
                     ),
                   ),
                 ),
@@ -387,9 +475,17 @@ class _FocusScreenState extends State<FocusScreen> {
                     duration: _controlsHideDuration,
                     child: isLandscape
                         ? _buildLandscapeControls(
-                        l10n, hasLine2, optionalPart, mediaPadding)
+                            l10n,
+                            hasLine2,
+                            optionalPart,
+                            mediaPadding,
+                          )
                         : _buildPortraitControls(
-                        l10n, hasLine2, optionalPart, mediaPadding),
+                            l10n,
+                            hasLine2,
+                            optionalPart,
+                            mediaPadding,
+                          ),
                   ),
                 ),
               ],
@@ -400,8 +496,12 @@ class _FocusScreenState extends State<FocusScreen> {
     );
   }
 
-  Widget _buildPortraitControls(AppLocalizations l10n,
-      bool hasLine2, OptionalPart? optionalPart, EdgeInsets mediaPadding) {
+  Widget _buildPortraitControls(
+    AppLocalizations l10n,
+    bool hasLine2,
+    OptionalPart? optionalPart,
+    EdgeInsets mediaPadding,
+  ) {
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -413,36 +513,51 @@ class _FocusScreenState extends State<FocusScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              ..._colorSwatches(),
-              const SizedBox(width: 16),
+              _paletteButton(l10n),
               _pixelShiftToggle(l10n),
               if (hasLine2) _detailsToggle(l10n),
             ],
           ),
         ),
+        if (_paletteOpen)
+          Positioned(
+            top: mediaPadding.top + 8 + 56,
+            left: 16,
+            right: 16,
+            child: Center(
+              child: FocusPalette(
+                mode: _colorMode,
+                fixedColor: _fixedColor,
+                onSelectColor: (color) => _selectColor(color: color),
+                onSelectMode: (mode) => _selectColor(mode: mode),
+              ),
+            ),
+          ),
         // Brightness slider – bottom, above hint:
-        if (_showBrightnessSlider) Positioned(
-          left: 32,
-          right: 32,
-          bottom: mediaPadding.bottom + 44,  // above hint text
-          child: _brightnessSliderHorizontal(),
-        ),
+        if (_showBrightnessSlider)
+          Positioned(
+            left: 32,
+            right: 32,
+            bottom: mediaPadding.bottom + 44, // above hint text
+            child: _brightnessSliderHorizontal(),
+          ),
         // Exit hint – bottom center:
         Positioned(
           left: 0,
           right: 0,
           bottom: mediaPadding.bottom + 12,
-          child: _exitHint(
-              optionalPart: optionalPart,
-              l10n: l10n
-          ),
+          child: _exitHint(optionalPart: optionalPart, l10n: l10n),
         ),
       ],
     );
   }
 
-  Widget _buildLandscapeControls(AppLocalizations l10n,
-      bool hasLine2, OptionalPart? optionalPart, EdgeInsets mediaPadding) {
+  Widget _buildLandscapeControls(
+    AppLocalizations l10n,
+    bool hasLine2,
+    OptionalPart? optionalPart,
+    EdgeInsets mediaPadding,
+  ) {
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -457,27 +572,39 @@ class _FocusScreenState extends State<FocusScreen> {
             children: [
               if (hasLine2) _detailsToggle(l10n),
               _pixelShiftToggle(l10n),
-              const SizedBox(height: 16),
-              ..._colorSwatches(vertical: true),
-            ]
+              _paletteButton(l10n),
+            ],
           ),
         ),
+        if (_paletteOpen)
+          Positioned(
+            left: mediaPadding.left + 8 + 56,
+            top: 0,
+            bottom: 0,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: FocusPalette(
+                mode: _colorMode,
+                fixedColor: _fixedColor,
+                onSelectColor: (color) => _selectColor(color: color),
+                onSelectMode: (mode) => _selectColor(mode: mode),
+              ),
+            ),
+          ),
         // Brightness slider – right side, vertically centered:
-        if (_showBrightnessSlider) Positioned(
-          right: mediaPadding.right + 8,
-          top: 8,
-          bottom: 40,  // above hint
-          child: _brightnessSliderVertical(),
-        ),
+        if (_showBrightnessSlider)
+          Positioned(
+            right: mediaPadding.right + 8,
+            top: 8,
+            bottom: 40, // above hint
+            child: _brightnessSliderVertical(),
+          ),
         // Exit hint – bottom center:
         Positioned(
           left: 0,
           right: 0,
           bottom: mediaPadding.bottom + 12,
-          child: _exitHint(
-              optionalPart: optionalPart,
-              l10n: l10n
-          ),
+          child: _exitHint(optionalPart: optionalPart, l10n: l10n),
         ),
       ],
     );
@@ -497,43 +624,6 @@ class _FocusScreenState extends State<FocusScreen> {
     );
   }
 
-  List<Widget> _colorSwatches({bool vertical = false}) {
-    List<Color> colorOptions =
-      vertical ? _colorOptions.reversed.toList() : _colorOptions;
-    return colorOptions.map((color) {
-      final isSelected = _textColor == color;
-      return GestureDetector(
-        onTap: () {
-          setState(() => _textColor = color);
-          if (!EpochApp.of(context).isNightMode) saveFocusColor(color);
-          _scheduleControlsHide();
-        },
-        child: Container(
-          margin: vertical
-              ? const EdgeInsets.symmetric(vertical: 6)
-              : const EdgeInsets.symmetric(horizontal: 8),
-          width: 28,
-          height: 28,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.rectangle,
-            borderRadius: BorderRadius.circular(4),
-            border: Border.all(
-              color: isSelected ? Colors.white : Colors.transparent,
-              width: 2.5,
-            ),
-            boxShadow: isSelected ? [
-              BoxShadow(
-                  color: color.withAlpha(200),
-                  blurRadius: 12,
-                  spreadRadius: 2),
-            ] : null,
-          ),
-        ),
-      );
-    }).toList();
-  }
-
   Widget _brightnessSliderHorizontal() {
     return Row(
       children: [
@@ -541,11 +631,11 @@ class _FocusScreenState extends State<FocusScreen> {
         Expanded(
           child: Slider(
             value: _brightness!,
-            min: 0.01,
-            max: 1.0,
+            min: kMinFocusBrightness,
+            max: kMaxFocusBrightness,
             divisions: 20,
             activeColor: _textColor,
-            inactiveColor: Colors.white24,
+            inactiveColor: _textColor.withAlpha(kAlphaDisabled),
             onChanged: (v) {
               _sliderActive = true;
               setState(() => _brightness = v);
@@ -557,7 +647,10 @@ class _FocusScreenState extends State<FocusScreen> {
         ),
         Text(
           '${(_brightness! * 100).toInt()} %',
-          style: TextStyle(color: _textColor.withAlpha(180), fontSize: 11),
+          style: TextStyle(
+            color: _textColor.withAlpha(kAlphaMuted),
+            fontSize: 11,
+          ),
         ),
         SizedBox(width: 8),
         Icon(Icons.brightness_high, color: _textColor, size: kIconSizeDefault),
@@ -572,16 +665,21 @@ class _FocusScreenState extends State<FocusScreen> {
         Icon(Icons.brightness_high, color: _textColor, size: kIconSizeDefault),
         Text(
           '${(_brightness! * 100).toInt()} %',
-          style: TextStyle(color: _textColor.withAlpha(180), fontSize: 11),
+          style: TextStyle(
+            color: _textColor.withAlpha(kAlphaMuted),
+            fontSize: 11,
+          ),
         ),
         Expanded(
           child: RotatedBox(
-            quarterTurns: 3,  // bottom=dark, top=bright
+            quarterTurns: 3, // bottom=dark, top=bright
             child: Slider(
               value: _brightness!,
-              min: 0.01, max: 1.0, divisions: 20,
+              min: kMinFocusBrightness,
+              max: kMaxFocusBrightness,
+              divisions: 20,
               activeColor: _textColor,
-              inactiveColor: Colors.white24,
+              inactiveColor: _textColor.withAlpha(kAlphaDisabled),
               onChanged: (v) {
                 _sliderActive = true;
                 setState(() => _brightness = v);
@@ -597,20 +695,25 @@ class _FocusScreenState extends State<FocusScreen> {
     );
   }
 
-  Widget _exitHint({required OptionalPart? optionalPart, required AppLocalizations l10n}) {
+  Widget _exitHint({
+    required OptionalPart? optionalPart,
+    required AppLocalizations l10n,
+  }) {
     final exit = l10n.hintFocusScreenExit;
     final toggleHint = switch (optionalPart) {
-      OptionalPart.decimals => _showOptionalPart
-          ? l10n.hintFocusScreenToggleDecimalsOff
-          : l10n.hintFocusScreenToggleDecimalsOn,
-      OptionalPart.seconds => _showOptionalPart
-          ? l10n.hintFocusScreenToggleSecondsOff
-          : l10n.hintFocusScreenToggleSecondsOn,
+      OptionalPart.decimals =>
+        _showOptionalPart
+            ? l10n.hintFocusScreenToggleDecimalsOff
+            : l10n.hintFocusScreenToggleDecimalsOn,
+      OptionalPart.seconds =>
+        _showOptionalPart
+            ? l10n.hintFocusScreenToggleSecondsOff
+            : l10n.hintFocusScreenToggleSecondsOn,
       _ => null,
     };
     return Text(
       toggleHint == null ? exit : '$exit  ·  $toggleHint',
-      style: TextStyle(color: _textColor.withAlpha(150), fontSize: 12),
+      style: TextStyle(color: _textColor.withAlpha(kAlphaMuted), fontSize: 12),
       textAlign: TextAlign.center,
     );
   }
@@ -635,7 +738,11 @@ class _FocusScreenState extends State<FocusScreen> {
             spacing: 4,
             children: [
               for (final icon in timeShiftIcons())
-                Icon(icon, size: badgeSize, color: _textColor.withAlpha(150)),
+                Icon(
+                  icon,
+                  size: badgeSize,
+                  color: _textColor.withAlpha(kAlphaMuted),
+                ),
             ],
           ),
         ),
@@ -645,6 +752,7 @@ class _FocusScreenState extends State<FocusScreen> {
 
   Widget _buildValueContent(bool isLandscape) {
     final app = EpochApp.of(context);
+    final equalLines = widget.timeValue.valueType.showsTwoEqualLines;
 
     // Horizontal padding: make room for side controls in landscape:
     final hPadding = _horizontalPadding(isLandscape);
@@ -653,7 +761,9 @@ class _FocusScreenState extends State<FocusScreen> {
     if (widget.timeValue.valueType.isGraphical) {
       final localIanaZone = EpochApp.of(context).localIanaZone;
       final wallClock = ZonedMoment.of(
-          widget.timeValue, _now.toUtc(), localIanaZone
+        widget.timeValue,
+        _now.toUtc(),
+        localIanaZone,
       ).wallClock;
       final l10n = AppLocalizations.of(context)!;
 
@@ -665,18 +775,21 @@ class _FocusScreenState extends State<FocusScreen> {
         hourFormat24: app.formatSettings.hourFormat24,
         segmentColor: _textColor,
         focusSize: true,
+        fuzzyLevel: widget.timeValue.options.effectiveFuzzyLevel,
       );
       return Padding(
-        padding: EdgeInsets.symmetric(
-            horizontal: hPadding, vertical: vPadding),
-        child: FittedBox(fit: BoxFit.contain, key: _valueDisplayKey, child: clock),
+        padding: EdgeInsets.symmetric(horizontal: hPadding, vertical: vPadding),
+        child: FittedBox(
+          fit: BoxFit.contain,
+          key: _valueDisplayKey,
+          child: clock,
+        ),
       );
     }
 
     final display = _display(withDetails: true);
     return Padding(
-      padding: EdgeInsets.symmetric(
-          horizontal: hPadding, vertical: vPadding),
+      padding: EdgeInsets.symmetric(horizontal: hPadding, vertical: vPadding),
       child: FittedBox(
         fit: BoxFit.contain,
         key: _valueDisplayKey,
@@ -687,21 +800,24 @@ class _FocusScreenState extends State<FocusScreen> {
               display.line1,
               style: TextStyle(
                 color: _textColor,
-                fontFamily: fontFamilyDefault,
+                fontFamily: kFontFamilyDefault,
                 fontWeight: FontWeight.w500,
                 fontSize: 200,
               ),
               maxLines: 1,
             ),
-            if (_showLine2 == true && display.line2.isNotEmpty) ...[
+            if ((equalLines || _showLine2 == true) &&
+                display.line2.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
                 display.line2,
                 style: TextStyle(
-                  color: _textColor.withAlpha(180),
-                  fontFamily: fontFamilyDefault,
-                  fontWeight: FontWeight.w400,
-                  fontSize: 80,
+                  color: equalLines
+                      ? _textColor
+                      : _textColor.withAlpha(kAlphaMuted),
+                  fontFamily: kFontFamilyDefault,
+                  fontWeight: equalLines ? FontWeight.w500 : FontWeight.w400,
+                  fontSize: equalLines ? 200 : 80,
                 ),
                 maxLines: 1,
               ),
@@ -717,14 +833,13 @@ class _FocusScreenState extends State<FocusScreen> {
     return Positioned(
       left: 8,
       top: 100,
-      child:
-        Text(
-          'idx ${_pixelShiftIndex}/${_pixelShiftLevels.length - 1}  |  '
-          'off ${_pixelShiftOffsetY.toStringAsFixed(1)}  |  '
-          'dir ${_pixelShiftDirection > 0 ? "↓" : "↑"}   |  '
-           'h ${_measuredContentHeight?.toStringAsFixed(0) ?? "?"}',
-          style: const TextStyle(color: Colors.yellow, fontSize: 16),
-        ),
+      child: Text(
+        'idx ${_pixelShiftIndex}/${_pixelShiftLevels.length - 1}  |  '
+        'off ${_pixelShiftOffsetY.toStringAsFixed(1)}  |  '
+        'dir ${_pixelShiftDirection > 0 ? "↓" : "↑"}   |  '
+        'h ${_measuredContentHeight?.toStringAsFixed(0) ?? "?"}',
+        style: const TextStyle(color: Colors.yellow, fontSize: 16),
+      ),
     );
   }
 }

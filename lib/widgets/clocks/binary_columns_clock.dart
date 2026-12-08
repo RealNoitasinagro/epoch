@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../app/layout_constants.dart';
+import '../../app/theme_colors.dart';
 import '../../l10n/app_localizations.dart';
-import '../../layout_constants.dart';
-import '../../time_utils.dart';
+import '../../time/time_utils.dart';
 
 // One column per unit (H, M, S), top-aligned, most significant bit at top.
 class BinaryColumnsClock extends StatelessWidget {
@@ -23,8 +24,9 @@ class BinaryColumnsClock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bin = TimeUtils.binaryTime(now);
-    final litColor = Theme.of(context).colorScheme.primary;
-    final dimColor = Theme.of(context).colorScheme.outline;
+    final ThemeData theme = Theme.of(context);
+    final litColor = theme.colorScheme.primary;
+    final dimColor = theme.colorScheme.outline;
 
     // Max column height is 6 bits (minutes/seconds).
     // Hours column (5 bits) gets one empty slot at top to align bit values.
@@ -33,31 +35,37 @@ class BinaryColumnsClock extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          if (showLabels) Text(
-            header,
-            style: Theme.of(context)
-                .textTheme
-                .labelSmall
-                ?.copyWith(color: Theme.of(context).colorScheme.onSurface.withAlpha(150),),
-          ),
+          if (showLabels)
+            Text(
+              header,
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: mutedColor(context),
+              ),
+            ),
           const SizedBox(height: 6),
           // Empty spacers for alignment.
           ...List.generate(padding, (_) => SizedBox(height: dotSize + 6)),
-          ...bits.split('').map((b) => Padding(
-            padding: const EdgeInsets.symmetric(vertical: 3),
-            child: Container(
-              width: dotSize,
-              height: dotSize,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: b == '1' ? litColor : dimColor.withAlpha(60),
-                border: Border.all(
-                  color: b == '1' ? litColor : dimColor,
-                  width: 1.5,
+          ...bits
+              .split('')
+              .map(
+                (b) => Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  child: Container(
+                    width: dotSize,
+                    height: dotSize,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: b == '1'
+                          ? litColor
+                          : dimColor.withAlpha(kAlphaDisabled),
+                      border: Border.all(
+                        color: b == '1' ? litColor : dimColor,
+                        width: 1.5,
+                      ),
+                    ),
+                  ),
                 ),
               ),
-            ),
-          )),
         ],
       );
     }
@@ -66,7 +74,7 @@ class BinaryColumnsClock extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        bitColumn(bin.hours, l10n.labelHours,   6),
+        bitColumn(bin.hours, l10n.labelHours, 6),
         SizedBox(width: dotSize * 0.75),
         bitColumn(bin.minutes, l10n.labelMinutes, 6),
         if (showSeconds) ...[

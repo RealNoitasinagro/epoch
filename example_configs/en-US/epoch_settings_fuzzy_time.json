@@ -1,0 +1,8 @@
+{
+  "#about_this_config": "requires 1.8.0 or newer, otherwise unknown settings are ignored on import",
+  "active_tab": 0,
+  "all_tabs": [
+    "1795785455127_0\tFuzzy time\t\t1\ttime/local\tdivider:1795856683972_0\tfuzzyTime/local|fz:dayOrNight\tfuzzyTime/local|fz:partOfDay\tfuzzyTime/local|fz:earlyOrLate\tfuzzyTime/local|fz:quarterHour\tfuzzyTime/local|Fuzzy time (local) – Five minutes (This is the default.)\tfuzzyTime/local|fz:minute\tdivider:1795803001799_0\tfuzzyTime/utc\tdivider:1795875069413_1\tdateTime/local\tfuzzyClock/local|fz:dayOrNight\tfuzzyClock/local|fz:partOfDay\tfuzzyClock/local|fz:earlyOrLate\tfuzzyClock/local|fz:quarterHour\tfuzzyClock/local|Fuzzy clock (local) – Five minutes (This is the default.)"
+  ],
+  "locale": "en"
+}
