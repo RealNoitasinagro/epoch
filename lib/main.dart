@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
+import 'android_widgets/widget_engine.dart';
 import 'app/bundled_licenses.dart';
 import 'app/epoch_app.dart';
 import 'screens/startup_error_screen.dart';
@@ -50,3 +51,7 @@ Future<void> _loadConfigFromCommandLine(List<String> args) async {
     exit(1);
   }
 }
+
+/// Entry point of the headless engine that serves the Android widgets.
+@pragma('vm:entry-point')
+Future<void> widgetMain() => runWidgetEngine();

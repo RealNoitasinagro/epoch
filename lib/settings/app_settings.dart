@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../app/layout_constants.dart';
 import '../l10n/app_localizations.dart';
+import '../l10n/system_locale.dart';
 import '../models/time_value.dart';
 import '../platform/platform_utils.dart';
 import 'night_mode_schedule.dart';
@@ -102,6 +103,11 @@ Future<void> clearLocale() async {
   final prefs = await SharedPreferences.getInstance();
   await prefs.remove(_kLocaleKey);
 }
+
+/// The language the user chose; otherwise the system language if Epoch is
+/// translated into it, otherwise [kDefaultLocale].
+Future<Locale> loadEffectiveLocale() async =>
+    await loadLocale() ?? supportedSystemLocale(fallback: kDefaultLocale);
 
 Future<AppThemeMode> loadThemeMode() async {
   final prefs = await SharedPreferences.getInstance();

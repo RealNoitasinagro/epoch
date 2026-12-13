@@ -103,7 +103,7 @@ class FuzzyClock extends StatelessWidget {
     final clockLevel = clampToFuzzyClockLevel(level);
     return CustomPaint(
       size: Size.square(diameter),
-      painter: _FuzzyClockPainter(
+      painter: FuzzyClockPainter(
         cell: quantizeFuzzyTime(now, clockLevel),
         level: clockLevel,
         color: color,
@@ -112,12 +112,12 @@ class FuzzyClock extends StatelessWidget {
   }
 }
 
-class _FuzzyClockPainter extends CustomPainter {
+class FuzzyClockPainter extends CustomPainter {
   final FuzzyCell cell;
   final FuzzyTimeLevel level;
   final Color color;
 
-  const _FuzzyClockPainter({
+  const FuzzyClockPainter({
     required this.cell,
     required this.level,
     required this.color,
@@ -231,6 +231,6 @@ class _FuzzyClockPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_FuzzyClockPainter old) =>
+  bool shouldRepaint(FuzzyClockPainter old) =>
       old.cell != cell || old.level != level || old.color != color;
 }
