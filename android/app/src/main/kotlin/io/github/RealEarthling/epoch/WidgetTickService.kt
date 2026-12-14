@@ -76,6 +76,8 @@ class WidgetTickService : Service() {
         // Must come first: startForegroundService() demands it within 5 seconds.
         startForegroundCompat()
         widgets = WidgetStore.widgets(this)
+        Log.i(TAG, "start: ${widgets.size} widgets: " +
+                widgets.joinToString { "${it.id}/${it.kind}/${it.value}" })
         if (widgets.isEmpty()) {
             stopSelf()
             return START_NOT_STICKY

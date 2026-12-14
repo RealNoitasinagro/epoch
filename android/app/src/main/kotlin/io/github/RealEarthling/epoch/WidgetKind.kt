@@ -8,10 +8,10 @@ enum class WidgetKind(
     /** Used until the user has configured a widget. */
     val defaultValue: String,
 ) {
-    TEXT(TextWidgetProvider::class.java, R.layout.widget_text, "date/local"),
+    TEXT(TextWidgetProvider::class.java, R.layout.widget_text, "time/local"),
     GRAPHIC(
         GraphicWidgetProvider::class.java,
         R.layout.widget_graphic,
-        "analogClock24h/local",
+        "analogClock12h/local",
     ),
 }

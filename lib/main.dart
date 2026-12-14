@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
+import 'android_widgets/widget_config_screen.dart';
 import 'android_widgets/widget_engine.dart';
 import 'app/bundled_licenses.dart';
 import 'app/epoch_app.dart';
@@ -54,4 +55,21 @@ Future<void> _loadConfigFromCommandLine(List<String> args) async {
 
 /// Entry point of the headless engine that serves the Android widgets.
 @pragma('vm:entry-point')
-Future<void> widgetMain() => runWidgetEngine();
+Future<void> widgetMain() {
+  print('widget: entry point reached');
+  return runWidgetEngine();
+}
+
+/// Entry point of the activity that configures a widget when it is added.
+@pragma('vm:entry-point')
+Future<void> widgetConfigMain() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  try {
+    final request = await loadWidgetConfigRequest();
+    if (request == null) return await finishWidgetConfig(null);
+    tz.initializeTimeZones();
+    runApp(EpochApp(widgetConfig: request));
+  } catch (error, stackTrace) {
+    runApp(StartupErrorApp(error: error, stackTrace: stackTrace));
+  }
+}

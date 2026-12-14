@@ -73,9 +73,10 @@ class WidgetFrameEngine(
         onFailure: () -> Unit,
     ) {
         val arguments = mapOf(
-            "value" to value, "epochMillis" to epochMillis,
-            //"sizePx" to sizePx, "colorArgb" to colorArgb.toLong() and 0xFFFFFFFFL,
-            "sizePx" to sizePx, "colorArgb" to 0xFFFFFFFFL,
+            "value" to value,
+            "epochMillis" to epochMillis,
+            "sizePx" to sizePx,
+            "colorArgb" to (colorArgb.toLong() and 0xFFFFFFFFL),
         )
         invoke("renderGraphic", arguments, onFailure) { result ->
             val map = result as? Map<*, *>
@@ -97,7 +98,10 @@ class WidgetFrameEngine(
         onSuccess: (Any?) -> Unit,
     ) {
         channel?.invokeMethod(method, arguments, object : MethodChannel.Result {
-            override fun success(result: Any?) = onSuccess(result)
+            override fun success(result: Any?) {
+                Log.i(TAG, "$method succeeded")
+                onSuccess(result)
+            }
 
             override fun error(code: String, message: String?, details: Any?) {
                 Log.w(TAG, "$method failed: $code $message")
@@ -121,6 +125,7 @@ class WidgetFrameEngine(
     }
 
     private fun onDartCall(call: MethodCall, result: MethodChannel.Result) {
+        Log.i(TAG, "dart call: ${call.method}")
         if (call.method == "ready") {
             result.success(null)
             onReady()

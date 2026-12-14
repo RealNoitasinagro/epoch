@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../android_widgets/widget_config_screen.dart';
+import '../android_widgets/widget_kinds.dart';
 import '../formatting/value_format_settings.dart';
 import '../l10n/app_localizations.dart';
 import '../models/time_value.dart';
@@ -14,7 +16,10 @@ import '../time/effective_clock.dart';
 import 'app_themes.dart';
 
 class EpochApp extends StatefulWidget {
-  const EpochApp({super.key});
+  /// Set if the app was started only to configure a widget.
+  final WidgetConfigRequest? widgetConfig;
+
+  const EpochApp({super.key, this.widgetConfig});
 
   static EpochAppState of(BuildContext context) =>
       context.findAncestorStateOfType<EpochAppState>()!;
@@ -286,7 +291,10 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    final showSplash = !_settingsLoaded || !_splashMinDurationElapsed;
+    final isConfiguringWidget = widget.widgetConfig != null;
+    final showSplash =
+        !_settingsLoaded ||
+        (!_splashMinDurationElapsed && !isConfiguringWidget);
     return MaterialApp(
       title: 'Epoch',
       debugShowCheckedModeBanner: false,
@@ -303,6 +311,8 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
             )
           : showSplash
           ? const SplashScreen()
+          : isConfiguringWidget
+          ? WidgetConfigScreen(request: widget.widgetConfig!)
           : (_startupFocusValue != null
                 ? FocusScreen(
                     timeValue: _startupFocusValue!,

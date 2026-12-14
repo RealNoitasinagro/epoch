@@ -43,4 +43,11 @@ object WidgetStore {
                 }
         }
     }
+
+    /** The kind of an existing widget; null if the id is not one of ours. */
+    fun kindOf(context: Context, widgetId: Int): WidgetKind? {
+        val className = AppWidgetManager.getInstance(context)
+            .getAppWidgetInfo(widgetId)?.provider?.className
+        return WidgetKind.values().firstOrNull { it.providerClass.name == className }
+    }
 }
