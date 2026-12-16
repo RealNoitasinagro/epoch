@@ -50,4 +50,7 @@ object WidgetStore {
             .getAppWidgetInfo(widgetId)?.provider?.className
         return WidgetKind.values().firstOrNull { it.providerClass.name == className }
     }
+
+    fun valueOf(context: Context, widgetId: Int, kind: WidgetKind): String =
+        prefs(context).getString(VALUE_KEY_PREFIX + widgetId, null) ?: kind.defaultValue
 }

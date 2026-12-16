@@ -6,6 +6,7 @@ import '../formatting/value_format_settings.dart';
 import '../l10n/app_localizations.dart';
 import '../models/time_value.dart';
 import '../platform/system_zone.dart';
+import '../platform/widget_launch.dart';
 import '../screens/focus_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/splash_screen.dart';
@@ -62,11 +63,22 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
   Key _homeKey = UniqueKey();
   final ValueNotifier<int> settingsReloadNotifier = ValueNotifier(0);
 
+  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _loadPreferences();
+    listenForLaunchFocusValues((value) {
+      _navigatorKey.currentState?.push(
+        MaterialPageRoute(
+          builder: (_) =>
+              FocusScreen(timeValue: value, locale: _locale.languageCode),
+          fullscreenDialog: true,
+        ),
+      );
+    });
     Future.delayed(const Duration(milliseconds: 2000), () {
       if (mounted) setState(() => _splashMinDurationElapsed = true);
     });
@@ -133,6 +145,7 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
       final lastImportedConfig = await loadLastImportedConfig();
       final startupFocusValue = await loadStartupFocusValue();
       final focusTimeShiftIndicator = await loadFocusTimeShiftIndicator();
+      final launchValue = await takeLaunchFocusValue();
 
       setState(() {
         _localIanaZone = localZone;
@@ -149,7 +162,7 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
         _lmstMode = lmstMode;
         _lmstLongitude = format.longitude;
         _lastImportedConfig = lastImportedConfig;
-        _startupFocusValue = startupFocusValue;
+        _startupFocusValue = launchValue ?? startupFocusValue;
         _focusTimeShiftIndicator = focusTimeShiftIndicator;
         _optionalPartHiddenTypes = format.optionalPartHiddenTypes;
         _nightModeOverridden = false;
@@ -304,13 +317,16 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
       locale: showSplash ? null : _locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      navigatorKey: _navigatorKey,
       home: _startupError != null
           ? StartupErrorScreen(
               error: _startupError!.error,
               stackTrace: _startupError!.stackTrace,
             )
           : showSplash
-          ? const SplashScreen()
+          ? (isConfiguringWidget
+                ? const Scaffold(backgroundColor: Colors.black)
+                : const SplashScreen())
           : isConfiguringWidget
           ? WidgetConfigScreen(request: widget.widgetConfig!)
           : (_startupFocusValue != null

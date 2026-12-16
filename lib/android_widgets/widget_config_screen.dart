@@ -66,6 +66,7 @@ class _WidgetConfigScreenState extends State<WidgetConfigScreen> {
         timeValue: picked,
         now: DateTime.now(),
         settings: app.formatSettings,
+        showReset: false,
       );
       if (!mounted) return;
       if (configured != null) {

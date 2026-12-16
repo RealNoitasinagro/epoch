@@ -26,6 +26,7 @@ Future<TimeValue?> showEditValueDialog(
   required TimeValue timeValue,
   required DateTime now,
   required ValueFormatSettings settings,
+  bool showReset = true,
 }) async {
   final l10n = AppLocalizations.of(context)!;
   final ianaZone = timeValue.ianaZoneFor(settings.localIanaZone) ?? 'UTC';
@@ -218,17 +219,18 @@ Future<TimeValue?> showEditValueDialog(
           ],
         ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, (
-              label: null,
-              mode: TimezoneClockChangeMode.auto,
-              showOptionalPart: null,
-              showDetails: null,
-              remaining: false,
-              fuzzyLevel: null,
-            )),
-            child: Text(l10n.hintResetToDefaults),
-          ),
+          if (showReset)
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, (
+                label: null,
+                mode: TimezoneClockChangeMode.auto,
+                showOptionalPart: null,
+                showDetails: null,
+                remaining: false,
+                fuzzyLevel: null,
+              )),
+              child: Text(l10n.hintResetToDefaults),
+            ),
           TextButton(
             onPressed: () => Navigator.pop(ctx), // null = cancel
             child: Text(l10n.actionCancel),

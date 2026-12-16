@@ -5,7 +5,6 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.os.Bundle
-import android.widget.RemoteViews
 
 /** Common part of all widget providers; the service does the real work. */
 abstract class EpochWidgetProvider : AppWidgetProvider() {
@@ -17,7 +16,8 @@ abstract class EpochWidgetProvider : AppWidgetProvider() {
         // A full update shows the loading text and drops whatever the
         // launcher had; the service fills the widget again.
         appWidgetIds.forEach {
-            manager.updateAppWidget(it, RemoteViews(context.packageName, kind.layoutId))
+            val widget = WidgetInstance(it, kind, WidgetStore.valueOf(context, it, kind))
+            manager.updateAppWidget(it, WidgetRenderer.initialViews(context, widget))
         }
         WidgetTickService.start(context)
     }

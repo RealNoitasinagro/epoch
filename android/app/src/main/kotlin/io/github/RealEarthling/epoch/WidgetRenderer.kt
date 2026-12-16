@@ -1,16 +1,21 @@
 @file:Suppress("PackageName")
 package io.github.RealEarthling.epoch
 
+import android.content.Intent
+import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.graphics.Bitmap
 import android.view.View
 import android.widget.RemoteViews
 
+
+
 /** Puts finished texts and images into widgets. Partial updates only. */
 object WidgetRenderer {
     private const val FULL_LEVEL = 10000
     private const val SECONDS_PER_MINUTE = 60
+    const val EXTRA_FOCUS_VALUE = "focus_value"
 
     fun renderText(context: Context, widgetId: Int, lines: List<String>) {
         val views = RemoteViews(context.packageName, WidgetKind.TEXT.layoutId)
@@ -55,5 +60,20 @@ object WidgetRenderer {
 
     private fun update(context: Context, widgetId: Int, views: RemoteViews) {
         AppWidgetManager.getInstance(context).partiallyUpdateAppWidget(widgetId, views)
+    }
+
+    /** The loading state with the click action; sent as a full update. */
+    fun initialViews(context: Context, widget: WidgetInstance): RemoteViews {
+        val views = RemoteViews(context.packageName, widget.kind.layoutId)
+        val intent = Intent(context, MainActivity::class.java)
+            .setAction(Intent.ACTION_MAIN)
+            .putExtra(EXTRA_FOCUS_VALUE, widget.value)
+        // One request code per widget, or the intents would replace each other.
+        val pendingIntent = PendingIntent.getActivity(
+            context, widget.id, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        views.setOnClickPendingIntent(R.id.widget_root, pendingIntent)
+        return views
     }
 }

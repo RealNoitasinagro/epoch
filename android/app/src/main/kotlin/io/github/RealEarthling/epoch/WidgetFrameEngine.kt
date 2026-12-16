@@ -20,10 +20,12 @@ typealias Frames = Map<String, List<List<String>>>
 class WidgetFrameEngine(
     context: Context,
     private val onReady: () -> Unit,
+    private val onBroken: () -> Unit,
 ) {
     private val appContext = context.applicationContext
     private var engine: FlutterEngine? = null
     private var channel: MethodChannel? = null
+    private var consecutiveFailures = 0
 
     fun start() {
         // Needed because after a reboot no activity has initialized Flutter.
@@ -32,7 +34,11 @@ class WidgetFrameEngine(
         loader.ensureInitializationComplete(appContext, null)
 
         val newEngine = FlutterEngine(appContext)
-        GeneratedPluginRegistrant.registerWith(newEngine)
+        try {
+            GeneratedPluginRegistrant.registerWith(newEngine)
+        } catch (e: Exception) {
+            Log.e(TAG, "plugin registration failed", e)
+        }
         val newChannel = MethodChannel(
             newEngine.dartExecutor.binaryMessenger, CHANNEL_NAME,
         )
@@ -99,12 +105,19 @@ class WidgetFrameEngine(
     ) {
         channel?.invokeMethod(method, arguments, object : MethodChannel.Result {
             override fun success(result: Any?) {
-                Log.i(TAG, "$method succeeded")
+                consecutiveFailures = 0
                 onSuccess(result)
             }
 
             override fun error(code: String, message: String?, details: Any?) {
                 Log.w(TAG, "$method failed: $code $message")
+                consecutiveFailures++
+                if (consecutiveFailures >= MAX_CONSECUTIVE_FAILURES ||
+                    code == "unregistered-instance"
+                ) {
+                    consecutiveFailures = 0
+                    onBroken()
+                }
                 onFailure()
             }
 
@@ -138,5 +151,6 @@ class WidgetFrameEngine(
         private const val TAG = "EpochWidgetTick"
         private const val CHANNEL_NAME = "io.github.RealEarthling.epoch/widget"
         private const val ENTRYPOINT = "widgetMain"
+        private const val MAX_CONSECUTIVE_FAILURES = 3
     }
 }

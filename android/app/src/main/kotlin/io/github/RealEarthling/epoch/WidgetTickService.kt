@@ -17,6 +17,7 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
+import android.os.SystemClock
 import android.util.Log
 
 /**
@@ -43,6 +44,10 @@ class WidgetTickService : Service() {
 
     private val graphicStates = HashMap<Int, GraphicState>()
 
+    private val restartTimes = mutableListOf<Long>()
+    private var rebuildScheduled = false
+    private var framesPendingSince = 0L
+
     private val tick = object : Runnable {
         override fun run() {
             showCurrentSecond()
@@ -52,6 +57,7 @@ class WidgetTickService : Service() {
 
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
+            Log.i(TAG, "screen event: ${intent.action}")
             when (intent.action) {
                 Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> startTicking()
                 Intent.ACTION_SCREEN_OFF -> stopTicking()
@@ -76,7 +82,7 @@ class WidgetTickService : Service() {
         // Must come first: startForegroundService() demands it within 5 seconds.
         startForegroundCompat()
         widgets = WidgetStore.widgets(this)
-        Log.i(TAG, "start: ${widgets.size} widgets: " +
+        Log.i(TAG, "start: ${widgets.size} widget(s): " +
                 widgets.joinToString { "${it.id}/${it.kind}/${it.value}" })
         if (widgets.isEmpty()) {
             stopSelf()
@@ -84,10 +90,7 @@ class WidgetTickService : Service() {
         }
         graphicStates.clear() // widgets or sizes may have changed
         if (frameEngine == null) {
-            frameEngine = WidgetFrameEngine(this) {
-                engineReady = true
-                if (isScreenOn()) startTicking()
-            }.also { it.start() }
+            frameEngine = createEngine()
         } else if (isScreenOn()) {
             startTicking()
         }
@@ -108,6 +111,7 @@ class WidgetTickService : Service() {
         (getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive
 
     private fun startTicking() {
+        Log.i(TAG, "startTicking, engineReady=$engineReady")
         if (!engineReady) return // the engine's "ready" starts the loop
         handler.removeCallbacks(tick)
         handler.post(tick)
@@ -121,11 +125,51 @@ class WidgetTickService : Service() {
         showGraphics(widgets.filter { it.kind == WidgetKind.GRAPHIC }, nowSecond)
     }
 
+    private fun createEngine() = WidgetFrameEngine(
+        this,
+        onReady = {
+            engineReady = true
+            if (isScreenOn()) startTicking()
+        },
+        onBroken = { scheduleEngineRebuild() },
+    ).also { it.start() }
+
+    /** Many failures may report the same broken engine: rebuild only once. */
+    private fun scheduleEngineRebuild() {
+        if (rebuildScheduled) return
+        rebuildScheduled = true
+        handler.post { rebuildEngine() }
+    }
+
+    private fun rebuildEngine() {
+        rebuildScheduled = false
+        val now = SystemClock.elapsedRealtime()
+        restartTimes.removeAll { now - it > RESTART_WINDOW_MILLIS }
+        if (restartTimes.size >= MAX_ENGINE_RESTARTS) {
+            Log.e(TAG, "engine broken again and again, giving up")
+            return
+        }
+        restartTimes.add(now)
+        Log.w(TAG, "rebuilding the engine")
+        stopTicking()
+        engineReady = false
+        // Requests to the old engine are never answered.
+        framesPending = false
+        graphicStates.clear()
+        frameEngine?.destroy()
+        frameEngine = createEngine()
+    }
+
     // ── Texts ─────────────────────────────────────────────────────────────
 
     /** Frames are indexed by wall-clock second, so a late handler cannot drift. */
     private fun showTexts(textWidgets: List<WidgetInstance>, nowSecond: Long) {
         if (textWidgets.isEmpty()) return
+        if (framesPending &&
+            SystemClock.elapsedRealtime() - framesPendingSince > STALE_WARNING_MILLIS
+        ) {
+            Log.w(TAG, "frames pending for more than 5 s")
+        }
         val index = (nowSecond - framesStartSecond).toInt()
         var needsFrames = index !in 0 until BATCH_SIZE ||
                 index >= BATCH_SIZE - REFILL_THRESHOLD
@@ -144,6 +188,7 @@ class WidgetTickService : Service() {
     private fun requestFrames(textWidgets: List<WidgetInstance>, startSecond: Long) {
         if (framesPending) return
         framesPending = true
+        framesPendingSince = SystemClock.elapsedRealtime()
         val values = textWidgets.map { it.value }.distinct()
             .filter { it !in unsupportedValues }
         frameEngine?.requestFrames(
@@ -257,6 +302,9 @@ class WidgetTickService : Service() {
         private const val MAX_DIAL_PX = 600
         /** White until the widgets follow the theme. */
         private const val DIAL_COLOR_ARGB = 0xFFFFFFFF.toInt()
+        private const val MAX_ENGINE_RESTARTS = 3
+        private const val RESTART_WINDOW_MILLIS = 60_000L
+        private const val STALE_WARNING_MILLIS = 5_000L
 
         private fun delayUntilNextSecondMillis(): Long =
             MILLIS_PER_SECOND - System.currentTimeMillis() % MILLIS_PER_SECOND +

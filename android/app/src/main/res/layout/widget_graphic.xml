@@ -3,7 +3,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#99000000"
-    android:padding="4dp">
+    android:padding="4dp"
+    android:id="@+id/widget_root">
     <ImageView
         android:id="@+id/widget_dial"
         android:layout_width="match_parent"
