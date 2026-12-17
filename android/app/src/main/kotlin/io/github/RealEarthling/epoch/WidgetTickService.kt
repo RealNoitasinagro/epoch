@@ -221,8 +221,9 @@ class WidgetTickService : Service() {
 
     private fun requestGraphic(widget: WidgetInstance, state: GraphicState, minuteKey: Long) {
         state.pending = true
+        val (widthPx, heightPx) = dialSizePx(widget.id)
         frameEngine?.requestGraphic(
-            widget.value, System.currentTimeMillis(), dialSizePx(widget.id), DIAL_COLOR_ARGB,
+            widget.value, System.currentTimeMillis(), widthPx, heightPx, DIAL_COLOR_ARGB,
             onResult = { png, secondHand ->
                 state.pending = false
                 state.minuteKey = minuteKey // also if there is no image: try next minute
@@ -240,14 +241,20 @@ class WidgetTickService : Service() {
         ) ?: run { state.pending = false }
     }
 
-    /** Side of the square clock face, from the size the user gave the widget. */
-    private fun dialSizePx(widgetId: Int): Int {
+    /** Width and height of the image, from the size the user gave the widget. */
+    private fun dialSizePx(widgetId: Int): Pair<Int, Int> {
         val options = AppWidgetManager.getInstance(this).getAppWidgetOptions(widgetId)
+        val density = resources.displayMetrics.density
         val widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
         val heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
-        val sideDp = if (widthDp > 0 && heightDp > 0) minOf(widthDp, heightDp) else DEFAULT_DIAL_DP
-        return (sideDp * resources.displayMetrics.density).toInt()
-            .coerceIn(MIN_DIAL_PX, MAX_DIAL_PX)
+        val widthPx = (if (widthDp > 0) widthDp else DEFAULT_DIAL_DP) * density
+        val heightPx = (if (heightDp > 0) heightDp else DEFAULT_DIAL_DP) * density
+        // Both sides shrink by the same factor, or the image would be distorted.
+        val shrink = minOf(1f, MAX_DIAL_PX / maxOf(widthPx, heightPx))
+        return Pair(
+            (widthPx * shrink).toInt().coerceAtLeast(MIN_DIAL_PX),
+            (heightPx * shrink).toInt().coerceAtLeast(MIN_DIAL_PX),
+        )
     }
 
     // ── Foreground service ────────────────────────────────────────────────
@@ -298,7 +305,7 @@ class WidgetTickService : Service() {
         private const val BATCH_SIZE = 60
         private const val REFILL_THRESHOLD = 15
         private const val DEFAULT_DIAL_DP = 110
-        private const val MIN_DIAL_PX = 100
+        private const val MIN_DIAL_PX = 50
         private const val MAX_DIAL_PX = 600
         /** White until the widgets follow the theme. */
         private const val DIAL_COLOR_ARGB = 0xFFFFFFFF.toInt()

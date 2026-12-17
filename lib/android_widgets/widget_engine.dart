@@ -20,7 +20,7 @@ const _methodRenderGraphic = 'renderGraphic';
 ///
 /// computeFrames: `values` (list of prefs strings), `startSecond` (Unix),
 /// `count` -> map of prefs string to a list of `[line1, line2]`.
-/// renderGraphic: `value` (prefs string), `epochMillis`, `sizePx`,
+/// renderGraphic: `value` (prefs string), `epochMillis`, `widthPx`, `heightPx`,
 /// `colorArgb` -> map with `png` and `secondHand`, or null.
 Future<void> runWidgetEngine() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -77,7 +77,8 @@ Future<Map<String, Object>?> _handleRenderGraphic(
       (arguments['epochMillis'] as num).toInt(),
       isUtc: true,
     ),
-    sizePx: (arguments['sizePx'] as num).toInt(),
+    widthPx: (arguments['widthPx'] as num).toInt(),
+    heightPx: (arguments['heightPx'] as num).toInt(),
     color: Color((arguments['colorArgb'] as num).toInt()),
     settings: environment.settings,
   );

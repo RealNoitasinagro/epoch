@@ -73,7 +73,8 @@ class WidgetFrameEngine(
     fun requestGraphic(
         value: String,
         epochMillis: Long,
-        sizePx: Int,
+        widthPx: Int,
+        heightPx: Int,
         colorArgb: Int,
         onResult: (png: ByteArray?, secondHand: Boolean) -> Unit,
         onFailure: () -> Unit,
@@ -81,7 +82,8 @@ class WidgetFrameEngine(
         val arguments = mapOf(
             "value" to value,
             "epochMillis" to epochMillis,
-            "sizePx" to sizePx,
+            "widthPx" to widthPx,
+            "heightPx" to heightPx,
             "colorArgb" to (colorArgb.toLong() and 0xFFFFFFFFL),
         )
         invoke("renderGraphic", arguments, onFailure) { result ->
