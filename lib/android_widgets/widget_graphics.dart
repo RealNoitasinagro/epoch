@@ -114,19 +114,24 @@ Future<GraphicRendering?> renderGraphic({
   ).wallClock;
   final drawing = buildDrawing(timeValue, wallClock, color, settings);
 
+  // A square drawing gets a square image: the second hand, a square vector
+  // in the widget, then matches the clock face at every widget shape.
+  final isSquare = drawing.size.width == drawing.size.height;
+  final imageWidth = isSquare ? math.min(widthPx, heightPx) : widthPx;
+  final imageHeight = isSquare ? imageWidth : heightPx;
   final scale = math.min(
-    widthPx / drawing.size.width,
-    heightPx / drawing.size.height,
+    imageWidth / drawing.size.width,
+    imageHeight / drawing.size.height,
   );
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder)
     ..translate(
-      (widthPx - drawing.size.width * scale) / 2,
-      (heightPx - drawing.size.height * scale) / 2,
+      (imageWidth - drawing.size.width * scale) / 2,
+      (imageHeight - drawing.size.height * scale) / 2,
     )
     ..scale(scale);
   drawing.painter.paint(canvas, drawing.size);
-  final image = await recorder.endRecording().toImage(widthPx, heightPx);
+  final image = await recorder.endRecording().toImage(imageWidth, imageHeight);
   final data = await image.toByteData(format: ui.ImageByteFormat.png);
   image.dispose();
   return (

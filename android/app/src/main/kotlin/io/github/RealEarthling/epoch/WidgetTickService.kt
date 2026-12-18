@@ -43,6 +43,7 @@ class WidgetTickService : Service() {
     private val unsupportedValues = HashSet<String>()
 
     private val graphicStates = HashMap<Int, GraphicState>()
+    private val lastLines = HashMap<Int, List<String>>()
 
     private val restartTimes = mutableListOf<Long>()
     private var rebuildScheduled = false
@@ -89,6 +90,7 @@ class WidgetTickService : Service() {
             return START_NOT_STICKY
         }
         graphicStates.clear() // widgets or sizes may have changed
+        lastLines.clear()
         if (frameEngine == null) {
             frameEngine = createEngine()
         } else if (isScreenOn()) {
@@ -178,8 +180,11 @@ class WidgetTickService : Service() {
             val lines = frames[widget.value]?.getOrNull(index)
             if (lines == null) {
                 needsFrames = true
-            } else {
-                WidgetRenderer.renderText(this, widget.id, lines)
+            } else if (lastLines[widget.id] != lines ||
+                nowSecond % FORCED_REFRESH_SECONDS == 0L
+            ) {
+                lastLines[widget.id] = lines
+                WidgetRenderer.renderText(this, widget, lines)
             }
         }
         if (needsFrames) requestFrames(textWidgets, nowSecond)
@@ -233,7 +238,7 @@ class WidgetTickService : Service() {
                     val second = (System.currentTimeMillis() / MILLIS_PER_SECOND %
                             SECONDS_PER_MINUTE).toInt()
                     WidgetRenderer.renderDial(
-                        this, widget.id, bitmap, if (secondHand) second else null,
+                        this, widget, bitmap, if (secondHand) second else null,
                     )
                 }
             },
@@ -288,7 +293,7 @@ class WidgetTickService : Service() {
             Notification.Builder(this).setPriority(Notification.PRIORITY_MIN)
         }
         return builder
-            .setSmallIcon(applicationInfo.icon)
+            .setSmallIcon(R.drawable.ic_widget_notification)
             .setContentTitle(getString(R.string.widget_notification_title))
             .setOngoing(true)
             .build()
@@ -312,6 +317,7 @@ class WidgetTickService : Service() {
         private const val MAX_ENGINE_RESTARTS = 3
         private const val RESTART_WINDOW_MILLIS = 60_000L
         private const val STALE_WARNING_MILLIS = 5_000L
+        private const val FORCED_REFRESH_SECONDS = 10L
 
         private fun delayUntilNextSecondMillis(): Long =
             MILLIS_PER_SECOND - System.currentTimeMillis() % MILLIS_PER_SECOND +

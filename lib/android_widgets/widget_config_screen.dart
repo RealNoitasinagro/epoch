@@ -61,9 +61,13 @@ class _WidgetConfigScreenState extends State<WidgetConfigScreen> {
       if (!mounted) return;
       if (picked is! TimeValue) return finishWidgetConfig(null);
 
+      // Seconds cost power on a home screen: off unless chosen.
+      final initial = picked.valueType.optionalPart == OptionalPart.none
+          ? picked
+          : picked.withShowOptionalPart(false);
       final configured = await showEditValueDialog(
         context,
-        timeValue: picked,
+        timeValue: initial,
         now: DateTime.now(),
         settings: app.formatSettings,
         showReset: false,

@@ -17,7 +17,7 @@ object WidgetRenderer {
     private const val SECONDS_PER_MINUTE = 60
     const val EXTRA_FOCUS_VALUE = "focus_value"
 
-    fun renderText(context: Context, widgetId: Int, lines: List<String>) {
+    fun renderText(context: Context, widget: WidgetInstance, lines: List<String>) {
         val views = RemoteViews(context.packageName, WidgetKind.TEXT.layoutId)
         val detail = lines.getOrElse(1) { "" }
         views.setTextViewText(R.id.widget_line1, lines.getOrElse(0) { "" })
@@ -25,18 +25,33 @@ object WidgetRenderer {
         views.setViewVisibility(
             R.id.widget_line2, if (detail.isEmpty()) View.GONE else View.VISIBLE,
         )
-        update(context, widgetId, views)
+        applyClick(context, widget, views)
+        update(context, widget.id, views)
     }
 
     /** Clock face and, if wanted, the second hand: shown together, never apart. */
     fun renderDial(
-        context: Context, widgetId: Int, dial: Bitmap, secondOfMinute: Int?,
+        context: Context, widget: WidgetInstance, dial: Bitmap, secondOfMinute: Int?,
     ) {
         val views = RemoteViews(context.packageName, WidgetKind.GRAPHIC.layoutId)
         views.setImageViewBitmap(R.id.widget_dial, dial)
         views.setViewVisibility(R.id.widget_loading, View.GONE)
         applyHand(views, secondOfMinute)
-        update(context, widgetId, views)
+        applyClick(context, widget, views)
+        update(context, widget.id, views)
+    }
+
+    private fun applyClick(context: Context, widget: WidgetInstance, views: RemoteViews) {
+        val intent = Intent(context, MainActivity::class.java)
+            .setAction(Intent.ACTION_MAIN)
+            .putExtra(EXTRA_FOCUS_VALUE, widget.value)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        // One request code per widget, or the intents would replace each other.
+        val pendingIntent = PendingIntent.getActivity(
+            context, widget.id, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        views.setOnClickPendingIntent(R.id.widget_root, pendingIntent)
     }
 
     fun renderHand(context: Context, widgetId: Int, secondOfMinute: Int) {
@@ -65,15 +80,7 @@ object WidgetRenderer {
     /** The loading state with the click action; sent as a full update. */
     fun initialViews(context: Context, widget: WidgetInstance): RemoteViews {
         val views = RemoteViews(context.packageName, widget.kind.layoutId)
-        val intent = Intent(context, MainActivity::class.java)
-            .setAction(Intent.ACTION_MAIN)
-            .putExtra(EXTRA_FOCUS_VALUE, widget.value)
-        // One request code per widget, or the intents would replace each other.
-        val pendingIntent = PendingIntent.getActivity(
-            context, widget.id, intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
-        views.setOnClickPendingIntent(R.id.widget_root, pendingIntent)
+        applyClick(context, widget, views)
         return views
     }
 }
