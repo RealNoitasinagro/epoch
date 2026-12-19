@@ -43,11 +43,13 @@ object WidgetRenderer {
 
     /** Clock face and, if wanted, the second hand: shown together, never apart. */
     fun renderDial(
-        context: Context, widget: WidgetInstance, dial: Bitmap, secondOfMinute: Int?,
+        context: Context, widget: WidgetInstance, dial: Bitmap, secondOfMinute: Int?, label: String,
     ) {
         val views = RemoteViews(context.packageName, WidgetKind.GRAPHIC.layoutId)
         views.setImageViewBitmap(R.id.widget_dial, dial)
         views.setViewVisibility(R.id.widget_loading, View.GONE)
+        views.setTextViewText(R.id.widget_label, label)
+        views.setViewVisibility(R.id.widget_label, visibleIf(label.isNotEmpty()))
         applyHand(views, secondOfMinute)
         applyClick(context, widget, views)
         update(context, widget.id, views)
@@ -57,7 +59,9 @@ object WidgetRenderer {
         val intent = Intent(context, MainActivity::class.java)
             .setAction(Intent.ACTION_MAIN)
             .putExtra(EXTRA_FOCUS_VALUE, widget.value)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            .addCategory(Intent.CATEGORY_LAUNCHER)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
         // One request code per widget, or the intents would replace each other.
         val pendingIntent = PendingIntent.getActivity(
             context, widget.id, intent,

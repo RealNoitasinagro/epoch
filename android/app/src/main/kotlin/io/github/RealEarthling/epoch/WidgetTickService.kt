@@ -229,7 +229,7 @@ class WidgetTickService : Service() {
         val (widthPx, heightPx) = dialSizePx(widget.id)
         frameEngine?.requestGraphic(
             widget.value, System.currentTimeMillis(), widthPx, heightPx, DIAL_COLOR_ARGB,
-            onResult = { png, secondHand ->
+            onResult = { png, secondHand, label ->
                 state.pending = false
                 state.minuteKey = minuteKey // also if there is no image: try next minute
                 val bitmap = png?.let { BitmapFactory.decodeByteArray(it, 0, it.size) }
@@ -238,7 +238,7 @@ class WidgetTickService : Service() {
                     val second = (System.currentTimeMillis() / MILLIS_PER_SECOND %
                             SECONDS_PER_MINUTE).toInt()
                     WidgetRenderer.renderDial(
-                        this, widget, bitmap, if (secondHand) second else null,
+                        this, widget, bitmap, if (secondHand) second else null, label
                     )
                 }
             },

@@ -47,7 +47,6 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
   double? _lmstLongitude;
   String? _lastImportedConfig;
   TimeValue? _startupFocusValue;
-  TimeValue? _launchFocusValue;
   bool _focusTimeShiftIndicator = kDefaultFocusTimeShiftIndicator;
   Set<ValueType> _optionalPartHiddenTypes = {};
 
@@ -74,7 +73,6 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
     Future.delayed(const Duration(milliseconds: 2000), () {
       if (!mounted) return;
       setState(() => _splashMinDurationElapsed = true);
-      _openLaunchFocusValue();
     });
     listenForLaunchFocusValues(_showFocusScreen);
   }
@@ -157,8 +155,7 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
         _lmstMode = lmstMode;
         _lmstLongitude = format.longitude;
         _lastImportedConfig = lastImportedConfig;
-        _startupFocusValue = startupFocusValue;
-        _launchFocusValue = launchFocusValue;
+        _startupFocusValue = launchFocusValue ?? startupFocusValue;
         _focusTimeShiftIndicator = focusTimeShiftIndicator;
         _optionalPartHiddenTypes = format.optionalPartHiddenTypes;
         _nightModeOverridden = false;
@@ -169,7 +166,6 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
         setState(() => _startupError = (error: error, stackTrace: stackTrace));
       }
     }
-    _openLaunchFocusValue();
     _applyNightModeSchedule();
   }
 
@@ -299,17 +295,6 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
     );
   }
 
-  /// Opens the Focus screen of the widget that started the app, as soon as
-  /// settings and splash are done and the home screen can lie beneath it.
-  void _openLaunchFocusValue() {
-    final value = _launchFocusValue;
-    if (value == null || !_settingsLoaded || !_splashMinDurationElapsed) return;
-    _launchFocusValue = null;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _showFocusScreen(value);
-    });
-  }
-
   void _showFocusScreen(TimeValue value) {
     // A new Focus screen replaces the open one, so that leaving it always
     // ends on the home screen.
@@ -319,7 +304,7 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
             FocusScreen(timeValue: value, locale: _locale.languageCode),
         fullscreenDialog: true,
       ),
-      (route) => route.isFirst,
+      (route) => false,
     );
   }
 

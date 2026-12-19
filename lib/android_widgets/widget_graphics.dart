@@ -91,7 +91,7 @@ const _secondHandTypes = {ValueType.analogClock12h, ValueType.analogClock24h};
 bool isSupportedAsWidget(ValueType type) =>
     !type.isGraphical || _drawingBuilders.containsKey(type);
 
-typedef GraphicRendering = ({Uint8List png, bool hasSecondHand});
+typedef GraphicRendering = ({Uint8List png, bool hasSecondHand, String label});
 
 /// The clock of [timeValue] at [utcMoment] as a PNG of [widthPx] x [heightPx],
 /// centered and as large as fits; null if the type cannot be drawn.
@@ -139,5 +139,6 @@ Future<GraphicRendering?> renderGraphic({
     hasSecondHand:
         _secondHandTypes.contains(timeValue.valueType) &&
         settings.showsOptionalPart(timeValue),
+    label: timeValue.customLabel ?? '',
   );
 }

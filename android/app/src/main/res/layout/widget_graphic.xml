@@ -18,6 +18,16 @@
         android:src="@drawable/widget_second_hand"
         android:visibility="gone"/>
     <TextView
+        android:id="@+id/widget_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#B3FFFFFF"
+        android:textSize="11sp"
+        android:visibility="gone"/>
+    <TextView
         android:id="@+id/widget_loading"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

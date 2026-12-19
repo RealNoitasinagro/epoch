@@ -83,5 +83,9 @@ Future<Map<String, Object>?> _handleRenderGraphic(
     settings: environment.settings,
   );
   if (rendering == null) return null;
-  return {'png': rendering.png, 'secondHand': rendering.hasSecondHand};
+  return {
+    'png': rendering.png,
+    'secondHand': rendering.hasSecondHand,
+    'label': rendering.label,
+  };
 }

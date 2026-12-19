@@ -3,6 +3,8 @@
     android:configure="io.github.RealEarthling.epoch.WidgetConfigActivity"
     android:minWidth="250dp"
     android:minHeight="40dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="40dp"
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/widget_text"
     android:resizeMode="horizontal|vertical"

@@ -76,7 +76,7 @@ class WidgetFrameEngine(
         widthPx: Int,
         heightPx: Int,
         colorArgb: Int,
-        onResult: (png: ByteArray?, secondHand: Boolean) -> Unit,
+        onResult: (png: ByteArray?, secondHand: Boolean, label: String) -> Unit,
         onFailure: () -> Unit,
     ) {
         val arguments = mapOf(
@@ -88,7 +88,11 @@ class WidgetFrameEngine(
         )
         invoke("renderGraphic", arguments, onFailure) { result ->
             val map = result as? Map<*, *>
-            onResult(map?.get("png") as? ByteArray, map?.get("secondHand") == true)
+            onResult(
+                map?.get("png") as? ByteArray,
+                map?.get("secondHand") == true,
+                map?.get("label") as? String ?: "",
+            )
         }
     }
 
