@@ -47,6 +47,7 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
   double? _lmstLongitude;
   String? _lastImportedConfig;
   TimeValue? _startupFocusValue;
+  TimeValue? _launchFocusValue;
   bool _focusTimeShiftIndicator = kDefaultFocusTimeShiftIndicator;
   Set<ValueType> _optionalPartHiddenTypes = {};
 
@@ -70,18 +71,12 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _loadPreferences();
-    listenForLaunchFocusValues((value) {
-      _navigatorKey.currentState?.push(
-        MaterialPageRoute(
-          builder: (_) =>
-              FocusScreen(timeValue: value, locale: _locale.languageCode),
-          fullscreenDialog: true,
-        ),
-      );
-    });
     Future.delayed(const Duration(milliseconds: 2000), () {
-      if (mounted) setState(() => _splashMinDurationElapsed = true);
+      if (!mounted) return;
+      setState(() => _splashMinDurationElapsed = true);
+      _openLaunchFocusValue();
     });
+    listenForLaunchFocusValues(_showFocusScreen);
   }
 
   @override
@@ -144,8 +139,8 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
       final lmstMode = await loadLmstMode();
       final lastImportedConfig = await loadLastImportedConfig();
       final startupFocusValue = await loadStartupFocusValue();
+      final launchFocusValue = await takeLaunchFocusValue();
       final focusTimeShiftIndicator = await loadFocusTimeShiftIndicator();
-      final launchValue = await takeLaunchFocusValue();
 
       setState(() {
         _localIanaZone = localZone;
@@ -162,7 +157,8 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
         _lmstMode = lmstMode;
         _lmstLongitude = format.longitude;
         _lastImportedConfig = lastImportedConfig;
-        _startupFocusValue = launchValue ?? startupFocusValue;
+        _startupFocusValue = startupFocusValue;
+        _launchFocusValue = launchFocusValue;
         _focusTimeShiftIndicator = focusTimeShiftIndicator;
         _optionalPartHiddenTypes = format.optionalPartHiddenTypes;
         _nightModeOverridden = false;
@@ -173,6 +169,7 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
         setState(() => _startupError = (error: error, stackTrace: stackTrace));
       }
     }
+    _openLaunchFocusValue();
     _applyNightModeSchedule();
   }
 
@@ -299,6 +296,30 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
       localIanaZone: localIanaZone,
       longitude: _lmstLongitude,
       optionalPartHiddenTypes: _optionalPartHiddenTypes,
+    );
+  }
+
+  /// Opens the Focus screen of the widget that started the app, as soon as
+  /// settings and splash are done and the home screen can lie beneath it.
+  void _openLaunchFocusValue() {
+    final value = _launchFocusValue;
+    if (value == null || !_settingsLoaded || !_splashMinDurationElapsed) return;
+    _launchFocusValue = null;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _showFocusScreen(value);
+    });
+  }
+
+  void _showFocusScreen(TimeValue value) {
+    // A new Focus screen replaces the open one, so that leaving it always
+    // ends on the home screen.
+    _navigatorKey.currentState?.pushAndRemoveUntil(
+      MaterialPageRoute(
+        builder: (_) =>
+            FocusScreen(timeValue: value, locale: _locale.languageCode),
+        fullscreenDialog: true,
+      ),
+      (route) => route.isFirst,
     );
   }
 

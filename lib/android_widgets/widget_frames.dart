@@ -6,7 +6,8 @@ import '../models/time_value.dart';
 
 /// One display text per second, for every distinct value in [valueStrings]
 /// (prefs strings, see [TimeValue.toPrefsString]); identical values are
-/// computed once. Each frame is `[line1, line2]` (line2 may be empty).
+/// computed once. Each frame is `[line1, line2, showsTwoEqualLines, label]`.
+///  showsTwoEqualLines is either '1' or '', label can be ''.
 /// Graphical and unreadable values are left out: the result has no entry
 /// for them.
 Map<String, List<List<String>>> computeFrames({
@@ -49,5 +50,10 @@ List<String> _frameLines(
     l10n,
     settings: settings,
   );
-  return [display.line1, display.line2];
+  return [
+    display.line1,
+    display.line2,
+    timeValue.valueType.showsTwoEqualLines ? '1' : '',
+    timeValue.customLabel ?? '',
+  ];
 }

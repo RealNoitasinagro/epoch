@@ -293,7 +293,7 @@ class WidgetTickService : Service() {
             Notification.Builder(this).setPriority(Notification.PRIORITY_MIN)
         }
         return builder
-            .setSmallIcon(R.drawable.ic_widget_notification)
+            .setSmallIcon(applicationInfo.icon)
             .setContentTitle(getString(R.string.widget_notification_title))
             .setOngoing(true)
             .build()

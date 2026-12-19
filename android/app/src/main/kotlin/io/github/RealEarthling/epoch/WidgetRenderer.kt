@@ -19,15 +19,27 @@ object WidgetRenderer {
 
     fun renderText(context: Context, widget: WidgetInstance, lines: List<String>) {
         val views = RemoteViews(context.packageName, WidgetKind.TEXT.layoutId)
-        val detail = lines.getOrElse(1) { "" }
-        views.setTextViewText(R.id.widget_line1, lines.getOrElse(0) { "" })
+        val line1 = lines.getOrElse(0) { "" }
+        val line2 = lines.getOrElse(1) { "" }
+        val label = lines.getOrElse(3) { "" }
+        // Both lines are the value (fuzzy time): one view, one text size.
+        val equalLines = lines.getOrElse(2) { "" } == "1" && line2.isNotEmpty()
+        val detail = if (equalLines) "" else line2
+
+        views.setTextViewText(R.id.widget_line1, line1)
+        views.setTextViewText(R.id.widget_lines_equal, "$line1\n$line2")
         views.setTextViewText(R.id.widget_line2, detail)
-        views.setViewVisibility(
-            R.id.widget_line2, if (detail.isEmpty()) View.GONE else View.VISIBLE,
-        )
+        views.setTextViewText(R.id.widget_label, label)
+        views.setViewVisibility(R.id.widget_line1, visibleIf(!equalLines))
+        views.setViewVisibility(R.id.widget_lines_equal, visibleIf(equalLines))
+        views.setViewVisibility(R.id.widget_line2, visibleIf(detail.isNotEmpty()))
+        views.setViewVisibility(R.id.widget_label, visibleIf(label.isNotEmpty()))
+        views.setViewVisibility(R.id.widget_loading, View.GONE)
         applyClick(context, widget, views)
         update(context, widget.id, views)
     }
+
+    private fun visibleIf(visible: Boolean) = if (visible) View.VISIBLE else View.GONE
 
     /** Clock face and, if wanted, the second hand: shown together, never apart. */
     fun renderDial(

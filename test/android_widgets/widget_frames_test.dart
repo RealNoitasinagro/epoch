@@ -29,9 +29,9 @@ void main() {
 
   test('one two-line frame per second', () {
     expect(framesOf(['time/utc'])['time/utc'], [
-      ['12:00:00', 'UTC (UTC+00:00)'],
-      ['12:00:01', 'UTC (UTC+00:00)'],
-      ['12:00:02', 'UTC (UTC+00:00)'],
+      ['12:00:00', 'UTC (UTC+00:00)', '', ''],
+      ['12:00:01', 'UTC (UTC+00:00)', '', ''],
+      ['12:00:02', 'UTC (UTC+00:00)', '', ''],
     ]);
   });
 
@@ -50,7 +50,7 @@ void main() {
       framesOf([
         'fuzzyTime/utc',
       ], locale: const Locale('de')).values.single.first,
-      ['zwölf Uhr', ''],
+      ['zwölf Uhr', '', '1', ''],
     );
   });
 

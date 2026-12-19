@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Added
+- 🆒 Android home screen widgets for all value types (seconds/decimals off by default;
+  7-segment and binary clocks currently do not support showSeconds)
+
+### Changed
+- binary clocks can use the Focus screen colors too to override the theme design
+
 ---
 
 ## [1.8.0] - 2026-12-08

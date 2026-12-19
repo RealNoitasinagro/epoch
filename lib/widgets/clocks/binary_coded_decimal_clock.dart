@@ -11,6 +11,7 @@ class BinaryCodedDecimalClock extends StatelessWidget {
   final double dotSize;
   final bool showLabels;
   final bool showSeconds;
+  final Color? dotColor;
 
   const BinaryCodedDecimalClock({
     super.key,
@@ -19,6 +20,7 @@ class BinaryCodedDecimalClock extends StatelessWidget {
     this.dotSize = kGraphicalBinaryClockDotSizeDefault,
     this.showLabels = true,
     this.showSeconds = true,
+    this.dotColor,
   });
 
   @override
@@ -28,8 +30,8 @@ class BinaryCodedDecimalClock extends StatelessWidget {
       wallClock: now,
       showSeconds: showSeconds,
       dotSize: dotSize,
-      litColor: theme.colorScheme.primary,
-      dimColor: theme.colorScheme.outline,
+      litColor: dotColor ?? theme.colorScheme.primary,
+      dimColor: dotColor?.withAlpha(kAlphaMuted) ?? theme.colorScheme.outline,
       l10n: showLabels ? l10n : null,
       labelStyle:
           theme.textTheme.labelSmall?.copyWith(color: mutedColor(context)) ??

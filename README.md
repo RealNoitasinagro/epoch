@@ -124,7 +124,7 @@ also happen to spell out **E**legant **p**resentation **o**f
 - Free software (GPL), F-Droid reproducible builds
 
 ### Planned
-- Android widgets, value conversion between time systems, new value types, and more
+- Value conversion between time systems, new value types, and more
 
 
 ## What makes Epoch different?
