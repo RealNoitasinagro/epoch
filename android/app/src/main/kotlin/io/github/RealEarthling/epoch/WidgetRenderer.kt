@@ -17,6 +17,8 @@ object WidgetRenderer {
     private const val SECONDS_PER_MINUTE = 60
     const val EXTRA_FOCUS_VALUE = "focus_value"
 
+    private fun noBreak(text: String) = text.replace(' ', '\u00A0')
+
     fun renderText(context: Context, widget: WidgetInstance, lines: List<String>) {
         val views = RemoteViews(context.packageName, WidgetKind.TEXT.layoutId)
         val line1 = lines.getOrElse(0) { "" }
@@ -26,9 +28,9 @@ object WidgetRenderer {
         val equalLines = lines.getOrElse(2) { "" } == "1" && line2.isNotEmpty()
         val detail = if (equalLines) "" else line2
 
-        views.setTextViewText(R.id.widget_line1, line1)
-        views.setTextViewText(R.id.widget_lines_equal, "$line1\n$line2")
-        views.setTextViewText(R.id.widget_line2, detail)
+        views.setTextViewText(R.id.widget_line1, noBreak(line1))
+        views.setTextViewText(R.id.widget_lines_equal, noBreak("$line1\n$line2"))
+        views.setTextViewText(R.id.widget_line2, noBreak(detail))
         views.setTextViewText(R.id.widget_label, label)
         views.setViewVisibility(R.id.widget_line1, visibleIf(!equalLines))
         views.setViewVisibility(R.id.widget_lines_equal, visibleIf(equalLines))
