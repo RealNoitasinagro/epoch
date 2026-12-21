@@ -132,7 +132,7 @@ class AnalogClock extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomPaint(
       size: Size.square(diameter),
-      painter: _AnalogClockPainter(
+      painter: AnalogClockPainter(
         now: now,
         scale: scale,
         showSeconds: showSeconds,
@@ -143,14 +143,14 @@ class AnalogClock extends StatelessWidget {
   }
 }
 
-class _AnalogClockPainter extends CustomPainter {
+class AnalogClockPainter extends CustomPainter {
   final DateTime now;
   final AnalogClockScale scale;
   final bool showSeconds;
   final Color color;
   final String? fontFamily;
 
-  const _AnalogClockPainter({
+  const AnalogClockPainter({
     required this.now,
     required this.scale,
     required this.showSeconds,
@@ -330,7 +330,7 @@ class _AnalogClockPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_AnalogClockPainter old) =>
+  bool shouldRepaint(AnalogClockPainter old) =>
       old.now != now ||
       old.scale != scale ||
       old.showSeconds != showSeconds ||

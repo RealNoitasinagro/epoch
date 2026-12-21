@@ -30,6 +30,64 @@ const _digitSegments = <int, List<bool>>{
   9: [true, true, true, true, false, true, true],
 };
 
+/// The painter for one reading, and the size it needs.
+({SevenSegmentPainter painter, Size size}) buildSevenSegmentPainter({
+  required DateTime now,
+  required bool showSeconds,
+  required bool hourFormat24,
+  required Color color,
+  required double digitHeight,
+}) {
+  // All dimensions derived from digitHeight to keep proportions.
+  // Reference SVG: digits are 10 units wide × 18 units tall.
+  final double digitWidth = digitHeight * (10 / 18);
+  final double colonWidth = digitHeight * (3 / 18);
+  final double amPmHeight = digitHeight * (10 / 18);
+  final double amPmWidth = digitHeight * (5 / 18);
+  final double gap = digitHeight * (2 / 18);
+
+  final int h = hourFormat24
+      ? now.hour
+      : (now.hour % 12 == 0 ? 12 : now.hour % 12);
+  final int m = now.minute;
+  final int s = now.second;
+  final bool isPm = now.hour >= 12;
+  final bool show12 = !hourFormat24;
+
+  // Null = colon separator:
+  final List<int?> digits = [
+    h ~/ 10,
+    h % 10,
+    null,
+    m ~/ 10,
+    m % 10,
+    if (showSeconds) ...[null, s ~/ 10, s % 10],
+  ];
+
+  double totalWidth = 0;
+  for (final d in digits) {
+    totalWidth += (d == null ? colonWidth : digitWidth) + gap;
+  }
+  totalWidth -= gap;
+  if (show12) totalWidth += gap + amPmWidth;
+
+  return (
+    painter: SevenSegmentPainter(
+      digits: digits,
+      digitWidth: digitWidth,
+      digitHeight: digitHeight,
+      colonWidth: colonWidth,
+      amPmWidth: amPmWidth,
+      amPmHeight: amPmHeight,
+      gap: gap,
+      color: color,
+      showAmPm: show12,
+      isPm: isPm,
+    ),
+    size: Size(totalWidth, digitHeight),
+  );
+}
+
 class SevenSegmentClock extends StatelessWidget {
   final DateTime now;
   final AppLocalizations l10n;
@@ -53,58 +111,18 @@ class SevenSegmentClock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // All dimensions derived from digitHeight to keep proportions.
-    // Reference SVG: digits are 10 units wide × 18 units tall.
-    final double digitWidth = digitHeight * (10 / 18);
-    final double colonWidth = digitHeight * (3 / 18);
-    final double amPmHeight = digitHeight * (10 / 18);
-    final double amPmWidth = digitHeight * (5 / 18);
-    final double gap = digitHeight * (2 / 18);
-
-    final int h = hourFormat24
-        ? now.hour
-        : (now.hour % 12 == 0 ? 12 : now.hour % 12);
-    final int m = now.minute;
-    final int s = now.second;
-    final bool isPm = now.hour >= 12;
-    final bool show12 = !hourFormat24;
-
-    // Null = colon separator:
-    final List<int?> digits = [
-      h ~/ 10,
-      h % 10,
-      null,
-      m ~/ 10,
-      m % 10,
-      if (showSeconds) ...[null, s ~/ 10, s % 10],
-    ];
-
-    double totalWidth = 0;
-    for (final d in digits) {
-      totalWidth += (d == null ? colonWidth : digitWidth) + gap;
-    }
-    totalWidth -= gap;
-    if (show12) totalWidth += gap + amPmWidth;
-
-    return CustomPaint(
-      size: Size(totalWidth, digitHeight),
-      painter: _SevenSegmentPainter(
-        digits: digits,
-        digitWidth: digitWidth,
-        digitHeight: digitHeight,
-        colonWidth: colonWidth,
-        amPmWidth: amPmWidth,
-        amPmHeight: amPmHeight,
-        gap: gap,
-        color: color,
-        showAmPm: show12,
-        isPm: isPm,
-      ),
+    final clock = buildSevenSegmentPainter(
+      now: now,
+      showSeconds: showSeconds,
+      hourFormat24: hourFormat24,
+      color: color,
+      digitHeight: digitHeight,
     );
+    return CustomPaint(size: clock.size, painter: clock.painter);
   }
 }
 
-class _SevenSegmentPainter extends CustomPainter {
+class SevenSegmentPainter extends CustomPainter {
   final List<int?> digits;
   final double digitWidth;
   final double digitHeight;
@@ -116,7 +134,7 @@ class _SevenSegmentPainter extends CustomPainter {
   final bool showAmPm;
   final bool isPm;
 
-  const _SevenSegmentPainter({
+  const SevenSegmentPainter({
     required this.digits,
     required this.digitWidth,
     required this.digitHeight,
@@ -299,7 +317,7 @@ class _SevenSegmentPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_SevenSegmentPainter old) =>
+  bool shouldRepaint(SevenSegmentPainter old) =>
       old.digits != digits ||
       old.color != color ||
       old.showAmPm != showAmPm ||

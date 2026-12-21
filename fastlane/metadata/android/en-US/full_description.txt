@@ -10,7 +10,7 @@ Copy any value to the clipboard with one tap, or hold longer to copy the value w
 Many values can also show what is left of the day instead of what has elapsed.
 
 <b>Fuzzy time</b>
-- Deliberately imprecise time, in six levels from "day or night" through "afternoon" and "quarter to three" down to "twenty-seven minutes past two".
+- Deliberately imprecise time, in 6 levels from "day or night" through "afternoon" and "quarter to three" down to "twenty-seven minutes past two".
 - Shown in words or as a clock face.
 
 <b>Time zones, done thoroughly</b>
@@ -31,6 +31,7 @@ Many values can also show what is left of the day instead of what has elapsed.
 - Reorder by drag-and-drop, swipe to remove.
 - Customize date and time formats, configure time zone information; show or hide seconds and details per value.
 - Export, import, and reset all preferences.
+- Home screen widgets.
 
 <b>Focus mode</b>
 - Double-tap any value for a full-screen, always-on display — ideal as a bedside clock.

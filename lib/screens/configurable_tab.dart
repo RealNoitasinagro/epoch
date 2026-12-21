@@ -3,19 +3,16 @@ import '../app/day_quarter_color.dart';
 import '../app/epoch_app.dart';
 import '../app/layout_constants.dart';
 import '../app/theme_colors.dart';
+import '../dialogs/edit_value_dialog.dart';
 import '../dialogs/entry_picker.dart';
-import '../formatting/fuzzy_time_words.dart';
 import '../formatting/time_value_texts.dart';
 import '../formatting/value_display.dart';
 import '../l10n/app_localizations.dart';
 import '../models/tab_entry.dart';
 import '../models/time_value.dart';
 import '../settings/app_settings.dart';
-import '../time/fuzzy_time.dart';
-import '../time/time_utils.dart';
 import '../time/zoned_moment.dart';
 import '../widgets/app_snack_bar.dart';
-import '../widgets/clocks/fuzzy_clock.dart';
 import '../widgets/clocks/graphical_clock.dart';
 import '../widgets/section_header.dart';
 import '../widgets/value_tiles/dst_status_icon.dart';
@@ -230,280 +227,20 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
     onResult(result);
   }
 
-  Future<void> _editLabel(
+  Future<void> _editValue(
     BuildContext context,
     TimeValue timeValue,
-    AppLocalizations l10n,
     int index,
   ) async {
-    final app = EpochApp.of(context);
-    final settings = app.formatSettings;
-    final localIanaZone = settings.localIanaZone;
-    final ianaZone = switch (timeValue.zone) {
-      ZoneLocal() => localIanaZone,
-      ZoneNamed(ianaZone: final z) => z,
-      ZoneUtc() => 'UTC',
-    };
-    final hasDst = TimeUtils.hasDaylightSavingTime(ianaZone);
-    final isZoneDependent = !timeValue.isZoneIndependent;
-    final optionalPart = timeValue.valueType.optionalPart;
-    final optionalPartShownByDefault = settings.showsOptionalPartByDefault(
-      timeValue.valueType,
+    final updatedValue = await showEditValueDialog(
+      context,
+      timeValue: timeValue,
+      now: widget.now,
+      settings: EpochApp.of(context).formatSettings,
     );
-    final detailsShownByDefault = settings.showsDetailsByDefault(
-      timeValue.valueType,
-    );
-    final detailsHaveGlobalSetting =
-        timeValue.valueType.detailsLineHasGlobalSetting;
-
-    bool? selectedShowOptionalPart = timeValue.showOptionalPart;
-    bool? selectedShowDetails = timeValue.showDetails;
-    TimezoneClockChangeMode selectedMode = timeValue.timezoneClockChangeMode;
-    bool selectedRemaining = timeValue.remaining;
-
-    final fuzzyLevels = timeValue.valueType.fuzzyLevels;
-    FuzzyTimeLevel effectiveFuzzyLevel = timeValue.options.effectiveFuzzyLevel;
-    FuzzyTimeLevel selectedFuzzyLevel =
-        fuzzyLevels.contains(effectiveFuzzyLevel)
-        ? effectiveFuzzyLevel
-        : kMaxFuzzyClockLevel;
-    final fuzzyWallClock = ZonedMoment.of(
-      timeValue,
-      widget.now.toUtc(),
-      settings.localIanaZone,
-    ).wallClock;
-
-    final controller = TextEditingController(
-      text: timeValue.customLabel ?? timeValue.localizedDisplayLabel(l10n),
-    );
-
-    final result =
-        await showDialog<
-          ({
-            String? label,
-            TimezoneClockChangeMode mode,
-            bool reset,
-            bool? showOptionalPart,
-            bool? showDetails,
-            bool remaining,
-            FuzzyTimeLevel? fuzzyLevel,
-          })
-        >(
-          context: context,
-          builder: (ctx) => StatefulBuilder(
-            builder: (ctx, setDialogState) => AlertDialog(
-              scrollable: true,
-              title: Text(l10n.hintEditTimeValue),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  TextField(
-                    controller: controller,
-                    autofocus: !hasDst,
-                    decoration: InputDecoration(
-                      labelText: l10n.labelNewLabel,
-                      hintText: timeValue.localizedDisplayLabel(l10n),
-                    ),
-                  ),
-                  if (timeValue.valueType.fuzzyLevels.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    Text(
-                      l10n.labelFuzzyTimePrecision,
-                      style: Theme.of(ctx).textTheme.labelMedium?.copyWith(
-                        color: Theme.of(ctx).colorScheme.primary,
-                        letterSpacing: 1.5,
-                      ),
-                    ),
-                    Slider(
-                      value: fuzzyLevels.indexOf(selectedFuzzyLevel).toDouble(),
-                      max: (fuzzyLevels.length - 1).toDouble(),
-                      divisions: fuzzyLevels.length - 1,
-                      onChanged: (position) => setDialogState(
-                        () =>
-                            selectedFuzzyLevel = fuzzyLevels[position.round()],
-                      ),
-                    ),
-                    // Name and an example at the current time, so that the
-                    // steps of the slider speak for themselves.
-                    Row(
-                      children: [
-                        Text(
-                          '${fuzzyLevelName(selectedFuzzyLevel, l10n)}: ',
-                          style: const TextStyle(fontStyle: FontStyle.italic),
-                        ),
-                        if (timeValue.valueType == ValueType.fuzzyTime)
-                          Text(
-                            '${fuzzyTimeText(quantizeFuzzyTime(fuzzyWallClock, selectedFuzzyLevel), selectedFuzzyLevel, l10n)}',
-                            style: const TextStyle(
-                              fontFamily: kFontFamilyDefault,
-                            ),
-                          ),
-                      ],
-                    ),
-                  ],
-                  if (isZoneDependent &&
-                      hasDst &&
-                      timeValue.zone is ZoneNamed) ...[
-                    const SizedBox(height: 16),
-                    Text(
-                      l10n.settingsDstMode,
-                      style: Theme.of(ctx).textTheme.labelMedium?.copyWith(
-                        color: Theme.of(ctx).colorScheme.primary,
-                        letterSpacing: 1.5,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    RadioGroup<TimezoneClockChangeMode>(
-                      groupValue: selectedMode,
-                      onChanged: (mode) {
-                        if (mode == null) return;
-                        setDialogState(() => selectedMode = mode);
-                      },
-                      child: Column(
-                        children: [
-                          for (final (mode, title) in [
-                            (
-                              TimezoneClockChangeMode.auto,
-                              l10n.settingsDstAuto,
-                            ),
-                            (
-                              TimezoneClockChangeMode.forceDst,
-                              l10n.settingsDstAlwaysOn,
-                            ),
-                            (
-                              TimezoneClockChangeMode.forceStandard,
-                              l10n.settingsDstAlwaysOff,
-                            ),
-                          ])
-                            RadioListTile(
-                              contentPadding: EdgeInsets.zero,
-                              dense: true,
-                              title: Text(title),
-                              value: mode,
-                            ),
-                        ],
-                      ),
-                    ),
-                  ],
-                  if (optionalPart != OptionalPart.none) ...<Widget>[
-                    const SizedBox(height: 12),
-                    CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      dense: true,
-                      tristate: true,
-                      title: Text(
-                        optionalPart == OptionalPart.decimals
-                            ? l10n.labelShowDecimals
-                            : l10n.labelShowSeconds,
-                      ),
-                      subtitle: selectedShowOptionalPart == null
-                          ? Text(
-                              l10n.labelDefaultState(
-                                optionalPartShownByDefault
-                                    ? l10n.settingsOn
-                                    : l10n.settingsOff,
-                              ),
-                            )
-                          : null,
-                      value: selectedShowOptionalPart,
-                      onChanged: (value) => setDialogState(
-                        () => selectedShowOptionalPart = value,
-                      ),
-                    ),
-                  ],
-                  if (timeValue.valueType.hasDetailsLine)
-                    CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      dense: true,
-                      tristate: detailsHaveGlobalSetting,
-                      title: Text(l10n.labelShowDetails),
-                      subtitle:
-                          detailsHaveGlobalSetting &&
-                              selectedShowDetails == null
-                          ? Text(
-                              l10n.labelDefaultState(
-                                detailsShownByDefault
-                                    ? l10n.settingsOn
-                                    : l10n.settingsOff,
-                              ),
-                            )
-                          : null,
-                      value: detailsHaveGlobalSetting
-                          ? selectedShowDetails
-                          : selectedShowDetails ?? true,
-                      // Two states: "on" is the default and stored as "not set".
-                      onChanged: (value) => setDialogState(
-                        () => selectedShowDetails = detailsHaveGlobalSetting
-                            ? value
-                            : (value == true ? null : false),
-                      ),
-                    ),
-                  if (timeValue.valueType.supportsRemaining)
-                    CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      dense: true,
-                      title: Text(l10n.labelShowRemaining),
-                      value: selectedRemaining,
-                      onChanged: (value) => setDialogState(
-                        () => selectedRemaining = value ?? false,
-                      ),
-                    ),
-                ],
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(ctx, (
-                    label: null,
-                    mode: TimezoneClockChangeMode.auto,
-                    reset: true,
-                    showOptionalPart: null,
-                    showDetails: null,
-                    remaining: false,
-                    fuzzyLevel: null,
-                  )),
-                  child: Text(l10n.hintResetToDefaults),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.pop(ctx), // null = cancel
-                  child: Text(l10n.actionCancel),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.pop(ctx, (
-                    label: controller.text.trim(),
-                    mode: selectedMode,
-                    reset: false,
-                    showOptionalPart: selectedShowOptionalPart,
-                    showDetails: selectedShowDetails,
-                    remaining: selectedRemaining,
-                    fuzzyLevel: selectedFuzzyLevel,
-                  )),
-                  child: const Text('OK'),
-                ),
-              ],
-            ),
-          ),
-        );
-    if (result == null) return;
-    final newLabel = result.reset
-        ? null
-        : (timeValue.customLabel == null &&
-                  result.label == timeValue.localizedDisplayLabel(l10n) ||
-              result.label!.isEmpty)
-        ? null
-        : result.label;
-    final newMode = result.reset ? TimezoneClockChangeMode.auto : result.mode;
-    final newShowOptionalPart = result.reset ? null : result.showOptionalPart;
-    final newShowDetails = result.reset ? null : result.showDetails;
-
+    if (updatedValue == null) return;
     final updated = List<TabEntry>.of(widget.entries);
-    updated[index] = timeValue
-        .withCustomLabel(newLabel)
-        .withTimezoneClockChangeMode(newMode)
-        .withShowOptionalPart(newShowOptionalPart)
-        .withShowDetails(newShowDetails)
-        .withRemaining(result.reset ? false : result.remaining)
-        .withFuzzyLevel(result.reset ? null : result.fuzzyLevel);
+    updated[index] = updatedValue;
     widget.onEntriesChanged(updated);
   }
 
@@ -877,7 +614,7 @@ class _ConfigurableTabState extends State<ConfigurableTab> {
         icon: const Icon(Icons.edit, size: kIconSizeDefault),
         color: mutedColor(context),
         tooltip: l10n.hintEditTimeValue,
-        onPressed: () => _editLabel(context, timeValue, l10n, index),
+        onPressed: () => _editValue(context, timeValue, index),
       ),
       ReorderableDragStartListener(
         index: index,

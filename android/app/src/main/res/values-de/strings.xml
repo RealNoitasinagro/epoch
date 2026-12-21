@@ -1,0 +1,7 @@
+<resources>
+    <string name="widget_loading">Lädt…</string>
+    <string name="widget_label_text">Epoch Text</string>
+    <string name="widget_label_graphic">Epoch Uhr</string>
+    <string name="widget_notification_title">Epoch-Widgets</string>
+    <string name="widget_notification_channel">Widget-Aktualisierung</string>
+</resources>

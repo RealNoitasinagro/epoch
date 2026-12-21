@@ -4,6 +4,21 @@
 
 ---
 
+## [1.9.0] - 2026-12-21
+
+### Added
+- 🆒 Android home screen widgets: text widgets and clock widgets for all value types;
+  one value per widget, configured when added; tap to open it in the Focus screen;
+  optional own label; widgets show the system time. Seconds and decimals are off by
+  default (seven-segment and binary clocks do not show seconds yet)
+- Home screen widgets use a small foreground service (low-priority notification)
+  and the permissions `FOREGROUND_SERVICE` and `RECEIVE_BOOT_COMPLETED`
+
+### Changed
+- binary clocks can take the colors of the Focus screen palette instead of the theme
+
+---
+
 ## [1.8.0] - 2026-12-08
 
 ### Added

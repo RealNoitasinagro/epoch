@@ -71,3 +71,19 @@ class ValueFormatSettings {
     return zoneDisplayMode;
   }
 }
+
+/// All global settings that decide how a value becomes text, as stored.
+/// [localIanaZone] is the zone of the device (not a Time Shift zone).
+Future<ValueFormatSettings> loadValueFormatSettings({
+  required String localIanaZone,
+}) async => ValueFormatSettings(
+  localIanaZone: localIanaZone,
+  dateFormat: await loadDateFormat(),
+  dateWithDetails: await loadDateWithDetails(),
+  timeFormat: await loadTimeFormat(),
+  hourFormat24: await loadHourFormat24(),
+  thousandsSep: await loadThousandsSep(),
+  zoneDisplayMode: await loadZoneDisplayMode(),
+  longitude: await loadLmstLongitude(),
+  optionalPartHiddenTypes: await loadOptionalPartHiddenTypes(),
+);

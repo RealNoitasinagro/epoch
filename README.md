@@ -116,15 +116,47 @@ also happen to spell out **E**legant **p**resentation **o**f
 - Full-screen toggle (double-tap on the app's name or logo in the top-left corner)
 - Available in English and German
 
+### Home screen widgets (Android)
+- Show any value on your home screen: text widgets (resizable from about 2×1)
+  and clock widgets (analog, fuzzy, seven-segment, binary)
+- Each widget shows one value; choose it and its options when you add the widget
+  (change it by removing the widget and adding a new one)
+- Widgets always show the system time (Time Shift applies to the app only) and
+  follow the formats of the app (date, time, 12/24-hour, separators)
+- Seconds and decimals are off by default, to save power; seven-segment and
+  binary clocks do not show seconds yet
+- Optional own label; there are no default labels
+- Tap a widget to open its value in the Focus screen
+- While widgets exist, Epoch runs a small foreground service that updates them
+  every second as long as the screen is on; this is why Android shows a
+  low-priority notification (from Android 13 on you may hide it, the service
+  keeps running)
+- Widget settings belong to the device: they are not part of exported
+  configuration files and are excluded from Android's backup
+
+> [!NOTE]
+> - Some manufacturers (e. g. Huawei) stop or freeze background apps aggressively,
+> even if battery optimization is off for Epoch. Then widgets may show an old
+> value until you unlock the phone again, open Epoch, or connect a charger.
+> Allowing Epoch to run in the background in the system's app launch settings
+> may help.
+> - Very narrow text widgets can cut off long values such as Roman
+> numerals with seconds; make them wider in that case.
+
 ### Privacy and permissions
-- **No ads. No notifications. No tracking. No analytics. No network requests.**
+- **No ads. No tracking. No analytics.** Epoch never connects to the internet
+  itself (no INTERNET permission); links open in your browser.
 - All settings stored locally on your device
-- No permissions required – for LMST you can enter longitude manually, or
-  temporarily grant ACCESS_COARSE_LOCATION permission (one-time setup step)
+- Permissions: `FOREGROUND_SERVICE` and `RECEIVE_BOOT_COMPLETED` (only for the
+  widgets: updating them while the screen is on, and restarting after a reboot
+  or an app update). Epoch never sends notifications of its own; the one you
+  see while widgets exist belongs to that service. For LMST you can enter
+  longitude manually, or temporarily grant `ACCESS_COARSE_LOCATION` permission
+  (one-time setup step).
 - Free software (GPL), F-Droid reproducible builds
 
 ### Planned
-- Android widgets, value conversion between time systems, new value types, and more
+- Value conversion between time systems, new value types, and more
 
 
 ## What makes Epoch different?
@@ -177,8 +209,8 @@ There are slight differences between the two sets to highlight different aspects
   <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" width="180" alt="en 7">
 </p>
 <p>
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="350" alt="en 8">
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/fastlane/metadata/android/en-US/images/phoneScreenshots/9.png" width="350" alt="en 9">
+  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="180" alt="en 8">
+  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/fastlane/metadata/android/en-US/images/phoneScreenshots/9.png" width="180" alt="en 9">
 </p>
 
 </details>
@@ -198,8 +230,8 @@ There are slight differences between the two sets to highlight different aspects
   <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/fastlane/metadata/android/de-DE/images/phoneScreenshots/7.png" width="180" alt="de 7">
 </p>
 <p>
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/fastlane/metadata/android/de-DE/images/phoneScreenshots/8.png" width="350" alt="de 8">
-  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/fastlane/metadata/android/de-DE/images/phoneScreenshots/9.png" width="350" alt="de 9">
+  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/fastlane/metadata/android/de-DE/images/phoneScreenshots/8.png" width="180" alt="de 8">
+  <img src="https://raw.githubusercontent.com/RealNoitasinagro/epoch/main/fastlane/metadata/android/de-DE/images/phoneScreenshots/9.png" width="180" alt="de 9">
 </p>
 
 </details>

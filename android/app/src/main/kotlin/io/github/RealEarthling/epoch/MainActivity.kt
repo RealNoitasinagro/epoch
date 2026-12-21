@@ -2,6 +2,7 @@
 package io.github.RealEarthling.epoch
 
 import android.content.Context
+import android.content.Intent
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
@@ -15,6 +16,9 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private val channelName = "io.github.RealEarthling.epoch/location"
+    private var pendingFocusValue: String? = null
+    private var launchChannel: MethodChannel? = null
+    private val launchChannelName = "io.github.RealEarthling.epoch/launch"
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -25,6 +29,19 @@ class MainActivity : FlutterActivity() {
             when (call.method) {
                 "getLastKnownLocation" -> requestNetworkLocation(result)
                 else                   -> result.notImplemented()
+            }
+        }
+
+        launchChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger, launchChannelName,
+        ).also { channel ->
+            channel.setMethodCallHandler { call, result ->
+                if (call.method == "takeFocusValue") {
+                    result.success(pendingFocusValue)
+                    pendingFocusValue = null // an Android restart must not reopen it
+                } else {
+                    result.notImplemented()
+                }
             }
         }
     }
@@ -122,4 +139,23 @@ class MainActivity : FlutterActivity() {
     private fun locationMap(location: Location): Map<String, Double> =
         mapOf("latitude" to location.latitude,
             "longitude" to location.longitude)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        pendingFocusValue = intent?.getStringExtra(WidgetRenderer.EXTRA_FOCUS_VALUE)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val value = intent.getStringExtra(WidgetRenderer.EXTRA_FOCUS_VALUE) ?: return
+        // The app is running: Dart opens the screen now.
+        launchChannel?.invokeMethod("focusValue", value)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // The app is in the foreground, so a start is always allowed. It also
+        // revives a service that the system has stopped.
+        if (WidgetStore.widgets(this).isNotEmpty()) WidgetTickService.start(this)
+    }
 }

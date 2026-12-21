@@ -19,6 +19,7 @@ Widget buildGraphicalClock({
   required bool showSeconds,
   required bool hourFormat24,
   required Color segmentColor,
+  Color? dotColor,
   bool focusSize = false,
   Color? dayQuarterColor,
   FuzzyTimeLevel fuzzyLevel = kDefaultFuzzyTimeLevel,
@@ -61,6 +62,7 @@ Widget buildGraphicalClock({
           : kGraphicalBinaryClockDotSizeDefault,
       showSeconds: showSeconds,
       showLabels: !focusSize,
+      dotColor: dotColor,
     ),
     ValueType.binaryClockBcd => BinaryCodedDecimalClock(
       now: now,
@@ -70,6 +72,7 @@ Widget buildGraphicalClock({
           : kGraphicalBinaryClockDotSizeDefault,
       showSeconds: showSeconds,
       showLabels: !focusSize,
+      dotColor: dotColor,
     ),
     _ => throw StateError('Unhandled graphical ValueType: $valueType'),
   };

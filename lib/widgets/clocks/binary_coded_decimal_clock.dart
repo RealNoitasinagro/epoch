@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../app/layout_constants.dart';
 import '../../app/theme_colors.dart';
 import '../../l10n/app_localizations.dart';
-import '../../time/time_utils.dart';
+import 'binary_dots_painter.dart';
 
 // BCD-style: two columns per unit (tens digit, units digit).
 class BinaryCodedDecimalClock extends StatelessWidget {
@@ -11,6 +11,7 @@ class BinaryCodedDecimalClock extends StatelessWidget {
   final double dotSize;
   final bool showLabels;
   final bool showSeconds;
+  final Color? dotColor;
 
   const BinaryCodedDecimalClock({
     super.key,
@@ -19,92 +20,23 @@ class BinaryCodedDecimalClock extends StatelessWidget {
     this.dotSize = kGraphicalBinaryClockDotSizeDefault,
     this.showLabels = true,
     this.showSeconds = true,
+    this.dotColor,
   });
 
   @override
   Widget build(BuildContext context) {
-    final bcd = TimeUtils.bcdTime(now);
-    final ThemeData theme = Theme.of(context);
-    final litColor = theme.colorScheme.primary;
-    final dimColor = theme.colorScheme.outline;
-
-    Widget bitColumn(String bits, int totalRows) {
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        children: bits
-            .split('')
-            .map(
-              (b) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: 3),
-                child: Container(
-                  width: dotSize,
-                  height: dotSize,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: b == '1'
-                        ? litColor
-                        : dimColor.withAlpha(kAlphaDisabled),
-                    border: Border.all(
-                      color: b == '1' ? litColor : dimColor,
-                      width: 1.5,
-                    ),
-                  ),
-                ),
-              ),
-            )
-            .toList(),
-      );
-    }
-
-    // Group header above two columns.
-    Widget groupLabel(String label) => Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Text(
-        label,
-        style: theme.textTheme.labelSmall?.copyWith(color: mutedColor(context)),
-        textAlign: TextAlign.center,
-      ),
+    final theme = Theme.of(context);
+    final drawing = binaryCodedDecimalDrawing(
+      wallClock: now,
+      showSeconds: showSeconds,
+      dotSize: dotSize,
+      litColor: dotColor ?? theme.colorScheme.primary,
+      dimColor: dotColor?.withAlpha(kAlphaMuted) ?? theme.colorScheme.outline,
+      l10n: showLabels ? l10n : null,
+      labelStyle:
+          theme.textTheme.labelSmall?.copyWith(color: mutedColor(context)) ??
+          const TextStyle(),
     );
-
-    // BCD max rows: hourTens=2, hourUnits=4, minTens=3, minUnits=4, etc.
-    // Tallest column is 4 bits.
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Group headers.
-        if (showLabels)
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              SizedBox(width: 50, child: groupLabel(l10n.labelHours)),
-              const SizedBox(width: 8),
-              SizedBox(width: 50, child: groupLabel(l10n.labelMinutes)),
-              if (showSeconds) ...[
-                const SizedBox(width: 8),
-                SizedBox(width: 50, child: groupLabel(l10n.labelSeconds)),
-              ],
-            ],
-          ),
-        const SizedBox(height: 4),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end, // align bottoms
-          children: [
-            bitColumn(bcd.hourTens, 2),
-            SizedBox(width: dotSize * 0.25),
-            bitColumn(bcd.hourUnits, 4),
-            SizedBox(width: dotSize * 0.75),
-            bitColumn(bcd.minTens, 3),
-            SizedBox(width: dotSize * 0.25),
-            bitColumn(bcd.minUnits, 4),
-            if (showSeconds) ...[
-              SizedBox(width: dotSize * 0.75),
-              bitColumn(bcd.secTens, 3),
-              SizedBox(width: dotSize * 0.25),
-              bitColumn(bcd.secUnits, 4),
-            ],
-          ],
-        ),
-      ],
-    );
+    return CustomPaint(size: drawing.size, painter: drawing.painter);
   }
 }

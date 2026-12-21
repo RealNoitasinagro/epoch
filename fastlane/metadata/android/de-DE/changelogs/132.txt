@@ -1,0 +1,6 @@
+Android-Startbildschirm-Widgets:
+- Text- und Uhren-Widgets für alle Werttypen
+- Antippen öffnet den Fokus-Modus
+- Sekunden und Dezimale standardmäßig aus
+
+Binäruhren können die Farben des Fokus-Modus nutzen.

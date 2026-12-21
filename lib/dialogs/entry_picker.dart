@@ -215,15 +215,15 @@ class _EntryPickerState extends State<_EntryPicker> {
     required String label,
     required VoidCallback onPressed,
   }) {
-    final dimmedColor = widget.valueTypesOnly ? mutedColor(context) : null;
+    final color = widget.valueTypesOnly ? disabledColor(context) : null;
     return SimpleDialogOption(
       onPressed: widget.valueTypesOnly ? null : onPressed,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 16, color: dimmedColor),
+          Icon(icon, size: 16, color: color),
           const SizedBox(width: 8),
-          Text(label, style: TextStyle(color: dimmedColor)),
+          Text(label, style: TextStyle(color: color)),
         ],
       ),
     );

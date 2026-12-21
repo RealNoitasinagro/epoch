@@ -46,6 +46,7 @@ class _FocusScreenState extends State<FocusScreen> {
   bool _paletteOpen = false;
   static Color?
   _lastRandomColor; // different color at every start (within one session)
+  bool _dotsFollowTextColor = false;
 
   bool? _showLine2; // null until the first build, then follows the button
   late bool _showOptionalPart;
@@ -275,6 +276,7 @@ class _FocusScreenState extends State<FocusScreen> {
   }) {
     setState(() {
       _colorMode = mode;
+      _dotsFollowTextColor = true;
       if (color != null) _fixedColor = color;
       if (mode == FocusColorMode.random) _pickRandomColor();
       _paletteOpen = false;
@@ -774,6 +776,7 @@ class _FocusScreenState extends State<FocusScreen> {
         showSeconds: _showOptionalPart,
         hourFormat24: app.formatSettings.hourFormat24,
         segmentColor: _textColor,
+        dotColor: _dotsFollowTextColor ? _textColor : null,
         focusSize: true,
         fuzzyLevel: widget.timeValue.options.effectiveFuzzyLevel,
       );

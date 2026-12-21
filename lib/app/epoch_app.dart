@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
+import '../android_widgets/widget_config_screen.dart';
+import '../android_widgets/widget_kinds.dart';
 import '../formatting/value_format_settings.dart';
 import '../l10n/app_localizations.dart';
-import '../l10n/system_locale.dart';
 import '../models/time_value.dart';
+import '../platform/system_zone.dart';
+import '../platform/widget_launch.dart';
 import '../screens/focus_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/splash_screen.dart';
@@ -15,7 +17,10 @@ import '../time/effective_clock.dart';
 import 'app_themes.dart';
 
 class EpochApp extends StatefulWidget {
-  const EpochApp({super.key});
+  /// Set if the app was started only to configure a widget.
+  final WidgetConfigRequest? widgetConfig;
+
+  const EpochApp({super.key, this.widgetConfig});
 
   static EpochAppState of(BuildContext context) =>
       context.findAncestorStateOfType<EpochAppState>()!;
@@ -58,14 +63,18 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
   Key _homeKey = UniqueKey();
   final ValueNotifier<int> settingsReloadNotifier = ValueNotifier(0);
 
+  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _loadPreferences();
     Future.delayed(const Duration(milliseconds: 2000), () {
-      if (mounted) setState(() => _splashMinDurationElapsed = true);
+      if (!mounted) return;
+      setState(() => _splashMinDurationElapsed = true);
     });
+    listenForLaunchFocusValues(_showFocusScreen);
   }
 
   @override
@@ -119,51 +128,36 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
 
   Future<void> _loadPreferences() async {
     try {
-      final locale =
-          await loadLocale() ?? supportedSystemLocale(fallback: kDefaultLocale);
+      final localZone = await loadSystemIanaZone();
+      final format = await loadValueFormatSettings(localIanaZone: localZone);
+      final locale = await loadEffectiveLocale();
       final theme = await loadThemeMode();
       final nightModeSchedule = await loadNightModeSchedule();
-      final hour24 = await loadHourFormat24();
-      final thousands = await loadThousandsSep();
-      final dateWithDetails = await loadDateWithDetails();
-      final dateFormat = await loadDateFormat();
-      final timeFormat = await loadTimeFormat();
-      final zoneDisplayMode = await loadZoneDisplayMode();
       final dayQuarterColor = await loadDayQuarterColor();
       final lmstMode = await loadLmstMode();
-      final lmstLongitude = await loadLmstLongitude();
       final lastImportedConfig = await loadLastImportedConfig();
       final startupFocusValue = await loadStartupFocusValue();
+      final launchFocusValue = await takeLaunchFocusValue();
       final focusTimeShiftIndicator = await loadFocusTimeShiftIndicator();
-      final optionalPartHiddenTypes = await loadOptionalPartHiddenTypes();
-
-      String localZone = 'UTC';
-      try {
-        final TimezoneInfo currentTimeZone =
-            await FlutterTimezone.getLocalTimezone();
-        localZone = currentTimeZone.identifier;
-      } catch (_) {
-        localZone = 'UTC';
-      }
 
       setState(() {
         _localIanaZone = localZone;
         _locale = locale;
         _nightModeSchedule = nightModeSchedule;
         _themeMode = theme;
-        _hourFormat24 = hour24;
-        _thousandsSep = thousands;
-        _dateWithDetails = dateWithDetails;
-        _dateFormat = dateFormat;
-        _timeFormat = timeFormat;
-        _zoneDisplayMode = zoneDisplayMode;
+        _hourFormat24 = format.hourFormat24;
+        _thousandsSep = format.thousandsSep;
+        _dateWithDetails = format.dateWithDetails;
+        _dateFormat = format.dateFormat;
+        _timeFormat = format.timeFormat;
+        _zoneDisplayMode = format.zoneDisplayMode;
         _dayQuarterColor = dayQuarterColor;
         _lmstMode = lmstMode;
-        _lmstLongitude = lmstLongitude;
+        _lmstLongitude = format.longitude;
         _lastImportedConfig = lastImportedConfig;
-        _startupFocusValue = startupFocusValue;
+        _startupFocusValue = launchFocusValue ?? startupFocusValue;
         _focusTimeShiftIndicator = focusTimeShiftIndicator;
-        _optionalPartHiddenTypes = optionalPartHiddenTypes;
+        _optionalPartHiddenTypes = format.optionalPartHiddenTypes;
         _nightModeOverridden = false;
         _settingsLoaded = true;
       });
@@ -301,9 +295,25 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
     );
   }
 
+  void _showFocusScreen(TimeValue value) {
+    // A new Focus screen replaces the open one, so that leaving it always
+    // ends on the home screen.
+    _navigatorKey.currentState?.pushAndRemoveUntil(
+      MaterialPageRoute(
+        builder: (_) =>
+            FocusScreen(timeValue: value, locale: _locale.languageCode),
+        fullscreenDialog: true,
+      ),
+      (route) => false,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final showSplash = !_settingsLoaded || !_splashMinDurationElapsed;
+    final isConfiguringWidget = widget.widgetConfig != null;
+    final showSplash =
+        !_settingsLoaded ||
+        (!_splashMinDurationElapsed && !isConfiguringWidget);
     return MaterialApp(
       title: 'Epoch',
       debugShowCheckedModeBanner: false,
@@ -313,13 +323,18 @@ class EpochAppState extends State<EpochApp> with WidgetsBindingObserver {
       locale: showSplash ? null : _locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      navigatorKey: _navigatorKey,
       home: _startupError != null
           ? StartupErrorScreen(
               error: _startupError!.error,
               stackTrace: _startupError!.stackTrace,
             )
           : showSplash
-          ? const SplashScreen()
+          ? (isConfiguringWidget
+                ? const Scaffold(backgroundColor: Colors.black)
+                : const SplashScreen())
+          : isConfiguringWidget
+          ? WidgetConfigScreen(request: widget.widgetConfig!)
           : (_startupFocusValue != null
                 ? FocusScreen(
                     timeValue: _startupFocusValue!,
