@@ -6,11 +6,11 @@ Epoch zeigt die aktuelle Zeit in einer Vielzahl von Zeitsystemen an — sekündl
 - Technisch: Unix-Zeit, Internationale Atomzeit (TAI), GPS-Zeit
 - Astronomisch: Greenwicher und lokale mittlere Sternzeit (GMST, LMST), Julianisches Datum und 6 Varianten
 - Kurioses: Dezimalzeit, Swatch-Internetzeit, New Earth Time, Doomsday Clock, Römische-Zahlen-Zeit, 3 Binäruhren, Oktal- und Hexadezimalzeit
-Alle Zeitwerte sind per Knopf in die Zwischenablage kopierbar, bei längerem Halten ohne Label.
+Alle Zeitwerte per Knopf in die Zwischenablage kopierbar, bei längerem Halten ohne Label.
 Viele Werte können statt verstrichener auch die Tagesrestzeit anzeigen.
 
 <b>Fuzzy time</b>
-- Absichtlich ungenaue Zeit in sechs Stufen von „Tag oder Nacht“ über „Nachmittag“ und "viertel vor drei" bis zu „siebenundzwanzig Minuten nach zwei“
+- Absichtlich ungenaue Zeit in 6 Stufen von „Tag oder Nacht“ über „Nachmittag“ und "viertel vor drei" bis zu „siebenundzwanzig Minuten nach zwei“
 - Mit Zahlwörtern oder als grafische Uhr
 
 <b>Ca. 600 Zeitzonen</b>
@@ -26,11 +26,12 @@ Viele Werte können statt verstrichener auch die Tagesrestzeit anzeigen.
 
 <b>Konfigurierbar</b>
 - Eigene Watchlist-Tabs: beliebige Werte aus allen Kategorien in beliebiger Reihenfolge
-- Auch alle eingebauten Tabs (Bürgerlich, Technisch, Astronomisch, Kurioses) voll anpassbar und aus- und einblendbar
+- Alle eingebauten Tabs (Bürgerlich, Technisch, Astronomisch, Kurioses) voll anpassbar und aus- und einblendbar
 - Eigene Labels, Abschnittsüberschriften und Trennlinien einfügen
 - Mit drag-and-drop sortieren, per Wischgeste entfernen
 - Datum- und Zeitformate sowie Zeitzonen-Infos global konfigurierbar; Sekunden und Details pro Wert aus- und einschaltbar
 - Alle Einstellungen exportier-, importier- und zurücksetzbar
+- Android-Startbildschirm-Widgets
 
 <b>Fokus-Modus</b>
 - Jeder Wert doppelt antippbar zum Wechsel in die Vollbildanzeige, die an bleibt — ideal als Nachttischuhr
@@ -50,7 +51,7 @@ Viele Werte können statt verstrichener auch die Tagesrestzeit anzeigen.
 <b>Datenschutz</b>
 - Ohne Werbung, Benachrichtigungen, Tracking, Analysen, Netzwerkzugriffe
 - Alle Einstellungen lokal auf dem Gerät gespeichert
-- Keine besonderen Berechtigungen erforderlich
+- Keine besonderen Berechtigungen nötig
 - Für lokale mittlere Sternzeit: optional einmalig Standortzugriff erlauben (grob, kein GPS) oder Längengrad manuell eingeben
 - Freie Software (GPL-3.0-or-later), reproduzierbare Builds
 

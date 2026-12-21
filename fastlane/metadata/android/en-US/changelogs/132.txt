@@ -1,0 +1,6 @@
+Android home screen widgets:
+- text and clock widgets for all value types
+- tap to open in the Focus screen
+- seconds and decimals off by default
+
+Binary clocks can use the Focus screen colors.
